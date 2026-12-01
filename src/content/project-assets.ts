@@ -201,6 +201,27 @@ const phoenixScreenshots: ProjectScreenshot[] = [
   },
 ]
 
+const thanwaSdlcScreenshots: ProjectScreenshot[] = [
+  {
+    id: 'sdlc-portal',
+    src: '/projects/thanwa-sdlc/sdlc-portal.jpg',
+    width: 1265,
+    height: 712,
+    title: {
+      en: 'Role-isolated executive portal',
+      th: 'พอร์ทัลเข้าสู่ระบบแบบแยกบทบาท (Role-Isolated)',
+    },
+    alt: {
+      en: 'Thanwa SDLC Enterprise Platform sign-in screen featuring corporate email login, quick demo access for User and Admin accounts, and Cupertino Obsidian & Gold styling.',
+      th: 'หน้าเข้าสู่ระบบ Thanwa SDLC Enterprise Platform พร้อมการยืนยันตัวตนบัญชีองค์กร ปุ่มทดสอบ User และ Admin Account ในดีไซน์ Cupertino Obsidian & Gold',
+    },
+    caption: {
+      en: 'Role-isolated Angular 19 build targets (:4200 user / :4201 admin) backed by Dual-Token JWT (PBKDF2-HMAC-SHA256) and served behind Nginx reverse proxy.',
+      th: 'แยกพอร์ทัล Angular 19 ตามบทบาท (:4200 User / :4201 Admin) ยืนยันตัวตนด้วย Dual-Token JWT (PBKDF2-HMAC-SHA256) ผ่าน Nginx Reverse Proxy',
+    },
+  },
+]
+
 const publicCaptureNote = {
   en: 'Captured from the public website on 26 October 2026. Screenshots show the data available at capture time.',
   th: 'บันทึกจากหน้าเว็บสาธารณะเมื่อ 26 ต.ค. 2569 ภาพแสดงข้อมูล ณ เวลาที่บันทึก',
@@ -213,7 +234,15 @@ const tunnelCaptureNote = {
 
 // Shared by English and Thai. Omit external links until their URLs are confirmed.
 export const projectAssets: Record<
-  'bcg' | 'mushroom' | 'lifelong' | 'flood' | 'thanwaPos' | 'nongC' | 'phoenix',
+  | 'bcg'
+  | 'mushroom'
+  | 'lifelong'
+  | 'flood'
+  | 'thanwaPos'
+  | 'nongC'
+  | 'phoenix'
+  | 'thanwaSdlc'
+  | 'seai',
   ProjectAssets
 > = {
   bcg: {
@@ -269,6 +298,21 @@ export const projectAssets: Record<
       en: 'Captured from the live local Axum dashboard (port 8080) on 15 November 2026.',
       th: 'บันทึกจากหน้าเว็บแดชบอร์ด Axum ของบริการจริง (พอร์ต 8080) เมื่อ 15 พ.ย. 2569',
     },
+  },
+  thanwaSdlc: {
+    demoUrl: 'https://software.kitsakorn.com/',
+    sourceUrl: undefined,
+    image: thanwaSdlcScreenshots[0],
+    screenshots: thanwaSdlcScreenshots,
+    screenshotNote: {
+      en: 'Captured from the live deployment behind Nginx reverse proxy and Docker Compose on 1 December 2026.',
+      th: 'บันทึกจากระบบจริงที่ติดตั้งด้วย Docker Compose และ Nginx Reverse Proxy เมื่อ 1 ธ.ค. 2569',
+    },
+  },
+  seai: {
+    demoUrl: undefined,
+    sourceUrl: undefined,
+    image: undefined,
   },
 }
 

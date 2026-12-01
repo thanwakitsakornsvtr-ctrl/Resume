@@ -298,6 +298,51 @@ export const thaiContent: typeof en = {
       limitation:
         'เป็นบริการโครงสร้างพื้นฐานที่รันบนเครื่องโฮสต์ Linux ของมหาวิทยาลัย พร้อมหน้าเว็บแดชบอร์ดภายในพอร์ต 8080 และรองรับการปรับโปรไฟล์ Captive Portal อื่นผ่านไฟล์ TOML และคำสั่ง dump-portal',
     },
+    {
+      ...en.projects[6]!,
+      title: 'Thanwa SDLC Enterprise Platform',
+      category: 'แพลตฟอร์มบริหารจัดการ SDLC และสถาปัตยกรรมระดับองค์กร',
+      description:
+        'แพลตฟอร์มบริหารจัดการวงจรการพัฒนาซอฟต์แวร์แบบครบวงจร พัฒนาด้วย Go 1.23 Standard Library (Modular Monolith 10 โดเมน 82 Route Handlers), Angular 19 (Signals), PostgreSQL 16 (26 ตาราง) และ SeaweedFS Private S3 พร้อมระบบ AWS SigV4 Presigned URL และรายงาน A4 Executive PDF',
+      stage: 'เว็บไซต์ออนไลน์',
+      tags: [
+        'Go 1.23',
+        'Angular 19',
+        'PostgreSQL 16',
+        'SeaweedFS S3',
+        'AWS SigV4',
+        'Docker Compose',
+        'Nginx',
+      ],
+      contribution:
+        'ออกแบบและพัฒนา Backend แบบ Domain-Driven Modular Monolith ด้วย Go 1.23 Standard Library ล้วน (10 โดเมน, 82 Handlers, 26 ตาราง PostgreSQL ผ่าน pgx/v5 Atomic Transactions, 11 Unit Test Files) เชื่อมกับ Angular 19 แบบ Role-Isolated (11 หน้า User, 4 หน้า Admin, 10 Signal Stores, 5 ไฟล์ Design Tokens, แผนภาพ SVG Tree/ER/Topology และเอนจินออกรายงาน A4 PDF) บน Docker Compose 5 Containers',
+      decision:
+        'วางระบบความปลอดภัยแบบ Zero-Trust และ Resilience โดยไม่พึ่ง Web Framework ภายนอก: ลงนาม AWS SigV4 (HMAC-SHA256) สำหรับ Private SeaweedFS S3 โดยเก็บเฉพาะ bucket และ object_key, แฮชรหัสผ่านด้วย PBKDF2-HMAC-SHA256 (120,000 รอบ) + Dual-Token JWT ใน HttpOnly SameSite=Strict Cookie, เซ็นเซอร์ PII ใน JSON Log อัตโนมัติ, Proxy-Aware Rate Limiter และปรับ Nginx /s3/ ล้าง X-Forwarded-* เพื่อแก้ SigV4 403 หลัง Multi-Hop Reverse Proxy',
+      limitation:
+        'ติดตั้งบน VPS ด้วย Docker Compose (5 Containers ภายในเครือข่ายปิด sdlc_internal_net หลัง Cloudflare และ Nginx Reverse Proxy ที่ software.kitsakorn.com) โดยหน้าเข้าสู่ระบบมีบัญชีทดสอบ Quick Access สำหรับทั้ง User และ Admin',
+    },
+    {
+      ...en.projects[7]!,
+      title: 'SEAI — แพลตฟอร์ม AI ช่วยเขียนโค้ด On-Premise',
+      category: 'เกตเวย์ AI ช่วยเขียนโค้ดและ Multi-Agent ภายในองค์กร',
+      description:
+        'ศูนย์กลางให้บริการ Local LLM (Ollama/vLLM) และ Multi-Agent Backend สำหรับสาขาวิศวกรรมซอฟต์แวร์ เชื่อมต่อ VS Code (Cline) ผ่าน OpenAI-Compatible SSE API โดยไม่ใช้ Web Framework ภายนอก ช่วยลดต้นทุน Cloud API 100% และรักษาความลับของซอร์สโค้ดภายในเครือข่ายองค์กร',
+      stage: 'Internal service',
+      tags: [
+        'Go 1.27',
+        'SQLite WAL',
+        'Ollama / vLLM',
+        'OpenAI SSE',
+        'Multi-Agent',
+        'Distroless Docker',
+      ],
+      contribution:
+        'ออกแบบและพัฒนา Go 1.27 Domain-Driven Modular Monolith โดยไม่พึ่ง Framework ภายนอก (11 โดเมน, 73 ไฟล์ .go, 8,040 บรรทัด) ร่วมกับ Pure-Go SQLite (modernc.org/sqlite WAL mode, CGO_ENABLED=0), หน้าแดชบอร์ด SSR 6 หน้า (html/template), เกตเวย์ OpenAI SSE + Tool Calling + Multimodal, ระบบติดตาม GPU/Ollama แบบเรียลไทม์ (nvidia-smi + /api/ps) และ Distroless non-root container ที่ผ่านทั้ง 19 Unit/E2E tests พร้อม go test -race',
+      decision:
+        'สร้าง Self-Healing Agentic Middleware (ซ่อม XML tag, เทียบ workspace เพื่อแก้ indentation ของ tool call, ตัด loop เรียกซ้ำ, กระตุ้นต่ออัตโนมัติ), SDLC State Machine พร้อม Checkpoint และ Context Compaction รักษา KV-Cache, ไปป์ไลน์ Multi-Agent 4 ขั้น (Architect → Developer → go vet/test -race Gate → Senior Escalation), คลัง API Key (SHA-256 + AES-256-GCM), เซ็นเซอร์ PII ใน Log และคิว gpuSem ขนาด 1 ป้องกัน VRAM thrashing',
+      limitation:
+        'ออกแบบสำหรับใช้งานในเครือข่ายภายในองค์กร/LAN ที่เชื่อถือได้ (หน้าจัดการ SSR /ui/* ยังไม่มี Admin Login แยก และประวัติ Multi-Agent Run เก็บสูงสุด 20 รายการในหน่วยความจำ) โดยออกแบบ Repository Interface ไว้รองรับการขยายสู่ PostgreSQL และ Multi-GPU vLLM ในอนาคต',
+    },
   ],
   practices: [
     {

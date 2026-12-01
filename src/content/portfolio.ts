@@ -353,6 +353,57 @@ export const projects: Project[] = [
     limitation:
       'Internal Linux infrastructure daemon running on the university host with a local Axum status dashboard on port 8080; adapts to different captive portals via layered TOML profiles and the dump-portal CLI.',
   },
+  {
+    id: 'thanwa-sdlc',
+    ...projectAssets.thanwaSdlc,
+    title: 'Thanwa SDLC Enterprise Platform',
+    category: 'End-to-end SDLC & architecture workspace',
+    preview: 'sdlc',
+    description:
+      'Enterprise SDLC & Architecture Management Platform built with pure Go 1.23 (net/http Modular Monolith across 10 domains and 82 route handlers), Angular 19 (Signals), PostgreSQL 16 (26 tables), and SeaweedFS Private S3 with custom AWS SigV4 Presigned URLs and A4 Executive PDF reporting.',
+    tags: [
+      'Go 1.23',
+      'Angular 19',
+      'PostgreSQL 16',
+      'SeaweedFS S3',
+      'AWS SigV4',
+      'Docker Compose',
+      'Nginx',
+    ],
+    contentStatus: 'draft',
+    stage: 'Live website',
+    contribution:
+      'Architected a Domain-Driven Modular Monolith in pure Go 1.23 standard library (10 domains: auth, users, projects, requirements, designsystem, execution, deploy, maintenance, calendar, media; 82 handlers; 26 PostgreSQL tables via pgx/v5 atomic transactions; 11 unit test files) paired with a Role-Isolated Angular 19 frontend (11 user pages, 4 admin pages, 10 Signal stores, 5 categorized design token files, interactive Tree/ER/Topology SVG diagrams, and A4 Executive PDF export) across 5 Docker Compose containers.',
+    decision:
+      'Enforced Zero-Trust security and production resilience without external Go web frameworks: custom AWS SigV4 (HMAC-SHA256) signer for Private SeaweedFS S3 storing only bucket and object_key, PBKDF2-HMAC-SHA256 (120,000 iterations) + Dual-Token JWT in HttpOnly SameSite=Strict cookies, automatic PII JSON log redaction, proxy-aware sliding-window rate limiting, and Nginx /s3/ Host and X-Forwarded-* header normalization to resolve multi-hop reverse proxy SigV4 403 SignatureDoesNotMatch.',
+    limitation:
+      'Deployed via Docker Compose (5 containers inside sdlc_internal_net behind Cloudflare and Nginx reverse proxy at software.kitsakorn.com). The live sign-in portal provides Quick Access demo accounts for both User and Admin roles.',
+  },
+  {
+    id: 'seai',
+    ...projectAssets.seai,
+    title: 'SEAI — On-Premise AI Coding Platform',
+    category: 'On-premise AI coding gateway & multi-agent backend',
+    preview: 'seai',
+    description:
+      'On-premise Local LLM gateway and multi-agent coding orchestrator for Software Engineering teams, serving Ollama/vLLM via an OpenAI-compatible SSE streaming API for VS Code (Cline) with zero external framework dependencies and 100% source-code privacy.',
+    tags: [
+      'Go 1.27',
+      'SQLite WAL',
+      'Ollama / vLLM',
+      'OpenAI SSE',
+      'Multi-Agent',
+      'Distroless Docker',
+    ],
+    contentStatus: 'draft',
+    stage: 'Internal service',
+    contribution:
+      'Architected a zero-framework Go 1.27 Domain-Driven Modular Monolith (11 modules across 73 Go files, 8,040 LoC) with Pure-Go SQLite (modernc.org/sqlite WAL mode, CGO_ENABLED=0), a 6-page SSR management dashboard (html/template), OpenAI-compatible multimodal & tool-calling SSE endpoints, real-time GPU/Ollama telemetry (nvidia-smi + /api/ps), and a non-root Distroless container verified by 19 unit and E2E tests under go test -race.',
+    decision:
+      'Built self-healing agentic middleware (XML tool-tag repair, workspace indentation alignment, duplicate tool-call breaker, auto-continue loop guard), an SDLC state machine with SQLite checkpointing and KV-cache-preserving context compaction (110K/65K), a 4-stage Multi-Agent pipeline gated by go vet and go test -race, SHA-256 + AES-256-GCM API key vaulting, PII log redaction, and a single-slot GPU semaphore (gpuSem = 1) to prevent VRAM thrashing.',
+    limitation:
+      'Designed for trusted localhost/LAN academic environments (6 SSR /ui/* pages run without separate admin login, and Multi-Agent run history keeps up to 20 runs in memory). Single-slot GPU queuing and SQLite WAL prioritize single-node stability and can swap to vLLM/PostgreSQL via repository interfaces.',
+  },
 ]
 
 export const practices: Practice[] = [

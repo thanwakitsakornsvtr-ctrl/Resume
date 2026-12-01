@@ -98,6 +98,11 @@ export const thaiMessages = {
   '5-stage fact verification': 'ตรวจสอบความถูกต้อง 5 ขั้น',
   'On-premise AI assistant': 'ผู้ช่วย AI แบบ On-Premise',
   'Captive portal & tunnel daemon': 'บริการดูแล Captive Portal และ Tunnel',
+  'Zero-Trust Private S3': 'ระบบจัดเก็บไฟล์ส่วนตัว Zero-Trust',
+  'Enterprise SDLC & architecture workspace':
+    'แพลตฟอร์มบริหารจัดการ SDLC และสถาปัตยกรรมระดับองค์กร',
+  'Self-healing tool repair': 'ซ่อม Tool Call อัตโนมัติ',
+  'On-premise AI coding gateway': 'เกตเวย์ AI ช่วยเขียนโค้ดภายในองค์กร',
   'Explore project': 'ดูรายละเอียดโปรเจกต์',
   'Project-based experience. Some project details are being refined.':
     'ประสบการณ์จากการทำโปรเจกต์ โดยอยู่ระหว่างเพิ่มเติมรายละเอียดบางส่วน',

@@ -96,7 +96,8 @@ export interface Project extends ProjectAssets {
   category: string
   description: string
   tags: string[]
-  preview: 'iot' | 'services' | 'flood' | 'pos' | 'ai' | 'daemon'
+  preview:
+    'iot' | 'services' | 'flood' | 'pos' | 'ai' | 'daemon' | 'sdlc' | 'seai'
   contribution: string
   decision: string
   limitation: string

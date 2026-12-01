@@ -3,6 +3,7 @@ import {
   BellRing,
   Bot,
   CircuitBoard,
+  Code2,
   Database,
   Fan,
   HardDrive,
@@ -140,7 +141,7 @@ export function ProjectPreview({ type }: { type: Project['preview'] }) {
             </div>
             <p>{t('On-premise AI assistant')}</p>
           </>
-        ) : (
+        ) : type === 'daemon' ? (
           <>
             <div className="diagram-heading">
               <Wifi size={22} />
@@ -158,6 +159,48 @@ export function ProjectPreview({ type }: { type: Project['preview'] }) {
               <span>Lightweight · Systemd</span>
             </div>
             <p>{t('Captive portal & tunnel daemon')}</p>
+          </>
+        ) : type === 'sdlc' ? (
+          <>
+            <div className="diagram-heading">
+              <Layers3 size={22} />
+              <strong>Thanwa SDLC Platform</strong>
+            </div>
+            <div className="diagram-path">
+              <span>Angular 19 (Signals)</span>
+              <ArrowRight size={16} />
+              <span>Go 1.23 (10 Domains)</span>
+            </div>
+            <div className="diagram-chips">
+              <span>
+                <ShieldCheck size={14} />
+                {t('Zero-Trust Private S3')}
+              </span>
+              <span>PostgreSQL 16 · SigV4</span>
+            </div>
+            <p>{t('Enterprise SDLC & architecture workspace')}</p>
+          </>
+        ) : (
+          <>
+            <div className="diagram-heading">
+              <Code2 size={22} />
+              <strong>SEAI Gateway</strong>
+            </div>
+            <div className="diagram-path">
+              <span>VS Code (Cline)</span>
+              <ArrowRight size={16} />
+              <span>Go 1.27 (11 Domains)</span>
+              <ArrowRight size={16} />
+              <span>Ollama / vLLM</span>
+            </div>
+            <div className="diagram-chips">
+              <span>
+                <ShieldCheck size={14} />
+                {t('Self-healing tool repair')}
+              </span>
+              <span>SQLite WAL · AES-256-GCM</span>
+            </div>
+            <p>{t('On-premise AI coding gateway')}</p>
           </>
         )}
       </div>
