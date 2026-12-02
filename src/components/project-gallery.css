@@ -1,11 +1,10 @@
 .project-gallery {
-  --gallery-muted: #526782;
+  --gallery-muted: var(--text-muted);
   min-width: 0;
 }
 .project-page-gallery {
-  padding: 20px;
-  background: rgb(255 255 255 / 88%);
-  backdrop-filter: blur(16px);
+  padding: var(--space-3);
+  background: var(--bg-surface);
 }
 .project-gallery-heading {
   display: flex;
@@ -14,28 +13,29 @@
   gap: var(--space-2);
   margin-bottom: 12px;
   color: var(--gallery-muted);
-  font-size: 12px;
+  font-size: var(--text-xs);
   font-weight: 600;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
 }
 .project-gallery-heading > :last-child {
   flex-shrink: 0;
   font-variant-numeric: tabular-nums;
-  padding: 4px 10px;
-  border-radius: 9999px;
-  background: #edf4ff;
-  color: #005ebd;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--obsidian-900);
+  color: var(--gold-400);
+  border: 1px solid var(--border-gold-subtle);
 }
 .project-gallery figure {
   margin: 0;
 }
 .project-gallery-stage {
   overflow: hidden;
-  border: 1px solid #dce3ee;
-  border-radius: 14px;
-  background: #f5f7fb;
-  box-shadow: 0 8px 24px rgb(15 35 70 / 6%);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface-subtle);
+  box-shadow: var(--shadow-soft);
 }
 .project-gallery-stage > .project-gallery-open {
   position: relative;
@@ -61,24 +61,29 @@
   gap: 6px;
   min-height: 36px;
   padding: 6px 14px;
-  border: 1px solid rgb(220 227 238 / 90%);
+  border: 1px solid var(--border-default);
   border-radius: var(--radius-pill);
-  background: rgb(255 255 255 / 92%);
-  backdrop-filter: blur(8px);
-  color: var(--color-ink);
-  font-size: 12px;
-  font-weight: 550;
-  box-shadow: 0 4px 16px rgb(15 35 70 / 10%);
+  background: var(--bg-surface-glass-strong);
+  backdrop-filter: blur(10px);
+  color: var(--text-primary);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  box-shadow: var(--shadow-soft);
+  transition:
+    border-color var(--duration-fast) ease,
+    background-color var(--duration-fast) ease,
+    color var(--duration-fast) ease;
 }
 .project-gallery-open:hover .project-gallery-expand {
-  color: var(--color-accent);
-  border-color: var(--color-accent);
+  background: var(--obsidian-900);
+  color: var(--gold-300);
+  border-color: var(--gold-500);
 }
 .project-gallery-caption {
   padding: 14px 4px 12px;
 }
 .project-gallery-caption h3 {
-  color: var(--color-ink);
+  color: var(--text-primary);
   font-size: 16px;
   font-weight: 600;
   margin: 0 0 4px;
@@ -98,31 +103,31 @@
   min-width: 0;
   padding: 8px;
   text-align: left;
-  border: 1.5px solid #e2e7f0;
+  border: 1.5px solid var(--border-subtle);
   border-radius: 12px;
-  background: #f8fafd;
-  color: var(--color-ink);
+  background: var(--bg-canvas-alt);
+  color: var(--text-primary);
   transition:
-    border-color 0.2s ease,
-    background-color 0.2s ease,
-    box-shadow 0.2s ease;
+    border-color var(--duration-fast) ease,
+    background-color var(--duration-fast) ease,
+    box-shadow var(--duration-fast) ease;
 }
 .project-gallery-choices button[aria-pressed='true'] {
-  border-color: var(--color-accent);
-  background: #f0f6ff;
-  box-shadow: 0 4px 12px rgb(0 113 227 / 10%);
+  border-color: var(--obsidian-900);
+  background: var(--gold-100);
+  box-shadow: 0 4px 12px rgb(17 18 22 / 8%);
 }
 .project-gallery-choices button:hover {
-  border-color: #9ec5f8;
-  background: #fff;
+  border-color: var(--gold-500);
+  background: var(--bg-surface);
 }
 .project-gallery-thumbnail {
   display: block;
   aspect-ratio: 16 / 9;
   overflow: hidden;
   border-radius: 6px;
-  border: 1px solid #e5eaf2;
-  background: var(--color-canvas);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-canvas);
 }
 .project-gallery-thumbnail img {
   display: block;
@@ -136,21 +141,21 @@
   align-items: baseline;
   gap: 6px;
   padding-top: 6px;
-  font-size: 12px;
+  font-size: var(--text-xs);
   font-weight: 500;
   line-height: 1.4;
 }
 .project-gallery-number {
-  color: var(--color-accent);
-  font-weight: 600;
+  color: var(--text-gold-on-light);
+  font-weight: 650;
   font-variant-numeric: tabular-nums;
 }
 .project-gallery-note {
   margin-top: 12px;
   padding-top: 10px;
-  border-top: 1px solid #e8ecf3;
+  border-top: 1px solid var(--border-subtle);
   color: var(--gallery-muted);
-  font-size: 12px;
+  font-size: var(--text-xs);
   line-height: 1.6;
 }
 @media (max-width: 767px) {

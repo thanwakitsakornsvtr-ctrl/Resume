@@ -1,7 +1,10 @@
+import { useState, type KeyboardEvent } from 'react'
 import {
   ArrowLeft,
   ArrowUpRight,
   Layers,
+  Monitor,
+  Network,
   ShieldCheck,
   Wrench,
 } from 'lucide-react'
@@ -10,6 +13,8 @@ import { ProjectLinks } from '../components/ProjectLinks'
 import { ProjectMedia } from '../components/ProjectMedia'
 import { ProjectPreview } from '../components/ProjectPreview'
 import { ProjectGallery } from '../components/ProjectGallery'
+import { ProjectArchitectureDiagram } from '../components/ProjectArchitectureDiagram'
+import { getProjectArchitecture } from '../content/project-architectures'
 import { Tag } from '../components/ui'
 import type { Project } from '../types/content'
 
@@ -17,8 +22,49 @@ const noteIcons = [Wrench, Layers, ShieldCheck] as const
 
 export function ProjectDetail({ project }: { project: Project }) {
   const { projects, profile, locale, t } = useContent()
+  const [visualTab, setVisualTab] = useState<'preview' | 'architecture'>(
+    'preview',
+  )
   const otherProjects = projects.filter((item) => item.id !== project.id)
   const isOnline = Boolean(project.demoUrl)
+  const architecture = getProjectArchitecture(project.id)
+
+  function onVisualTabKey(event: KeyboardEvent<HTMLButtonElement>) {
+    if (
+      !architecture ||
+      !['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)
+    )
+      return
+    event.preventDefault()
+    const next =
+      event.key === 'Home'
+        ? 'preview'
+        : event.key === 'End'
+          ? 'architecture'
+          : visualTab === 'preview'
+            ? 'architecture'
+            : 'preview'
+    setVisualTab(next)
+    document.getElementById(`project-tab-${next}`)?.focus()
+  }
+
+  const breakdownItems = [
+    {
+      title: t('Contribution'),
+      lead: project.contribution,
+      bullets: project.highlights.contribution,
+    },
+    {
+      title: t('Design decision'),
+      lead: project.decision,
+      bullets: project.highlights.decision,
+    },
+    {
+      title: t('Scope'),
+      lead: project.limitation,
+      bullets: project.highlights.limitation,
+    },
+  ] as const
 
   return (
     <article
@@ -44,7 +90,21 @@ export function ProjectDetail({ project }: { project: Project }) {
               <span>{project.category}</span>
             </p>
             <h1 id="project-heading">{project.title}</h1>
-            <p className="project-page-introduction">{project.description}</p>
+            <p className="project-page-introduction">{project.summary}</p>
+
+            {project.specs.length > 0 && (
+              <dl
+                className="project-specs-strip"
+                aria-label={t('Key specifications')}
+              >
+                {project.specs.map((spec) => (
+                  <div key={spec.label} className="project-spec-item">
+                    <dt>{spec.label}</dt>
+                    <dd>{spec.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
 
             <div className="project-stack-box">
               <span className="project-stack-label">
@@ -61,20 +121,82 @@ export function ProjectDetail({ project }: { project: Project }) {
           </header>
 
           <div
-            className={`project-page-visual${project.screenshots?.length ? ' project-page-gallery' : ''}`}
+            className={`project-page-visual${
+              visualTab === 'preview' && project.screenshots?.length
+                ? ' project-page-gallery'
+                : ''
+            }`}
           >
-            {project.screenshots?.length ? (
-              <ProjectGallery
-                screenshots={project.screenshots}
-                projectName={project.title}
-                note={project.screenshotNote?.[locale]}
+            {architecture && (
+              <div className="project-visual-header">
+                <div
+                  className="project-visual-tabs"
+                  role="tablist"
+                  aria-label={t('Project visual view')}
+                >
+                  <button
+                    type="button"
+                    id="project-tab-preview"
+                    role="tab"
+                    aria-selected={visualTab === 'preview'}
+                    aria-controls="project-panel-preview"
+                    tabIndex={visualTab === 'preview' ? 0 : -1}
+                    onKeyDown={onVisualTabKey}
+                    onClick={() => setVisualTab('preview')}
+                  >
+                    <Monitor size={15} aria-hidden="true" />
+                    <span>{t('Product view')}</span>
+                  </button>
+                  <button
+                    type="button"
+                    id="project-tab-architecture"
+                    role="tab"
+                    aria-selected={visualTab === 'architecture'}
+                    aria-controls="project-panel-architecture"
+                    tabIndex={visualTab === 'architecture' ? 0 : -1}
+                    onKeyDown={onVisualTabKey}
+                    onClick={() => setVisualTab('architecture')}
+                  >
+                    <Network size={15} aria-hidden="true" />
+                    <span>{t('Architecture diagram')}</span>
+                  </button>
+                </div>
+              </div>
+            )}
+
+            <div
+              id="project-panel-preview"
+              role="tabpanel"
+              aria-labelledby={architecture ? 'project-tab-preview' : undefined}
+              hidden={Boolean(architecture) && visualTab !== 'preview'}
+            >
+              {project.screenshots?.length ? (
+                <ProjectGallery
+                  screenshots={project.screenshots}
+                  projectName={project.title}
+                  note={project.screenshotNote?.[locale]}
+                >
+                  <ProjectPreview type={project.preview} />
+                </ProjectGallery>
+              ) : (
+                <ProjectMedia image={project.image} variant="featured">
+                  <ProjectPreview type={project.preview} />
+                </ProjectMedia>
+              )}
+            </div>
+
+            {architecture && (
+              <div
+                id="project-panel-architecture"
+                role="tabpanel"
+                aria-labelledby="project-tab-architecture"
+                hidden={visualTab !== 'architecture'}
               >
-                <ProjectPreview type={project.preview} />
-              </ProjectGallery>
-            ) : (
-              <ProjectMedia image={project.image} variant="featured">
-                <ProjectPreview type={project.preview} />
-              </ProjectMedia>
+                <ProjectArchitectureDiagram
+                  architecture={architecture}
+                  projectName={project.title}
+                />
+              </div>
             )}
           </div>
         </div>
@@ -95,18 +217,12 @@ export function ProjectDetail({ project }: { project: Project }) {
         </div>
 
         <div className="project-page-notes">
-          {(
-            [
-              [t('Contribution'), project.contribution],
-              [t('Design decision'), project.decision],
-              [t('Scope'), project.limitation],
-            ] as const
-          ).map(([title, description], index) => {
+          {breakdownItems.map((item, index) => {
             const Icon = noteIcons[index] ?? Wrench
             return (
               <section
                 className="project-page-note"
-                key={title}
+                key={item.title}
                 aria-labelledby={`note-${index}`}
               >
                 <div className="project-note-top">
@@ -117,8 +233,15 @@ export function ProjectDetail({ project }: { project: Project }) {
                     <Icon size={18} />
                   </span>
                 </div>
-                <h3 id={`note-${index}`}>{title}</h3>
-                <p>{description}</p>
+                <h3 id={`note-${index}`}>{item.title}</h3>
+                <p className="project-note-lead">{item.lead}</p>
+                {item.bullets.length > 0 && (
+                  <ul className="project-note-bullets">
+                    {item.bullets.map((bullet) => (
+                      <li key={bullet}>{bullet}</li>
+                    ))}
+                  </ul>
+                )}
               </section>
             )
           })}
@@ -126,34 +249,74 @@ export function ProjectDetail({ project }: { project: Project }) {
       </section>
 
       <aside className="project-page-more" aria-labelledby="more-projects">
-        <div className="project-section-header">
-          <p className="eyebrow">
-            <span className="section-number">02</span>
-            <span>{t('SELECTED PROJECTS')}</span>
+        <div className="project-section-header project-more-header">
+          <div>
+            <p className="eyebrow">
+              <span className="section-number">02</span>
+              <span>{t('SELECTED PROJECTS')}</span>
+            </p>
+            <h2 id="more-projects">{t('More projects')}</h2>
+          </div>
+          <p className="project-more-subtitle">
+            {t(
+              'All other projects in the portfolio, kept concise for quick comparison.',
+            )}
           </p>
-          <h2 id="more-projects">{t('More projects')}</h2>
         </div>
-        <div className="related-projects">
-          {otherProjects.map((item) => (
-            <a key={item.id} href={`/projects/${item.id}/`}>
-              <div className="related-project-copy">
-                <div className="related-project-meta">
-                  <small>{item.category}</small>
-                  {item.stage && (
-                    <span className="status-pill is-online">
-                      <span className="status-pill-dot" aria-hidden="true" />
-                      {item.stage}
+
+        <div className="related-projects-ledger">
+          {otherProjects.map((item, index) => {
+            const topTags = item.tags.slice(0, 3)
+            const extraCount = item.tags.length - topTags.length
+            const itemOnline = Boolean(item.demoUrl)
+
+            return (
+              <a
+                key={item.id}
+                href={`/projects/${item.id}/`}
+                className="related-project-row"
+              >
+                <span className="related-row-index" aria-hidden="true">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+
+                <div className="related-row-main">
+                  <div className="related-row-head">
+                    <strong>{item.title}</strong>
+                    {item.stage && (
+                      <span
+                        className={`status-pill ${
+                          itemOnline ? 'is-online' : 'is-neutral'
+                        }`}
+                      >
+                        <span className="status-pill-dot" aria-hidden="true" />
+                        {item.stage}
+                      </span>
+                    )}
+                  </div>
+                  <span className="related-row-category">{item.category}</span>
+                  <p className="related-row-summary">{item.summary}</p>
+                </div>
+
+                <div className="related-row-tags" aria-hidden="true">
+                  {topTags.map((tag) => (
+                    <span key={tag} className="related-row-tag">
+                      {tag}
+                    </span>
+                  ))}
+                  {extraCount > 0 && (
+                    <span className="related-row-tag is-count">
+                      +{extraCount}
                     </span>
                   )}
                 </div>
-                <strong>{item.title}</strong>
-                <p>{item.description}</p>
-              </div>
-              <span className="related-project-arrow" aria-hidden="true">
-                <ArrowUpRight size={20} />
-              </span>
-            </a>
-          ))}
+
+                <span className="related-row-arrow" aria-hidden="true">
+                  <ArrowUpRight size={18} />
+                </span>
+              </a>
+            )
+          })}
         </div>
       </aside>
 

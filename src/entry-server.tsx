@@ -5,7 +5,7 @@ import { projects } from './content/portfolio'
 export const projectPages = projects.map((project) => ({
   path: `/projects/${project.id}/`,
   title: `${project.title} | Thanwa`,
-  description: project.description,
+  description: project.summary || project.description,
 }))
 
 export function render(pathname = '/') {

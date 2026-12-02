@@ -90,17 +90,31 @@ export interface FeaturedProject extends ProjectAssets {
   limitations: string
 }
 
+export interface ProjectSpec {
+  label: string
+  value: string
+}
+
+export interface ProjectHighlights {
+  contribution: string[]
+  decision: string[]
+  limitation: string[]
+}
+
 export interface Project extends ProjectAssets {
   id: string
   title: string
   category: string
   description: string
+  summary: string
   tags: string[]
   preview:
     'iot' | 'services' | 'flood' | 'pos' | 'ai' | 'daemon' | 'sdlc' | 'seai'
+  specs: ProjectSpec[]
   contribution: string
   decision: string
   limitation: string
+  highlights: ProjectHighlights
   contentStatus: ContentStatus
   stage?: string
 }
@@ -111,4 +125,40 @@ export interface Practice {
   title: string
   description: string
   example: string
+}
+
+export type ArchNodeTone = 'client' | 'core' | 'service' | 'data' | 'infra'
+export type ArchSide = 'top' | 'right' | 'bottom' | 'left'
+
+export interface ArchNode {
+  id: string
+  label: string
+  sublabel: { en: string; th: string }
+  badge?: string
+  tone: ArchNodeTone
+  x: number
+  y: number
+  width?: number
+  height?: number
+}
+
+export interface ArchEdge {
+  id: string
+  from: string
+  to: string
+  label: { en: string; th: string }
+  style?: 'solid' | 'dashed'
+  fromSide?: ArchSide
+  toSide?: ArchSide
+  curve?: number
+  bidirectional?: boolean
+}
+
+export interface ProjectArchitecture {
+  caption: { en: string; th: string }
+  summary: { en: string; th: string }
+  width?: number
+  height?: number
+  nodes: ArchNode[]
+  edges: ArchEdge[]
 }

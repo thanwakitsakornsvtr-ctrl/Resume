@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowRight, Check, Languages, Music2 } from 'lucide-react'
+import { ArrowRight, Check, Music2 } from 'lucide-react'
 import { useLocaleStore, type Locale } from '../store/useLocaleStore'
 import { useMusicStore } from '../store/useMusicStore'
+import { BrandEmblem } from './Brand'
 
 export function LanguageDialog() {
   const dialog = useRef<HTMLDialogElement>(null)
@@ -40,8 +41,8 @@ export function LanguageDialog() {
         }}
       >
         <div className="language-dialog-top">
-          <span className="language-dialog-icon">
-            <Languages size={24} aria-hidden="true" />
+          <span className="language-dialog-emblem">
+            <BrandEmblem size={44} />
           </span>
           <span className="dialog-wordmark" lang="en">
             <span>Thanwa</span> Kitsakorn<span>.</span>

@@ -106,7 +106,7 @@ export default function App({ pathname = '/' }: { pathname?: string }) {
             <AboutContact />
           </>
         ) : project ? (
-          <ProjectDetail project={project} />
+          <ProjectDetail key={project.id} project={project} />
         ) : (
           <div className="project-page container" data-hero-reveal>
             <h1>{t('Page not found')}</h1>

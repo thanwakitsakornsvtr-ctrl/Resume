@@ -1,0 +1,22 @@
+:root {
+  --font-sans:
+    'Inter', 'Noto Sans Thai', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Modular Scale (1.25 Major Third) */
+  --text-xs: 12px;
+  --text-sm: 13.5px;
+  --text-base: 16px;
+  --text-lg: 20px;
+  --text-xl: 25px;
+  --text-2xl: 31.25px;
+  --text-3xl: 39.06px;
+  --text-display: clamp(42px, 4.6vw, 58px);
+
+  /* Tracking & Leading */
+  --tracking-tight: -0.035em;
+  --tracking-display: -0.045em;
+  --tracking-eyebrow: 0.09em;
+  --leading-tight: 1.15;
+  --leading-snug: 1.3;
+  --leading-body: 1.65;
+}

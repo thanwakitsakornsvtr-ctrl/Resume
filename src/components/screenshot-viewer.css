@@ -6,18 +6,19 @@
   margin: auto;
   padding: 0;
   overflow: hidden;
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-default);
   border-radius: var(--radius-card);
-  background: var(--surface);
-  color: var(--color-ink);
-  box-shadow: var(--shadow-soft);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-obsidian-panel);
 }
 .screenshot-viewer[open] {
   display: flex;
   flex-direction: column;
 }
 .screenshot-viewer::backdrop {
-  background: color-mix(in srgb, var(--color-ink) 72%, transparent);
+  background: rgb(9 10 13 / 74%);
+  backdrop-filter: blur(6px);
 }
 .screenshot-viewer-header {
   display: flex;
@@ -25,19 +26,19 @@
   justify-content: space-between;
   gap: var(--space-2);
   padding: var(--space-2) var(--space-3);
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--border-subtle);
 }
 .screenshot-viewer-header > div:first-child {
   min-width: 0;
 }
 .screenshot-viewer-header p {
-  color: var(--gallery-muted);
+  color: var(--text-muted);
   font-size: 12.8px;
 }
 .screenshot-viewer-header h2 {
   margin: 0;
   font-size: 16px;
-  font-weight: 550;
+  font-weight: 600;
 }
 .screenshot-viewer-actions {
   display: flex;
@@ -53,19 +54,21 @@
   min-height: 48px;
   min-width: 48px;
   padding: var(--space-1) var(--space-2);
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-default);
   border-radius: var(--radius-pill);
-  background: var(--surface);
-  color: var(--color-ink);
+  background: var(--bg-surface);
+  color: var(--text-primary);
   font-size: 14px;
+  font-weight: 550;
 }
 .screenshot-viewer-actions .screenshot-viewer-close {
-  background: var(--color-ink);
-  color: var(--surface);
+  background: var(--bg-obsidian-gloss);
+  border-color: var(--obsidian-800);
+  color: var(--text-on-obsidian);
 }
 .screenshot-viewer-actions button:hover,
 .screenshot-viewer-footer button:hover {
-  border-color: var(--color-accent);
+  border-color: var(--gold-500);
 }
 .screenshot-viewer-canvas {
   flex: 1;
@@ -73,7 +76,7 @@
   overflow: auto;
   padding: var(--space-2);
   overscroll-behavior: contain;
-  background: var(--color-canvas);
+  background: var(--bg-canvas);
 }
 .screenshot-viewer-canvas img {
   display: block;
@@ -92,10 +95,10 @@
   justify-content: center;
   gap: var(--space-3);
   padding: var(--space-1) var(--space-2);
-  border-top: 1px solid var(--border);
+  border-top: 1px solid var(--border-subtle);
 }
 .screenshot-viewer-footer > span {
-  color: var(--gallery-muted);
+  color: var(--text-muted);
   font-size: 14px;
   font-variant-numeric: tabular-nums;
 }

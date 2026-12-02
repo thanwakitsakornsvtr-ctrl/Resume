@@ -154,6 +154,20 @@ export const thaiMessages = {
   'SYSTEM WORKFLOW': 'กระบวนการพัฒนาระบบ',
   'From root-cause analysis to production delivery.':
     'ตั้งแต่การวิเคราะห์สาเหตุจากหลักฐานไปจนถึงการส่งมอบระบบขึ้นใช้งานจริง',
+  'Key specifications': 'ข้อมูลจำเพาะหลัก',
+  'All other projects in the portfolio, kept concise for quick comparison.':
+    'รวมผลงานอื่นทั้งหมดในพอร์ตโฟลิโอ จัดเรียงแบบกระชับเพื่อให้เปรียบเทียบได้ทันที',
+  'Architecture diagram': 'ไดอะแกรมสถาปัตยกรรม',
+  'Project visual view': 'มุมมองภาพประกอบโปรเจกต์',
+  'Hover or select a node to trace relationships.':
+    'ชี้หรือคลิกที่โหนดเพื่อดูเส้นเชื่อมความสัมพันธ์',
+  Relationships: 'ความสัมพันธ์',
+  Client: 'ฝั่งผู้ใช้',
+  Core: 'แกนระบบ',
+  'Service / Infra': 'บริการ / โครงสร้าง',
+  Data: 'ฐานข้อมูล',
+  'Expand diagram': 'ขยายไดอะแกรม',
+  Close: 'ปิด',
 } as const
 
 export type Message = keyof typeof thaiMessages

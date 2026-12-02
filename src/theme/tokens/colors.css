@@ -1,0 +1,102 @@
+:root {
+  /* 60% Porcelain & Surface */
+  --bg-canvas: #f6f6f8;
+  --bg-canvas-alt: #fafafc;
+  --bg-surface: #ffffff;
+  --bg-surface-subtle: #f2f3f6;
+  --bg-surface-muted: #ebedf2;
+  --bg-surface-glass: rgb(255 255 255 / 88%);
+  --bg-surface-glass-strong: rgb(255 255 255 / 95%);
+
+  /* Borders */
+  --border-subtle: #e4e6ec;
+  --border-default: #d6d9e2;
+  --border-strong: #9ea3b0;
+  --border-gold-subtle: rgb(197 155 56 / 32%);
+  --border-gold-strong: rgb(197 155 56 / 58%);
+  --border-on-obsidian: rgb(255 255 255 / 12%);
+  --border-obsidian-gold: rgb(229 193 108 / 34%);
+
+  /* 30% Glossy Obsidian Depth */
+  --obsidian-950: #090a0d;
+  --obsidian-900: #111216;
+  --obsidian-800: #1c1e24;
+  --obsidian-700: #272a32;
+  --bg-obsidian-gloss: linear-gradient(
+    180deg,
+    #272930 0%,
+    #121318 54%,
+    #090a0d 100%
+  );
+  --bg-obsidian-gloss-hover: linear-gradient(
+    180deg,
+    #32353f 0%,
+    #171920 54%,
+    #0c0d11 100%
+  );
+  --bg-obsidian-panel: linear-gradient(
+    155deg,
+    #21232b 0%,
+    #121318 52%,
+    #090a0d 100%
+  );
+
+  /* 10% Metallic & Burnished Gold (WCAG AA compliant) */
+  --gold-100: #faf6eb;
+  --gold-200: #f3e6be;
+  --gold-300: #f5e1a4;
+  --gold-400: #dfc070;
+  --gold-500: #c59b38;
+  --gold-600: #9a7420;
+  --gold-700: #7c5b14;
+
+  /* Text Hierarchy */
+  --text-primary: #111216;
+  --text-secondary: #4e525d;
+  --text-muted: #666b78;
+  --text-on-obsidian: #f7f7f9;
+  --text-muted-on-obsidian: #b4b9c5;
+  --text-gold-on-light: #7c5b14;
+  --text-gold-on-dark: #dfc070;
+
+  /* Selection */
+  --selection-bg: #f3e6be;
+  --selection-text: #111216;
+
+  /* Semantic Status */
+  --status-online-bg: #edf8f1;
+  --status-online-border: #c6ebd3;
+  --status-online-text: #166534;
+  --status-online-dot: #22c55e;
+  --status-live-bg: var(--gold-100);
+  --status-live-border: var(--gold-200);
+  --status-live-text: var(--gold-700);
+  --status-live-dot: var(--gold-500);
+  --status-neutral-bg: #f2f3f6;
+  --status-neutral-border: #e1e3ea;
+  --status-neutral-text: #4e525d;
+  --status-neutral-dot: #8c919e;
+
+  /* Semantic Color Aliases */
+  --color-canvas: var(--bg-canvas);
+  --color-canvas-subtle: var(--bg-canvas-alt);
+  --color-surface: var(--bg-surface);
+  --color-surface-inset: var(--bg-surface-subtle);
+  --color-surface-elevated: var(--bg-surface-glass);
+  --color-obsidian-950: var(--obsidian-950);
+  --color-obsidian-900: var(--obsidian-900);
+  --color-obsidian-800: var(--obsidian-800);
+  --color-obsidian-700: var(--obsidian-700);
+  --color-gold-200: var(--gold-200);
+  --color-gold-300: var(--gold-300);
+  --color-gold-400: var(--gold-400);
+  --color-gold-500: var(--gold-500);
+  --color-gold-700: var(--gold-700);
+  --color-gold-tint: var(--gold-100);
+  --color-ink: var(--text-primary);
+  --color-ink-inverse: var(--text-on-obsidian);
+  --color-muted: var(--text-muted);
+  --color-accent: var(--gold-700);
+  --surface: var(--bg-surface);
+  --border: var(--border-subtle);
+}

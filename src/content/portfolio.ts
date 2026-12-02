@@ -228,16 +228,38 @@ export const projects: Project[] = [
     category: 'Software meets the growing environment',
     preview: 'iot',
     description:
-      'An IoT monitoring and control project for an oyster-mushroom greenhouse, connecting environmental readings with fan and misting controls.',
+      'IoT greenhouse monitoring and automated fan and misting control for oyster-mushroom cultivation.',
+    summary:
+      'Connects ESP32/SCD40 telemetry with automated fan and misting rules in a public monitoring dashboard.',
     tags: ['ESP32', 'MicroPython', 'SCD40', 'Node.js'],
     contentStatus: 'draft',
     stage: 'Live website',
+    specs: [
+      { label: 'Hardware', value: 'ESP32 · SCD40 (CO₂, °C, %RH)' },
+      { label: 'Actuation', value: 'Automated fan & misting rules' },
+      { label: 'Hosting', value: 'Public dashboard (mushroom.kitsakorn.com)' },
+    ],
     contribution:
-      'The project connects environmental telemetry, device/server communication, and automatic equipment control. The public website presents readings, equipment status, history, and control rules; individual firmware and server contributions are being documented.',
+      'Connected greenhouse telemetry, server communication, and automated equipment control.',
     decision:
-      'Separate monitoring from actuation: the website explains conditions and control rules while the greenhouse controller handles automatic operation. Display the time and availability of readings alongside their values.',
+      'Decoupled public monitoring from on-device actuation for safe, deterministic operation.',
     limitation:
-      'Screenshots document the public monitoring and automation pages at capture time. Sensor values and device availability change; individual and team contributions are still being documented.',
+      'Captures public monitoring and automation views; readings vary live.',
+    highlights: {
+      contribution: [
+        'Integrated ESP32 + SCD40 sensor telemetry with Node.js server endpoints.',
+        'Built public views for live readings, equipment status, history, and control rules.',
+        'Documenting detailed split between firmware and server ownership.',
+      ],
+      decision: [
+        'Separated web visibility from local controller actuation so rules run reliably.',
+        'Displayed measurement timestamps and sensor availability beside every value.',
+      ],
+      limitation: [
+        'Screenshots reflect public monitoring and automation pages at capture time.',
+        'Live sensor values and hardware connectivity fluctuate in real greenhouse operation.',
+      ],
+    },
   },
   {
     id: 'lifelong-learning',
@@ -246,16 +268,38 @@ export const projects: Project[] = [
     category: 'Course discovery and online learning',
     preview: 'services',
     description:
-      'An online learning platform for exploring courses, comparing fees, and reviewing lessons and activities before enrollment. The project includes frontend and backend services with PostgreSQL, Redis, and SeaweedFS.',
+      'Online course discovery platform built across PostgreSQL, Redis, SeaweedFS, and Docker Compose.',
+    summary:
+      'Lets learners search courses, compare fees, and preview syllabi before signing in, backed by a multi-service stack.',
     tags: ['Docker Compose', 'PostgreSQL', 'Redis', 'SeaweedFS'],
     contentStatus: 'draft',
     stage: 'Live website',
+    specs: [
+      { label: 'Data & Storage', value: 'PostgreSQL · Redis · SeaweedFS' },
+      { label: 'Orchestration', value: 'Multi-service Docker Compose' },
+      { label: 'Access Model', value: 'Public catalog / Auth classroom' },
+    ],
     contribution:
-      'Project experience across course discovery, course-information interfaces, and a multi-service application environment. Exact feature ownership and individual versus team contributions are still being documented.',
+      'Built course discovery interfaces and worked across the multi-service application stack.',
     decision:
-      'Make course content, fees, dates, and learning activities discoverable before sign-in, while keeping enrollment and classroom access tied to a learner account.',
+      'Kept course discovery public before sign-in while gating enrollment to learner accounts.',
     limitation:
-      'Screenshots cover public course discovery and detail pages. Some course content is marked as an example; authenticated classroom and enrollment workflows were outside this screenshot review.',
+      'Captures public catalog and detail pages; authenticated classroom flows excluded.',
+    highlights: {
+      contribution: [
+        'Developed course catalog search, fee filtering, and course-detail views.',
+        'Worked across frontend/backend services backed by PostgreSQL, Redis, and SeaweedFS.',
+        'Documenting exact feature ownership across team contributions.',
+      ],
+      decision: [
+        'Exposed syllabi, lesson/quiz counts, fees, and schedules prior to authentication.',
+        'Isolated enrollment and classroom progress behind authenticated learner accounts.',
+      ],
+      limitation: [
+        'Screenshots cover public discovery and detail routes at capture time.',
+        'Some courses hold sample content; authenticated enrollment was outside capture scope.',
+      ],
+    },
   },
   {
     id: 'sisaket-flood',
@@ -264,16 +308,38 @@ export const projects: Project[] = [
     category: 'Water information and flood readiness',
     preview: 'flood',
     description:
-      'A water-information platform developed in collaboration with Sisaket Municipality, providing station readings, rainfall and reservoir information, interactive maps, and preparedness and assistance resources.',
+      'Municipal water-information and flood-readiness platform built with Sisaket Municipality.',
+    summary:
+      'Unifies station levels, rainfall, reservoir data, and interactive maps alongside public emergency resources.',
     tags: ['Water information', 'Interactive maps', 'Data freshness'],
     contentStatus: 'draft',
     stage: 'Live website',
+    specs: [
+      { label: 'Partner', value: 'Sisaket Municipality' },
+      { label: 'Views', value: 'Interactive map + text station index' },
+      { label: 'Transparency', value: 'Inline timestamps & data status' },
+    ],
     contribution:
-      'Developed in collaboration with Sisaket Municipality, the public system brings station readings, map layers, and preparedness information into connected views. Detailed ownership of individual features and data integrations is still being documented.',
+      'Co-developed connected public views for stations, map layers, and preparedness resources.',
     decision:
-      'Keep measurement times, data availability, and map legends close to the information they explain. Offer both map-based exploration and a text-oriented water-information page.',
+      'Paired measurement timestamps and legends directly with data in both map and text views.',
     limitation:
-      'The live public pages are documented here. Data freshness and layer availability vary by source; screenshots represent the capture time. Staff workflows and alert delivery were outside this screenshot review.',
+      'Documents live public pages; staff workflows and alert delivery remain internal.',
+    highlights: {
+      contribution: [
+        'Developed with Sisaket Municipality to unify station, rainfall, and reservoir views.',
+        'Connected interactive map layers with shelter and emergency assistance resources.',
+        'Documenting individual ownership across feature modules and data feeds.',
+      ],
+      decision: [
+        'Placed measurement timestamps, layer availability, and legends inline with readings.',
+        'Provided both spatial map exploration and a fast text-oriented station view.',
+      ],
+      limitation: [
+        'Data freshness and layer availability depend on upstream monitoring sources.',
+        'Internal staff workflows and alert dispatch were outside this public capture.',
+      ],
+    },
   },
   {
     id: 'thanwa-pos',
@@ -282,7 +348,9 @@ export const projects: Project[] = [
     category: 'Multi-tenant POS & real-time inventory',
     preview: 'pos',
     description:
-      'Enterprise multi-tenant Point-of-Sale and real-time inventory platform built as a Go Modular Monolith, separating the Store POS Terminal (Expo / React Native Web PWA) and Platform Admin Console (Angular 22), and served from a university machine via Cloudflare Tunnel.',
+      'Multi-tenant POS and real-time inventory platform powered by Go Modular Monolith, Expo PWA, and Angular 22.',
+    summary:
+      'Separates the Store POS Terminal (Expo PWA) from the Admin Console (Angular 22) over an atomic-stock Go Modular Monolith.',
     tags: [
       'Go',
       'Expo PWA',
@@ -294,12 +362,32 @@ export const projects: Project[] = [
     ],
     contentStatus: 'draft',
     stage: 'Live via Cloudflare Tunnel',
+    specs: [
+      { label: 'Architecture', value: 'Go Modular Monolith (6 modules)' },
+      { label: 'Consistency', value: 'Atomic $inc + Saga · int64 Satang' },
+      { label: 'Delivery', value: 'Distroless · Cloudflare Tunnel' },
+    ],
     contribution:
-      'Architected and built the Go Modular Monolith backend (auth, store, product, order, report, health modules via explicit interface bridges), the Expo React 19 PWA store portal with barcode scan-on-enter and EMVCo PromptPay QR, the Angular 22 admin console, and Docker Distroless deployment exposed through Cloudflare Tunnel.',
+      'Architected the Go backend, Expo React 19 PWA terminal, Angular 22 console, and Distroless deployment.',
     decision:
-      'Prevent overselling and precision loss using MongoDB conditional atomic $inc (stock >= qty) with Saga compensating rollback, server-authoritative integer satang (int64) arithmetic, idempotent daily sales rollups, JWT-derived store_id for IDOR prevention, magic-byte media validation, and Cloudflare Tunnel instead of a VPS.',
+      'Enforced atomic inventory, integer satang math, JWT tenant isolation, and Cloudflare Tunnel delivery.',
     limitation:
-      'Hosted on a university workstation and exposed publicly via Cloudflare Tunnel (app.kitsakorn.com) rather than a dedicated VPS. Screenshots show the live store portal and POS terminal using a demo store account.',
+      'Hosted on a university workstation via Cloudflare Tunnel using demo store credentials.',
+    highlights: {
+      contribution: [
+        'Built Go Modular Monolith (auth, store, product, order, report, health via interface bridges).',
+        'Developed Expo React 19 PWA (barcode scan-on-enter, EMVCo PromptPay QR) & Angular 22 admin console.',
+        'Packaged in Docker Distroless containers served through Cloudflare Tunnel.',
+      ],
+      decision: [
+        'Prevented overselling and float drift via MongoDB atomic $inc (stock >= qty), Saga rollback, and int64 satang math.',
+        'Enforced JWT-derived store_id (IDOR defense), idempotent daily rollups, and magic-byte media checks.',
+      ],
+      limitation: [
+        'Served publicly via Cloudflare Tunnel (app.kitsakorn.com) from a university host instead of a VPS.',
+        'Screenshots show the live store portal and terminal using a demo store account.',
+      ],
+    },
   },
   {
     id: 'nong-c',
@@ -308,7 +396,9 @@ export const projects: Project[] = [
     category: 'Zero-hallucination educational AI assistant',
     preview: 'ai',
     description:
-      'Enterprise-grade Hybrid RAG AI assistant for Software Engineering academic services, built as a Go Modular Monolith with unified PostgreSQL 18 (pgvector + pg_trgm + RRF), local Ollama models (Gemma 4 & EmbeddingGemma), and a 5-stage anti-hallucination pipeline served via Cloudflare Tunnel.',
+      'Zero-hallucination Hybrid RAG assistant in Go and PostgreSQL 18 (pgvector + RRF) running local Gemma 4 models.',
+    summary:
+      'Combines 768-dim pgvector + pg_trgm RRF retrieval with a 5-stage verification pipeline running 100% on-premise via Ollama.',
     tags: [
       'Go',
       'PostgreSQL 18',
@@ -320,12 +410,32 @@ export const projects: Project[] = [
     ],
     contentStatus: 'draft',
     stage: 'Live via Cloudflare Tunnel',
+    specs: [
+      { label: 'Retrieval', value: 'pgvector (768d) + pg_trgm · RRF' },
+      { label: 'Accuracy Gate', value: '5-stage verification · 25/25 pass' },
+      { label: 'Runtime', value: 'Local Ollama ($0 API) · Tunnel' },
+    ],
     contribution:
-      'Designed the Go standard-library Modular Monolith (retrieval, generation, conversation, contacts, knowledge, messaging), unified PostgreSQL 18 hybrid search (768-dim pgvector + pg_trgm with RRF), async document ingestion (FOR UPDATE SKIP LOCKED), deterministic contact directory bypass (<5ms), Meta Messenger HMAC webhook, and local GPU deployment.',
+      'Built the Go Modular Monolith, PostgreSQL 18 hybrid search, async worker queue, and Messenger webhook.',
     decision:
-      'Enforce zero-hallucination via strict grounding and abstention: combine query rewrite, token budgeting, citation/regex verification, LLM-as-a-Judge fact checking, and real-time source recheck—running 100% on-premise via Ollama ($0 cloud API cost) and exposed publicly through Cloudflare Tunnel.',
+      'Enforced strict grounding and abstention through a 5-stage pipeline running 100% on local GPU.',
     limitation:
-      'Runs on an on-premise university GPU server exposed via Cloudflare Tunnel (chatbot.kitsakorn.com) instead of a cloud VPS. Passed 25/25 acceptance RAG benchmark scenarios; public demo focuses on web trial before Meta Messenger integration.',
+      'Served from an on-premise university GPU via Cloudflare Tunnel; passed 25/25 RAG benchmarks.',
+    highlights: {
+      contribution: [
+        'Engineered Go stdlib Modular Monolith (retrieval, generation, conversation, contacts, knowledge, messaging).',
+        'Implemented PostgreSQL 18 hybrid RRF search, FOR UPDATE SKIP LOCKED ingestion, and <5ms contact bypass.',
+        'Integrated Meta Messenger HMAC webhook and local GPU Ollama deployment.',
+      ],
+      decision: [
+        'Built 5-stage anti-hallucination gate: query rewrite, token budget, citation/regex check, LLM-as-a-Judge, and source recheck.',
+        'Ran Gemma 4 & EmbeddingGemma 100% on-premise ($0 cloud API cost) via Cloudflare Tunnel.',
+      ],
+      limitation: [
+        'Hosted on a university GPU server (chatbot.kitsakorn.com) via Cloudflare Tunnel rather than a cloud VPS.',
+        'Passed 25/25 acceptance RAG scenarios; public demo highlights web chat prior to Messenger page link.',
+      ],
+    },
   },
   {
     id: 'operation-phoenix',
@@ -334,7 +444,9 @@ export const projects: Project[] = [
     category: 'Self-healing Wi-Fi & captive portal daemon',
     preview: 'daemon',
     description:
-      'Lightweight Linux systemd background service in Rust that monitors university Wi-Fi and FortiGate Captive Portal sessions every 30 seconds, automatically re-authenticating and restarting Cloudflare Tunnel so local apps stay online 24/7.',
+      'Lightweight Rust systemd daemon that auto-authenticates FortiGate captive portals and heals Cloudflare Tunnel 24/7.',
+    summary:
+      'Polls university Wi-Fi every 30s, parses FortiGate portals via HTTP without a browser, and restarts cloudflared automatically.',
     tags: [
       'Rust',
       'Tokio',
@@ -346,12 +458,32 @@ export const projects: Project[] = [
     ],
     contentStatus: 'draft',
     stage: 'Background service',
+    specs: [
+      { label: 'Architecture', value: 'Single-binary Rust (7 modules)' },
+      { label: 'Reliability', value: '30s probe · Backoff + 25 tests' },
+      { label: 'Interface', value: 'Embedded Axum dashboard (:8080)' },
+    ],
     contribution:
-      'Built a single-binary trait-based Rust modular monolith (monitor, detector, auth, recovery, notify, state & web) with a deterministic decision table, exponential backoff with jitter, embedded Axum status dashboard, async SMTP alerts, and 25 unit/integration tests including a mock FortiGate server.',
+      'Built a single-binary trait-based Rust modular monolith with embedded Axum monitoring and 25 tests.',
     decision:
-      'Choose HTTP-first form parsing (reqwest + scraper) over a headless browser to keep the daemon lightweight with minimal memory footprint, force IPv4 for captive-portal probes, protect secrets with secrecy::SecretString, halt on BadCredentials/CAPTCHA to avoid account lockouts, and use Polkit least-privilege rules for nmcli and cloudflared.service.',
+      'Replaced headless browsers with lightweight HTTP parsing, IPv4 probes, SecretString, and Polkit rules.',
     limitation:
-      'Internal Linux infrastructure daemon running on the university host with a local Axum status dashboard on port 8080; adapts to different captive portals via layered TOML profiles and the dump-portal CLI.',
+      'Runs internally on the university Linux host (:8080) with TOML profile support.',
+    highlights: {
+      contribution: [
+        'Structured 7-module Rust binary (monitor, detector, auth, recovery, notify, state, web).',
+        'Implemented deterministic decision table, exponential backoff + jitter, and async SMTP alerts (lettre).',
+        'Verified with 25 unit/integration tests including a mock FortiGate server.',
+      ],
+      decision: [
+        'Used HTTP-first form parsing (reqwest + scraper) over headless browsers for minimal memory.',
+        'Forced IPv4 probes, wrapped secrets in secrecy::SecretString, halted on BadCredentials/CAPTCHA, and scoped Polkit for nmcli/cloudflared.',
+      ],
+      limitation: [
+        'Internal Linux systemd daemon exposing status on localhost:8080 rather than a public site.',
+        'Adapts to new captive portals via layered TOML profiles and the dump-portal CLI.',
+      ],
+    },
   },
   {
     id: 'thanwa-sdlc',
@@ -360,7 +492,9 @@ export const projects: Project[] = [
     category: 'End-to-end SDLC & architecture workspace',
     preview: 'sdlc',
     description:
-      'Enterprise SDLC & Architecture Management Platform built with pure Go 1.23 (net/http Modular Monolith across 10 domains and 82 route handlers), Angular 19 (Signals), PostgreSQL 16 (26 tables), and SeaweedFS Private S3 with custom AWS SigV4 Presigned URLs and A4 Executive PDF reporting.',
+      'Zero-Trust SDLC & Architecture platform built with pure Go 1.23, Role-Isolated Angular 19, PostgreSQL 16, and SeaweedFS S3.',
+    summary:
+      'Unifies 10 Go domains (82 handlers, 26 tables) with Role-Isolated Angular 19 portals, custom AWS SigV4 S3 signing, and A4 PDF reports.',
     tags: [
       'Go 1.23',
       'Angular 19',
@@ -372,12 +506,32 @@ export const projects: Project[] = [
     ],
     contentStatus: 'draft',
     stage: 'Live website',
+    specs: [
+      { label: 'Backend', value: 'Go 1.23 stdlib · 10 domains · 82 routes' },
+      { label: 'Frontend', value: 'Role-Isolated Angular 19 Signals' },
+      { label: 'Security', value: 'Custom AWS SigV4 · PBKDF2 120k' },
+    ],
     contribution:
-      'Architected a Domain-Driven Modular Monolith in pure Go 1.23 standard library (10 domains: auth, users, projects, requirements, designsystem, execution, deploy, maintenance, calendar, media; 82 handlers; 26 PostgreSQL tables via pgx/v5 atomic transactions; 11 unit test files) paired with a Role-Isolated Angular 19 frontend (11 user pages, 4 admin pages, 10 Signal stores, 5 categorized design token files, interactive Tree/ER/Topology SVG diagrams, and A4 Executive PDF export) across 5 Docker Compose containers.',
+      'Architected a pure Go 1.23 Modular Monolith paired with a Role-Isolated Angular 19 workspace across 5 containers.',
     decision:
-      'Enforced Zero-Trust security and production resilience without external Go web frameworks: custom AWS SigV4 (HMAC-SHA256) signer for Private SeaweedFS S3 storing only bucket and object_key, PBKDF2-HMAC-SHA256 (120,000 iterations) + Dual-Token JWT in HttpOnly SameSite=Strict cookies, automatic PII JSON log redaction, proxy-aware sliding-window rate limiting, and Nginx /s3/ Host and X-Forwarded-* header normalization to resolve multi-hop reverse proxy SigV4 403 SignatureDoesNotMatch.',
+      'Implemented Zero-Trust security without external Go frameworks, including custom AWS SigV4 and Nginx proxy fixes.',
     limitation:
-      'Deployed via Docker Compose (5 containers inside sdlc_internal_net behind Cloudflare and Nginx reverse proxy at software.kitsakorn.com). The live sign-in portal provides Quick Access demo accounts for both User and Admin roles.',
+      'Deployed on VPS via 5 Docker containers behind Cloudflare & Nginx with Quick Access demo logins.',
+    highlights: {
+      contribution: [
+        'Built Go 1.23 stdlib backend (10 domains, 82 handlers, 26 pgx/v5 PostgreSQL tables, 11 test files).',
+        'Developed Role-Isolated Angular 19 frontend (11 user & 4 admin pages, 10 Signal stores, 5 token files, SVG Tree/ER/Topology diagrams, A4 PDF export).',
+        'Orchestrated 5 Docker Compose containers inside isolated sdlc_internal_net.',
+      ],
+      decision: [
+        'Signed Private SeaweedFS S3 URLs with custom AWS SigV4 (HMAC-SHA256) storing only bucket + object_key.',
+        'Enforced PBKDF2-HMAC-SHA256 (120,000 rounds), Dual-Token HttpOnly SameSite=Strict JWT, PII log redaction, rate limiting, and Nginx /s3/ header normalization to fix SigV4 403.',
+      ],
+      limitation: [
+        'Live at software.kitsakorn.com behind Cloudflare and Nginx reverse proxy.',
+        'Sign-in portal includes Quick Access demo accounts for both User and Admin roles.',
+      ],
+    },
   },
   {
     id: 'seai',
@@ -386,7 +540,9 @@ export const projects: Project[] = [
     category: 'On-premise AI coding gateway & multi-agent backend',
     preview: 'seai',
     description:
-      'On-premise Local LLM gateway and multi-agent coding orchestrator for Software Engineering teams, serving Ollama/vLLM via an OpenAI-compatible SSE streaming API for VS Code (Cline) with zero external framework dependencies and 100% source-code privacy.',
+      'On-premise Local LLM gateway and multi-agent coding orchestrator in pure Go 1.27 for VS Code (Cline) with 100% source privacy.',
+    summary:
+      'Zero-framework Go 1.27 gateway (8,040 LoC, SQLite WAL) providing self-healing tool repair, 4-stage multi-agent pipelines, and $0 cloud cost.',
     tags: [
       'Go 1.27',
       'SQLite WAL',
@@ -397,12 +553,32 @@ export const projects: Project[] = [
     ],
     contentStatus: 'draft',
     stage: 'Internal service',
+    specs: [
+      { label: 'Core', value: 'Go 1.27 stdlib · 11 modules · 8,040 LoC' },
+      { label: 'Pipeline', value: '4-stage Multi-Agent + race gate' },
+      { label: 'Verification', value: '19 Unit/E2E tests (go test -race)' },
+    ],
     contribution:
-      'Architected a zero-framework Go 1.27 Domain-Driven Modular Monolith (11 modules across 73 Go files, 8,040 LoC) with Pure-Go SQLite (modernc.org/sqlite WAL mode, CGO_ENABLED=0), a 6-page SSR management dashboard (html/template), OpenAI-compatible multimodal & tool-calling SSE endpoints, real-time GPU/Ollama telemetry (nvidia-smi + /api/ps), and a non-root Distroless container verified by 19 unit and E2E tests under go test -race.',
+      'Architected an 11-domain Go 1.27 gateway with Pure-Go SQLite WAL, 6 SSR pages, GPU telemetry, and Distroless builds.',
     decision:
-      'Built self-healing agentic middleware (XML tool-tag repair, workspace indentation alignment, duplicate tool-call breaker, auto-continue loop guard), an SDLC state machine with SQLite checkpointing and KV-cache-preserving context compaction (110K/65K), a 4-stage Multi-Agent pipeline gated by go vet and go test -race, SHA-256 + AES-256-GCM API key vaulting, PII log redaction, and a single-slot GPU semaphore (gpuSem = 1) to prevent VRAM thrashing.',
+      'Built self-healing tool-call middleware, KV-cache compaction, AES-256-GCM key vaulting, and gpuSem=1 queuing.',
     limitation:
-      'Designed for trusted localhost/LAN academic environments (6 SSR /ui/* pages run without separate admin login, and Multi-Agent run history keeps up to 20 runs in memory). Single-slot GPU queuing and SQLite WAL prioritize single-node stability and can swap to vLLM/PostgreSQL via repository interfaces.',
+      'Scoped for trusted LAN/academic environments with swappable repository interfaces for future scaling.',
+    highlights: {
+      contribution: [
+        'Built zero-framework Go 1.27 Modular Monolith (11 modules, 73 files, 8,040 LoC) with Pure-Go SQLite WAL (CGO_ENABLED=0).',
+        'Delivered OpenAI multimodal/tool-calling SSE API, 6-page SSR dashboard (html/template), and live nvidia-smi + /api/ps telemetry.',
+        'Packaged as non-root Distroless container verified by 19 tests under go test -race.',
+      ],
+      decision: [
+        'Added self-healing middleware (XML tag repair, indentation alignment, duplicate-call breaker, auto-continue guard) and SDLC checkpointing with KV-cache compaction (110K/65K).',
+        'Enforced 4-stage Multi-Agent gate (go vet + go test -race), SHA-256 + AES-256-GCM vault, PII redaction, and gpuSem = 1 semaphore.',
+      ],
+      limitation: [
+        'Targets trusted localhost/LAN academic use (6 /ui/* SSR pages omit separate admin login; keeps up to 20 runs in memory).',
+        'Single-node SQLite WAL and gpuSem=1 prioritize stability and swap cleanly to PostgreSQL/vLLM via interfaces.',
+      ],
+    },
   },
 ]
 

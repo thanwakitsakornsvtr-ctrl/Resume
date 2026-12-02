@@ -9,6 +9,7 @@ import {
   Mail,
 } from 'lucide-react'
 import { SectionHeading } from '../components/ui'
+import { BrandEmblem } from '../components/Brand'
 import { useCopyEmail } from '../hooks/usePortfolioEffects'
 
 export function AboutContact() {
@@ -40,7 +41,7 @@ export function AboutContact() {
               <span className="profile-orbit orbit-one" />
               <span className="profile-orbit orbit-two" />
               <div className="profile-monogram">
-                <span>TK</span>
+                <BrandEmblem size={68} />
               </div>
               <span className="profile-art-caption">
                 <span className="status-dot" />

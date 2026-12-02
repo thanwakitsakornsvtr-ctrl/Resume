@@ -192,49 +192,117 @@ export const thaiContent: typeof en = {
       ...en.projects[0]!,
       category: 'เชื่อมซอฟต์แวร์กับสภาพแวดล้อมจริง',
       description:
-        'โปรเจกต์ติดตามสภาพแวดล้อมและควบคุมอุปกรณ์ในโรงเรือนเพาะเห็ดนางฟ้า เชื่อมข้อมูลเซนเซอร์กับพัดลมและระบบพ่นหมอก',
+        'ระบบติดตามสภาพโรงเรือนเพาะเห็ดนางฟ้าและควบคุมพัดลมกับระบบพ่นหมอกอัตโนมัติ',
+      summary:
+        'เชื่อมข้อมูลเซนเซอร์ ESP32/SCD40 เข้ากับเกณฑ์สั่งงานพัดลมและพ่นหมอกอัตโนมัติบนหน้าเว็บสาธารณะ',
       stage: 'เว็บไซต์ออนไลน์',
+      specs: [
+        { label: 'ฮาร์ดแวร์', value: 'ESP32 · SCD40 (CO₂, °C, %RH)' },
+        { label: 'การสั่งงาน', value: 'ควบคุมพัดลมและพ่นหมอกอัตโนมัติ' },
+        { label: 'การเผยแพร่', value: 'เว็บสาธารณะ (mushroom.kitsakorn.com)' },
+      ],
       contribution:
-        'โปรเจกต์เชื่อมข้อมูลสภาพแวดล้อม การสื่อสารอุปกรณ์กับ Server และการควบคุมอัตโนมัติ หน้าเว็บแสดงค่าที่วัดได้ สถานะอุปกรณ์ ประวัติ และเกณฑ์การทำงาน โดยกำลังสรุปขอบเขตงานส่วนบุคคลด้าน Firmware และ Server',
+        'เชื่อมข้อมูลสภาพแวดล้อม การสื่อสารกับ Server และการควบคุมอุปกรณ์อัตโนมัติ',
       decision:
-        'แยกหน้าที่ติดตามข้อมูลออกจากการสั่งอุปกรณ์ หน้าเว็บอธิบายสภาพโรงเรือนและเกณฑ์การทำงาน ส่วนกล่องควบคุมดูแลอุปกรณ์อัตโนมัติ พร้อมแสดงเวลาที่ได้รับข้อมูลและความพร้อมของค่าที่วัดได้',
+        'แยกหน้าติดตามข้อมูลออกจากการสั่งงานของกล่องควบคุมเพื่อความเสถียรในการทำงาน',
       limitation:
-        'ภาพครอบคลุมหน้าติดตามโรงเรือนและอธิบายการทำงานอัตโนมัติ ณ เวลาบันทึก ค่าเซนเซอร์และสถานะอุปกรณ์เปลี่ยนแปลงได้ ส่วนขอบเขตงานส่วนบุคคลและงานร่วมกับทีมกำลังจัดทำเพิ่มเติม',
+        'ภาพแสดงหน้าติดตามและคำอธิบายระบบอัตโนมัติ ณ เวลาที่บันทึก ค่าจริงเปลี่ยนแปลงตามโรงเรือน',
+      highlights: {
+        contribution: [
+          'เชื่อมค่าจากเซนเซอร์ ESP32 + SCD40 ส่งเข้าสู่บริการฝั่ง Node.js',
+          'หน้าเว็บแสดงค่าที่วัดได้ สถานะอุปกรณ์ ประวัติ และเกณฑ์การทำงานอัตโนมัติ',
+          'อยู่ระหว่างสรุปขอบเขตงานส่วนบุคคลด้าน Firmware และ Server เพิ่มเติม',
+        ],
+        decision: [
+          'แยกหน้าที่แสดงผลบนเว็บออกจากการควบคุมจริงที่กล่องควบคุมโรงเรือน',
+          'แสดงเวลาตรวจวัดและความพร้อมของข้อมูลคู่กับตัวเลขทุกจุด',
+        ],
+        limitation: [
+          'ภาพหน้าจอครอบคลุมหน้าติดตามสาธารณะและหน้าอธิบายการทำงาน ณ เวลาบันทึก',
+          'ค่าเซนเซอร์และสถานะอุปกรณ์เปลี่ยนแปลงตามสภาพแวดล้อมจริงของโรงเรือน',
+        ],
+      },
     },
     {
       ...en.projects[1]!,
       category: 'ค้นหาหลักสูตรและเรียนรู้ออนไลน์',
       description:
-        'แพลตฟอร์มเรียนออนไลน์สำหรับค้นหาหลักสูตร เปรียบเทียบค่าเรียน และดูบทเรียนกับกิจกรรมก่อนสมัคร โปรเจกต์มีทั้ง Frontend, Backend, PostgreSQL, Redis และ SeaweedFS',
+        'แพลตฟอร์มค้นหาหลักสูตรและเรียนออนไลน์บน PostgreSQL, Redis, SeaweedFS และ Docker Compose',
+      summary:
+        'ค้นหาหลักสูตร เปรียบเทียบค่าเรียน และดูบทเรียนก่อนสมัคร บนระบบหลายบริการที่จัดการด้วย Docker Compose',
       stage: 'เว็บไซต์ออนไลน์',
+      specs: [
+        { label: 'ข้อมูลและไฟล์', value: 'PostgreSQL · Redis · SeaweedFS' },
+        { label: 'โครงสร้าง', value: 'Multi-service Docker Compose' },
+        { label: 'การเข้าถึง', value: 'ดูหลักสูตรอิสระ / เรียนผ่านบัญชี' },
+      ],
       contribution:
-        'ประสบการณ์จากการค้นหาหลักสูตร หน้าข้อมูลหลักสูตร และการทำงานกับแอปพลิเคชันหลายบริการ โดยกำลังระบุฟีเจอร์ที่รับผิดชอบเองและส่วนที่ทำร่วมกับทีมให้ชัดเจน',
+        'พัฒนาส่วนค้นหาหลักสูตร หน้าข้อมูลหลักสูตร และทำงานร่วมกับระบบหลายบริการ',
       decision:
-        'ให้ผู้เรียนดูเนื้อหา ค่าเรียน วันเรียน และกิจกรรมได้ก่อนเข้าสู่ระบบ แล้วใช้บัญชีผู้เรียนในขั้นตอนสมัครและเข้าห้องเรียน',
+        'เปิดให้ผู้เรียนดูรายละเอียด ค่าเรียน และกิจกรรมได้ก่อนล็อกอิน โดยแยกการสมัครไว้หลังบัญชีผู้ใช้',
       limitation:
-        'ภาพครอบคลุมหน้าค้นหาและรายละเอียดหลักสูตรที่เปิดดูได้สาธารณะ บางหลักสูตรระบุว่าเป็นเนื้อหาตัวอย่าง การเข้าห้องเรียนและสมัครเรียนหลังเข้าสู่ระบบอยู่นอกขอบเขตการเก็บภาพครั้งนี้',
+        'ภาพครอบคลุมหน้าค้นหาและรายละเอียดสาธารณะ ส่วนห้องเรียนหลังเข้าสู่ระบบอยู่นอกขอบเขต',
+      highlights: {
+        contribution: [
+          'พัฒนาหน้าค้นหาหลักสูตร ตัวกรองค่าเรียน/หมวดหมู่ และหน้ารายละเอียดหลักสูตร',
+          'ทำงานร่วมกับ Backend และบริการ PostgreSQL, Redis และ SeaweedFS',
+          'อยู่ระหว่างระบุขอบเขตงานส่วนบุคคลและส่วนที่ทำร่วมกับทีมให้ชัดเจน',
+        ],
+        decision: [
+          'เปิดเผยเนื้อหา จำนวนบทเรียน/แบบทดสอบ ค่าเรียน และกำหนดการก่อนเข้าสู่ระบบ',
+          'ผูกขั้นตอนสมัครเรียนและการเข้าห้องเรียนไว้กับบัญชีผู้เรียน',
+        ],
+        limitation: [
+          'ภาพครอบคลุมเฉพาะหน้าค้นหาและรายละเอียดที่เปิดดูได้สาธารณะ',
+          'บางหลักสูตรเป็นเนื้อหาตัวอย่าง ส่วนระบบห้องเรียนหลังล็อกอินอยู่นอกขอบเขตการเก็บภาพ',
+        ],
+      },
     },
     {
       ...en.projects[2]!,
       title: 'ศรีสะเกษพร้อม',
       category: 'ข้อมูลน้ำและการเตรียมพร้อมรับอุทกภัย',
       description:
-        'แพลตฟอร์มข้อมูลน้ำของจังหวัดศรีสะเกษที่พัฒนาร่วมกับเทศบาลศรีสะเกษ แสดงข้อมูลสถานีวัดน้ำ ฝน อ่างเก็บน้ำ และแผนที่ พร้อมเชื่อมข้อมูลเตรียมพร้อมและช่องทางขอความช่วยเหลือ',
+        'แพลตฟอร์มข้อมูลน้ำและเตรียมพร้อมรับอุทกภัยจังหวัดศรีสะเกษ พัฒนาร่วมกับเทศบาลศรีสะเกษ',
+      summary:
+        'รวมข้อมูลสถานีวัดน้ำ ปริมาณฝน อ่างเก็บน้ำ และแผนที่โต้ตอบ พร้อมข้อมูลช่วยเหลือประชาชนในที่เดียว',
       stage: 'เว็บไซต์ออนไลน์',
       tags: ['ข้อมูลน้ำ', 'แผนที่โต้ตอบ', 'เวลาที่มาของข้อมูล'],
+      specs: [
+        { label: 'หน่วยงานร่วม', value: 'เทศบาลเมืองศรีสะเกษ' },
+        { label: 'มุมมอง', value: 'แผนที่โต้ตอบ + ตารางข้อมูลสถานี' },
+        { label: 'ความโปร่งใส', value: 'ระบุเวลาตรวจวัดและแหล่งข้อมูลกำกับ' },
+      ],
       contribution:
-        'พัฒนาร่วมกับเทศบาลศรีสะเกษ เชื่อมข้อมูลสถานี ชั้นข้อมูลบนแผนที่ และข้อมูลเตรียมรับมือไว้ในหน้าที่สัมพันธ์กัน โดยกำลังสรุปขอบเขตงานส่วนบุคคลของแต่ละฟีเจอร์และการเชื่อมแหล่งข้อมูล',
+        'พัฒนาร่วมกับเทศบาลศรีสะเกษ เชื่อมข้อมูลสถานี แผนที่ และข้อมูลช่วยเหลือเข้าด้วยกัน',
       decision:
-        'วางเวลาตรวจวัด ความพร้อมของข้อมูล และคำอธิบายสัญลักษณ์ไว้ใกล้ข้อมูลที่อ้างถึง พร้อมให้สำรวจทั้งบนแผนที่และหน้าข้อมูลน้ำแบบข้อความ',
+        'วางเวลาตรวจวัดและความพร้อมข้อมูลไว้ใกล้ตัวเลข พร้อมรองรับทั้งแผนที่และหน้าข้อความ',
       limitation:
-        'นำเสนอหน้าสาธารณะที่เปิดใช้งานจริง ความใหม่และความพร้อมของแต่ละชั้นข้อมูลขึ้นกับแหล่งที่มา ภาพเป็นข้อมูล ณ เวลาบันทึก ส่วนงานเจ้าหน้าที่และการส่งแจ้งเตือนอยู่นอกขอบเขตการเก็บภาพครั้งนี้',
+        'แสดงหน้าสาธารณะที่เปิดใช้งานจริง ส่วนงานเจ้าหน้าที่และการส่งแจ้งเตือนอยู่นอกขอบเขต',
+      highlights: {
+        contribution: [
+          'พัฒนาร่วมกับเทศบาลศรีสะเกษ เพื่อเชื่อมข้อมูลสถานีวัดน้ำ ฝน และอ่างเก็บน้ำ',
+          'ผสานชั้นข้อมูลบนแผนที่เข้ากับศูนย์พักพิงและช่องทางขอความช่วยเหลือ',
+          'กำลังสรุปขอบเขตงานส่วนบุคคลของแต่ละฟีเจอร์และการเชื่อมแหล่งข้อมูล',
+        ],
+        decision: [
+          'วางเวลาตรวจวัด ความพร้อมข้อมูล และคำอธิบายสัญลักษณ์ไว้ใกล้ข้อมูลที่อ้างถึง',
+          'รองรับการสำรวจทั้งบนแผนที่และหน้าข้อมูลน้ำแบบข้อความที่อ่านไว',
+        ],
+        limitation: [
+          'ความใหม่ของข้อมูลขึ้นอยู่กับแหล่งตรวจวัดต้นทาง ณ เวลาที่บันทึกภาพ',
+          'ระบบหลังบ้านของเจ้าหน้าที่และการส่งแจ้งเตือนอยู่นอกขอบเขตการเก็บภาพครั้งนี้',
+        ],
+      },
     },
     {
       ...en.projects[3]!,
       title: 'Thanwa POS & Store Platform',
       category: 'แพลตฟอร์ม POS และบริหารคลังสินค้า Multi-Tenant',
       description:
-        'ระบบขายหน้าร้านและคลังสินค้าอัจฉริยะแบบ Multi-Tenant พัฒนาด้วยสถาปัตยกรรม Modular Monolith (Go) แยก Store POS Terminal (Expo PWA) และ Platform Admin Console (Angular 22) ให้บริการผ่าน Cloudflare Tunnel จากเครื่องมหาวิทยาลัย',
+        'ระบบ POS และสต็อกเรียลไทม์ Multi-Tenant ด้วย Go Modular Monolith, Expo PWA และ Angular 22',
+      summary:
+        'แยกหน้าจอจุดขายร้านค้า (Expo PWA) และคอนโซลผู้ดูแล (Angular 22) บน Go Modular Monolith ที่คุมสต็อกแบบ Atomic',
       stage: 'ออนไลน์ผ่าน Cloudflare Tunnel',
       tags: [
         'Go',
@@ -245,19 +313,41 @@ export const thaiContent: typeof en = {
         'SeaweedFS',
         'Cloudflare Tunnel',
       ],
+      specs: [
+        { label: 'สถาปัตยกรรม', value: 'Go Modular Monolith (6 โมดูล)' },
+        { label: 'ความแม่นยำ', value: 'Atomic $inc + Saga · สตางค์ int64' },
+        { label: 'การติดตั้ง', value: 'Distroless · Cloudflare Tunnel' },
+      ],
       contribution:
-        'ออกแบบและพัฒนา Backend Go Modular Monolith (auth, store, product, order, report, health ผ่าน Interface Bridges) พอร์ทัลร้านค้า Expo React 19 PWA พร้อมสแกนบาร์โค้ดและสร้าง QR PromptPay อัตโนมัติ, Admin Console ด้วย Angular 22 และติดตั้งบน Docker Distroless ผ่าน Cloudflare Tunnel',
+        'ออกแบบและพัฒนา Go Backend, พอร์ทัลร้านค้า Expo React 19 PWA, Admin Angular 22 และ Distroless Docker',
       decision:
-        'ป้องกันขายเกินคลังและทศนิยมคลาดเคลื่อนด้วย Atomic $inc ของ MongoDB (stock >= qty) พร้อม Saga Rollback, คำนวณเงินด้วยหน่วยสตางค์ (int64) ฝั่งเซิร์ฟเวอร์, Daily Sales Rollup, ดึง store_id จาก JWT เพื่อป้องกัน IDOR, ตรวจ Magic Bytes ของรูปภาพ และใช้ Cloudflare Tunnel แทนเครื่อง VPS',
+        'ป้องกันขายเกินสต็อกและทศนิยมคลาดเคลื่อนด้วย Atomic $inc, สตางค์ int64, JWT Tenant Guard และ Tunnel',
       limitation:
-        'โฮสต์บนเครื่องคอมพิวเตอร์ภายในมหาวิทยาลัยและเผยแพร่ผ่าน Public DNS ด้วย Cloudflare Tunnel (app.kitsakorn.com) แทนเครื่อง VPS ภาพหน้าจอแสดงระบบจริงโดยใช้บัญชีร้านค้าทดสอบ',
+        'โฮสต์บนเครื่องภายในมหาวิทยาลัยผ่าน Cloudflare Tunnel โดยใช้บัญชีร้านค้าทดสอบ',
+      highlights: {
+        contribution: [
+          'พัฒนา Go Modular Monolith 6 โมดูล (auth, store, product, order, report, health ผ่าน Interface Bridges)',
+          'สร้าง Expo React 19 PWA (สแกนบาร์โค้ด, EMVCo PromptPay QR) และ Angular 22 Admin Console',
+          'ติดตั้งด้วย Docker Distroless และเผยแพร่ผ่าน Cloudflare Tunnel',
+        ],
+        decision: [
+          'คุมสต็อกด้วย MongoDB Atomic $inc (stock >= qty) + Saga Rollback และคำนวณเงินหน่วยสตางค์ (int64)',
+          'ดึง store_id จาก JWT ป้องกัน IDOR, ทำ Daily Sales Rollup แบบ Idempotent และตรวจ Magic Bytes ของรูปภาพ',
+        ],
+        limitation: [
+          'เผยแพร่ผ่าน Cloudflare Tunnel (app.kitsakorn.com) จากเครื่องมหาวิทยาลัยแทน VPS',
+          'ภาพหน้าจอแสดงการทำงานจริงของพอร์ทัลและจุดขายด้วยบัญชีร้านค้าทดสอบ',
+        ],
+      },
     },
     {
       ...en.projects[4]!,
       title: 'น้องซี (Nong C) — Hybrid RAG AI',
       category: 'ผู้ช่วย AI บริการการศึกษาแบบ Zero-Hallucination',
       description:
-        'ระบบผู้ช่วยอัจฉริยะ Hybrid RAG สำหรับงานบริการการศึกษา พัฒนาด้วย Go Modular Monolith บน PostgreSQL 18 (pgvector + pg_trgm + RRF) และโมเดล Local AI ผ่าน Ollama (Gemma 4 & EmbeddingGemma) พร้อมไปป์ไลน์กันภาพหลอน 5 ขั้น ผ่าน Cloudflare Tunnel',
+        'ผู้ช่วย AI แบบ Hybrid RAG บน Go และ PostgreSQL 18 (pgvector + RRF) รันโมเดล Gemma 4 ภายในองค์กร',
+      summary:
+        'ผสานการค้นหา pgvector 768 มิติ + pg_trgm (RRF) กับไปป์ไลน์กันภาพหลอน 5 ขั้น รันผ่าน Ollama ที่ต้นทุน API $0',
       stage: 'ออนไลน์ผ่าน Cloudflare Tunnel',
       tags: [
         'Go',
@@ -268,19 +358,41 @@ export const thaiContent: typeof en = {
         'Docker',
         'Cloudflare Tunnel',
       ],
+      specs: [
+        { label: 'การค้นหา', value: 'pgvector (768d) + pg_trgm · RRF' },
+        { label: 'ความแม่นยำ', value: 'กันภาพหลอน 5 ขั้น · ผ่าน 25/25 เกณฑ์' },
+        { label: 'การรัน', value: 'Ollama On-Premise ($0) · Tunnel' },
+      ],
       contribution:
-        'ออกแบบ Go Standard-Library Modular Monolith (retrieval, generation, conversation, contacts, knowledge, messaging), ระบบค้นหาไฮบริดบน PostgreSQL 18 (pgvector 768 มิติ + pg_trgm ด้วย RRF), คิวประมวลผลเอกสาร (FOR UPDATE SKIP LOCKED), สมุดติดต่อแบบ Deterministic (<5ms) และ Webhook Meta Messenger',
+        'ออกแบบ Go Modular Monolith, ระบบค้นหาไฮบริด PostgreSQL 18, คิวเอกสาร และ Webhook Meta Messenger',
       decision:
-        'คุม Zero-Hallucination ด้วยการปฏิเสธตอบเมื่อไม่มีหลักฐาน ผ่านไปป์ไลน์ 5 ขั้น (ขยายคำค้น, คุม Token Budget, ตรวจ Citation/Regex ตัวเลข, LLM-as-a-Judge และเช็กสถานะเอกสารซ้ำ) รันโมเดลภายใน 100% ลดต้นทุน API เป็น $0 และเผยแพร่ผ่าน Cloudflare Tunnel',
+        'บังคับตอบจากหลักฐานหรือปฏิเสธตอบผ่านไปป์ไลน์ 5 ขั้น และรันโมเดลบน GPU ภายใน 100%',
       limitation:
-        'รันบน GPU Server ภายในมหาวิทยาลัยและเผยแพร่ผ่าน Cloudflare Tunnel (chatbot.kitsakorn.com) แทน VPS ผ่านชุดทดสอบ Acceptance RAG Benchmark 25/25 scenarios และเปิดหน้าเว็บจำลองก่อนเชื่อมเพจ Facebook',
+        'รันบน GPU Server มหาวิทยาลัยผ่าน Cloudflare Tunnel โดยผ่านเกณฑ์ทดสอบ RAG 25/25 สถานการณ์',
+      highlights: {
+        contribution: [
+          'ออกแบบ Go Stdlib Modular Monolith (retrieval, generation, conversation, contacts, knowledge, messaging)',
+          'ทำ Hybrid Search บน PostgreSQL 18 (pgvector 768 มิติ + pg_trgm RRF), คิว FOR UPDATE SKIP LOCKED และสมุดติดต่อ (<5ms)',
+          'เชื่อม Meta Messenger HMAC Webhook และติดตั้งบน GPU ภายในด้วย Ollama',
+        ],
+        decision: [
+          'สร้างไปป์ไลน์ 5 ขั้น: ขยายคำค้น, คุม Token Budget, ตรวจ Citation/Regex, LLM-as-a-Judge และเช็กแหล่งอ้างอิงซ้ำ',
+          'รัน Gemma 4 และ EmbeddingGemma ภายใน 100% (ลดต้นทุน Cloud API เป็น $0) เผยแพร่ผ่าน Cloudflare Tunnel',
+        ],
+        limitation: [
+          'โฮสต์บน GPU Server มหาวิทยาลัย (chatbot.kitsakorn.com) ผ่าน Cloudflare Tunnel แทน Cloud VPS',
+          'ผ่าน Acceptance Benchmark 25/25 scenarios; หน้าเดโมสาธารณะเน้นทดสอบผ่านเว็บก่อนเชื่อมเพจ Facebook',
+        ],
+      },
     },
     {
       ...en.projects[5]!,
       title: 'Operation Phoenix',
       category: 'บริการพื้นหลังกู้คืน Wi-Fi และ Captive Portal อัตโนมัติ',
       description:
-        'Linux systemd service ขนาดเบา (lightweight) เขียนด้วย Rust สำหรับตรวจจับ วินิจฉัย และล็อกอิน Wi-Fi มหาวิทยาลัยแบบ Captive Portal อัตโนมัติทุก 30 วินาที พร้อมรีสตาร์ท Cloudflare Tunnel และแสดงสถานะผ่าน Axum Dashboard บนพอร์ต 8080',
+        'บริการ Linux systemd เขียนด้วย Rust สำหรับล็อกอิน FortiGate Captive Portal และกู้คืน Cloudflare Tunnel 24/7',
+      summary:
+        'ตรวจจับ Wi-Fi ทุก 30 วินาที ล็อกอิน Captive Portal ผ่าน HTTP โดยไม่ใช้เบราว์เซอร์ และรีสตาร์ท Tunnel อัตโนมัติ',
       stage: 'Background service',
       tags: [
         'Rust',
@@ -291,19 +403,41 @@ export const thaiContent: typeof en = {
         'Systemd',
         'Polkit',
       ],
+      specs: [
+        { label: 'สถาปัตยกรรม', value: 'Single-Binary Rust (7 โมดูล)' },
+        { label: 'ความเสถียร', value: 'Probe 30 วินาที · Backoff + 25 เทสต์' },
+        { label: 'หน้าติดตาม', value: 'Axum Dashboard ฝังตัว (:8080)' },
+      ],
       contribution:
-        'พัฒนา Single-Binary Modular Monolith ใน Rust (monitor, detector, auth, recovery, notify, state & web) พร้อม Decision Table, Exponential Backoff + Jitter, หน้า Web Dashboard บน Axum, แจ้งเตือนอีเมลด้วย lettre และชุดทดสอบ 25 test cases รวม mock FortiGate server',
+        'พัฒนา Single-Binary Rust Modular Monolith พร้อมแดชบอร์ด Axum ฝังตัวและชุดทดสอบ 25 เคส',
       decision:
-        'เลือกส่ง HTTP Form ตรง (reqwest + scraper) แทน Headless Browser เพื่อให้ระบบมีขนาดเบาและประหยัดหน่วยความจำ, บังคับ IPv4 สำหรับ probe, ห่อรหัสผ่านด้วย secrecy::SecretString, หยุดทันทีเมื่อรหัสผิดหรือติด CAPTCHA และใช้ Polkit rule เฉพาะทางให้สั่ง nmcli กับ cloudflared.service โดยไม่ต้องรันเป็น root',
+        'ใช้ HTTP Form Parsing แทน Headless Browser เพื่อลดแรม พร้อมบังคับ IPv4, SecretString และ Polkit',
       limitation:
-        'เป็นบริการโครงสร้างพื้นฐานที่รันบนเครื่องโฮสต์ Linux ของมหาวิทยาลัย พร้อมหน้าเว็บแดชบอร์ดภายในพอร์ต 8080 และรองรับการปรับโปรไฟล์ Captive Portal อื่นผ่านไฟล์ TOML และคำสั่ง dump-portal',
+        'รันเป็นโครงสร้างพื้นฐานภายในเครื่องโฮสต์ Linux (:8080) รองรับพอร์ทัลอื่นผ่านโปรไฟล์ TOML',
+      highlights: {
+        contribution: [
+          'วางโครงสร้าง Rust 7 โมดูล (monitor, detector, auth, recovery, notify, state, web)',
+          'สร้าง Decision Table, Exponential Backoff + Jitter และแจ้งเตือนอีเมลแบบ Async (lettre)',
+          'ทดสอบด้วย Unit & Integration Tests 25 เคส รวมถึง Mock FortiGate Server',
+        ],
+        decision: [
+          'เลือกส่ง HTTP ตรง (reqwest + scraper) แทน Headless Browser เพื่อประหยัดหน่วยความจำ',
+          'บังคับ IPv4 probe, ปกป้องรหัสผ่านด้วย secrecy::SecretString, หยุดเมื่อติด CAPTCHA และจำกัดสิทธิ์ Polkit สำหรับ nmcli/cloudflared',
+        ],
+        limitation: [
+          'เป็น Linux Systemd Daemon ภายในเครื่องโฮสต์ แสดงสถานะที่ localhost:8080',
+          'ปรับใช้กับ Captive Portal อื่นได้ผ่านไฟล์โปรไฟล์ TOML และคำสั่ง dump-portal',
+        ],
+      },
     },
     {
       ...en.projects[6]!,
       title: 'Thanwa SDLC Enterprise Platform',
       category: 'แพลตฟอร์มบริหารจัดการ SDLC และสถาปัตยกรรมระดับองค์กร',
       description:
-        'แพลตฟอร์มบริหารจัดการวงจรการพัฒนาซอฟต์แวร์แบบครบวงจร พัฒนาด้วย Go 1.23 Standard Library (Modular Monolith 10 โดเมน 82 Route Handlers), Angular 19 (Signals), PostgreSQL 16 (26 ตาราง) และ SeaweedFS Private S3 พร้อมระบบ AWS SigV4 Presigned URL และรายงาน A4 Executive PDF',
+        'แพลตฟอร์ม SDLC ระดับองค์กรแบบ Zero-Trust ด้วย Go 1.23 ล้วน, Angular 19, PostgreSQL 16 และ SeaweedFS S3',
+      summary:
+        'รวม Backend Go 10 โดเมน (82 Handlers, 26 ตาราง) กับ Angular 19 แบบแยกบทบาท พร้อมระบบลงนาม AWS SigV4 และรายงาน A4 PDF',
       stage: 'เว็บไซต์ออนไลน์',
       tags: [
         'Go 1.23',
@@ -314,19 +448,41 @@ export const thaiContent: typeof en = {
         'Docker Compose',
         'Nginx',
       ],
+      specs: [
+        { label: 'Backend', value: 'Go 1.23 stdlib · 10 โดเมน · 82 Routes' },
+        { label: 'Frontend', value: 'Angular 19 Signals (แยกบทบาท)' },
+        { label: 'ความปลอดภัย', value: 'Custom AWS SigV4 · PBKDF2 120k' },
+      ],
       contribution:
-        'ออกแบบและพัฒนา Backend แบบ Domain-Driven Modular Monolith ด้วย Go 1.23 Standard Library ล้วน (10 โดเมน, 82 Handlers, 26 ตาราง PostgreSQL ผ่าน pgx/v5 Atomic Transactions, 11 Unit Test Files) เชื่อมกับ Angular 19 แบบ Role-Isolated (11 หน้า User, 4 หน้า Admin, 10 Signal Stores, 5 ไฟล์ Design Tokens, แผนภาพ SVG Tree/ER/Topology และเอนจินออกรายงาน A4 PDF) บน Docker Compose 5 Containers',
+        'พัฒนา Go 1.23 Modular Monolith คู่กับ Angular 19 แบบ Role-Isolated บน Docker Compose 5 Containers',
       decision:
-        'วางระบบความปลอดภัยแบบ Zero-Trust และ Resilience โดยไม่พึ่ง Web Framework ภายนอก: ลงนาม AWS SigV4 (HMAC-SHA256) สำหรับ Private SeaweedFS S3 โดยเก็บเฉพาะ bucket และ object_key, แฮชรหัสผ่านด้วย PBKDF2-HMAC-SHA256 (120,000 รอบ) + Dual-Token JWT ใน HttpOnly SameSite=Strict Cookie, เซ็นเซอร์ PII ใน JSON Log อัตโนมัติ, Proxy-Aware Rate Limiter และปรับ Nginx /s3/ ล้าง X-Forwarded-* เพื่อแก้ SigV4 403 หลัง Multi-Hop Reverse Proxy',
+        'วาง Zero-Trust Security โดยไม่ใช้ Web Framework ภายนอก พร้อมแก้ปัญหา Proxy SigV4 403 บน Nginx',
       limitation:
-        'ติดตั้งบน VPS ด้วย Docker Compose (5 Containers ภายในเครือข่ายปิด sdlc_internal_net หลัง Cloudflare และ Nginx Reverse Proxy ที่ software.kitsakorn.com) โดยหน้าเข้าสู่ระบบมีบัญชีทดสอบ Quick Access สำหรับทั้ง User และ Admin',
+        'ติดตั้งบน VPS หลัง Cloudflare และ Nginx พร้อมบัญชีทดสอบ Quick Access สำหรับ User และ Admin',
+      highlights: {
+        contribution: [
+          'สร้าง Go 1.23 Stdlib Backend (10 โดเมน, 82 Handlers, 26 ตาราง PostgreSQL ผ่าน pgx/v5 Transactions, 11 ไฟล์ทดสอบ)',
+          'พัฒนา Angular 19 Role-Isolated (11 หน้า User, 4 หน้า Admin, 10 Signal Stores, 5 ไฟล์ Token, แผนภาพ SVG Tree/ER/Topology และ A4 PDF)',
+          'จัดวางระบบบน Docker Compose 5 Containers ในเครือข่ายปิด sdlc_internal_net',
+        ],
+        decision: [
+          'ลงนาม AWS SigV4 (HMAC-SHA256) สำหรับ Private SeaweedFS S3 โดยเก็บเฉพาะ bucket และ object_key',
+          'ใช้ PBKDF2-HMAC-SHA256 (120,000 รอบ), Dual-Token HttpOnly SameSite=Strict JWT, เซ็นเซอร์ PII Log และปรับ Nginx /s3/ แก้ SigV4 403',
+        ],
+        limitation: [
+          'เผยแพร่ออนไลน์ที่ software.kitsakorn.com หลัง Cloudflare และ Nginx Reverse Proxy',
+          'หน้าเข้าสู่ระบบมีปุ่ม Quick Access สำหรับทดลองใช้งานทั้งสิทธิ์ User และ Admin',
+        ],
+      },
     },
     {
       ...en.projects[7]!,
       title: 'SEAI — แพลตฟอร์ม AI ช่วยเขียนโค้ด On-Premise',
       category: 'เกตเวย์ AI ช่วยเขียนโค้ดและ Multi-Agent ภายในองค์กร',
       description:
-        'ศูนย์กลางให้บริการ Local LLM (Ollama/vLLM) และ Multi-Agent Backend สำหรับสาขาวิศวกรรมซอฟต์แวร์ เชื่อมต่อ VS Code (Cline) ผ่าน OpenAI-Compatible SSE API โดยไม่ใช้ Web Framework ภายนอก ช่วยลดต้นทุน Cloud API 100% และรักษาความลับของซอร์สโค้ดภายในเครือข่ายองค์กร',
+        'เกตเวย์ Local LLM และ Multi-Agent Backend ด้วย Go 1.27 สำหรับ VS Code (Cline) ที่รักษาความลับโค้ด 100%',
+      summary:
+        'ระบบ Go 1.27 ไร้ Framework (8,040 บรรทัด, SQLite WAL) พร้อมตัวซ่อม Tool Call อัตโนมัติ, ไปป์ไลน์ Multi-Agent 4 ขั้น และลดค่า Cloud API 100%',
       stage: 'Internal service',
       tags: [
         'Go 1.27',
@@ -336,12 +492,32 @@ export const thaiContent: typeof en = {
         'Multi-Agent',
         'Distroless Docker',
       ],
+      specs: [
+        { label: 'แกนระบบ', value: 'Go 1.27 stdlib · 11 โมดูล · 8,040 LoC' },
+        { label: 'ไปป์ไลน์', value: 'Multi-Agent 4 ขั้น + Gate ทดสอบ' },
+        { label: 'การตรวจสอบ', value: '19 Unit/E2E tests (go test -race)' },
+      ],
       contribution:
-        'ออกแบบและพัฒนา Go 1.27 Domain-Driven Modular Monolith โดยไม่พึ่ง Framework ภายนอก (11 โดเมน, 73 ไฟล์ .go, 8,040 บรรทัด) ร่วมกับ Pure-Go SQLite (modernc.org/sqlite WAL mode, CGO_ENABLED=0), หน้าแดชบอร์ด SSR 6 หน้า (html/template), เกตเวย์ OpenAI SSE + Tool Calling + Multimodal, ระบบติดตาม GPU/Ollama แบบเรียลไทม์ (nvidia-smi + /api/ps) และ Distroless non-root container ที่ผ่านทั้ง 19 Unit/E2E tests พร้อม go test -race',
+        'พัฒนาเกตเวย์ Go 1.27 11 โมดูลบน Pure-Go SQLite WAL, หน้าแดชบอร์ด SSR 6 หน้า และ Distroless Container',
       decision:
-        'สร้าง Self-Healing Agentic Middleware (ซ่อม XML tag, เทียบ workspace เพื่อแก้ indentation ของ tool call, ตัด loop เรียกซ้ำ, กระตุ้นต่ออัตโนมัติ), SDLC State Machine พร้อม Checkpoint และ Context Compaction รักษา KV-Cache, ไปป์ไลน์ Multi-Agent 4 ขั้น (Architect → Developer → go vet/test -race Gate → Senior Escalation), คลัง API Key (SHA-256 + AES-256-GCM), เซ็นเซอร์ PII ใน Log และคิว gpuSem ขนาด 1 ป้องกัน VRAM thrashing',
+        'สร้าง Agentic Middleware ซ่อม Tool Call, บีบอัด Context รักษา KV-Cache, คลัง AES-256-GCM และคิว gpuSem=1',
       limitation:
-        'ออกแบบสำหรับใช้งานในเครือข่ายภายในองค์กร/LAN ที่เชื่อถือได้ (หน้าจัดการ SSR /ui/* ยังไม่มี Admin Login แยก และประวัติ Multi-Agent Run เก็บสูงสุด 20 รายการในหน่วยความจำ) โดยออกแบบ Repository Interface ไว้รองรับการขยายสู่ PostgreSQL และ Multi-GPU vLLM ในอนาคต',
+        'ออกแบบสำหรับ LAN ภายในที่เชื่อถือได้ พร้อม Repository Interface รองรับการขยายสู่ PostgreSQL/vLLM',
+      highlights: {
+        contribution: [
+          'พัฒนา Go 1.27 Modular Monolith (11 โมดูล, 73 ไฟล์, 8,040 บรรทัด) กับ Pure-Go SQLite WAL (CGO_ENABLED=0)',
+          'สร้าง OpenAI SSE + Tool Calling + Multimodal API, แดชบอร์ด SSR 6 หน้า และติดตาม GPU (nvidia-smi + /api/ps)',
+          'บรรจุใน Distroless Non-Root Container ผ่านการทดสอบ 19 Unit/E2E tests ด้วย go test -race',
+        ],
+        decision: [
+          'ใส่ Middleware ซ่อม XML Tag/Indentation, ตัด Loop ซ้ำ, SDLC Checkpoint + KV-Cache Compaction (110K/65K)',
+          'คุมคุณภาพ Multi-Agent 4 ขั้นด้วย go vet / go test -race, คลัง Key (SHA-256 + AES-256-GCM), เซ็นเซอร์ PII และคิว gpuSem = 1',
+        ],
+        limitation: [
+          'เหมาะกับเครือข่ายภายในที่เชื่อถือได้ (หน้า /ui/* ยังไม่มี Admin Login แยก และเก็บ Run ใน RAM สูงสุด 20 รายการ)',
+          'ออกแบบ Repository Interface ให้สลับไปใช้ PostgreSQL และ Multi-GPU vLLM ได้ในอนาคต',
+        ],
+      },
     },
   ],
   practices: [

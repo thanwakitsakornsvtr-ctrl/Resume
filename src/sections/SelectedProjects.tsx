@@ -29,49 +29,70 @@ export function SelectedProjects() {
           )}
         />
         <div className="projects-grid">
-          {projects.map((project) => (
-            <article
-              className="project-card"
-              key={project.id}
-              data-reveal
-              data-hover-card
-            >
-              <ProjectMedia image={project.image} variant="selected">
-                <ProjectPreview type={project.preview} />
-              </ProjectMedia>
-              <div className="project-card-body">
-                <p className="project-category">{project.category}</p>
-                <div className="project-title-row">
-                  <h3>{project.title}</h3>
-                  <span
-                    className={
-                      project.demoUrl ? 'status-pill is-online' : 'sample-small'
-                    }
-                  >
-                    {project.demoUrl && <span className="status-pill-dot" />}
-                    {project.stage ?? t('Project')}
-                  </span>
+          {projects.map((project, index) => {
+            const visibleTags = project.tags.slice(0, 4)
+            const hiddenTagCount = project.tags.length - visibleTags.length
+            const isOnline = Boolean(project.demoUrl)
+
+            return (
+              <article
+                className="project-card"
+                key={project.id}
+                data-reveal
+                data-hover-card
+              >
+                <div className="project-card-media">
+                  <ProjectMedia image={project.image} variant="selected">
+                    <ProjectPreview type={project.preview} />
+                  </ProjectMedia>
+                  <div className="project-card-media-overlay">
+                    <span className="project-card-index" aria-hidden="true">
+                      {String(index + 1).padStart(2, '0')}
+                    </span>
+                    <span
+                      className={`status-pill project-card-stage ${
+                        isOnline ? 'is-online' : 'is-neutral'
+                      }`}
+                    >
+                      <span className="status-pill-dot" aria-hidden="true" />
+                      {project.stage ?? t('Project')}
+                    </span>
+                  </div>
                 </div>
-                <p className="project-description">{project.description}</p>
-                <div className="project-tags">
-                  {project.tags.map((tag) => (
-                    <Tag key={tag}>{tag}</Tag>
-                  ))}
+
+                <div className="project-card-body">
+                  <p className="project-category">{project.category}</p>
+                  <h3 className="project-card-title">{project.title}</h3>
+                  <p className="project-description">{project.summary}</p>
+
+                  <div className="project-tags">
+                    {visibleTags.map((tag) => (
+                      <Tag key={tag}>{tag}</Tag>
+                    ))}
+                    {hiddenTagCount > 0 && (
+                      <span className="tag tag-overflow">
+                        +{hiddenTagCount}
+                      </span>
+                    )}
+                  </div>
+
+                  <div className="project-card-footer">
+                    <div className="project-card-external">
+                      <ProjectLinks assets={project} title={project.title} />
+                    </div>
+                    <a
+                      className="project-detail-link"
+                      href={`/projects/${project.id}/`}
+                      aria-label={`${t('Explore project')}: ${project.title}`}
+                    >
+                      <span>{t('Explore project')}</span>
+                      <ArrowUpRight size={16} aria-hidden="true" />
+                    </a>
+                  </div>
                 </div>
-                <div className="project-card-links">
-                  <ProjectLinks assets={project} title={project.title} />
-                </div>
-                <a
-                  className="project-detail-link"
-                  href={`/projects/${project.id}/`}
-                  aria-label={`${t('Explore project')}: ${project.title}`}
-                >
-                  {t('Explore project')}
-                  <ArrowUpRight size={16} aria-hidden="true" />
-                </a>
-              </div>
-            </article>
-          ))}
+              </article>
+            )
+          })}
         </div>
       </div>
     </section>
