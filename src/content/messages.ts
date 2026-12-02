@@ -168,6 +168,9 @@ export const thaiMessages = {
   Data: 'ฐานข้อมูล',
   'Expand diagram': 'ขยายไดอะแกรม',
   Close: 'ปิด',
+  'Primary flow': 'การเชื่อมต่อหลัก',
+  'Data path': 'การเข้าถึงข้อมูล',
+  'Control & proxy': 'ควบคุม / Proxy',
 } as const
 
 export type Message = keyof typeof thaiMessages

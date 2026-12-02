@@ -854,7 +854,7 @@ h1 > span {
   margin-inline: calc(50% - 50vw);
   overflow: hidden;
   margin-top: 8px;
-  padding-block: 6px;
+  padding-block: 10px;
   -webkit-mask-image: linear-gradient(
     to right,
     transparent,
@@ -895,18 +895,22 @@ h1 > span {
   }
 }
 .hero-evidence-card {
-  flex: 0 0 312px;
-  width: 312px;
-  min-height: 124px;
+  flex: 0 0 328px;
+  width: 328px;
+  min-height: 132px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 16px 20px;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 18px;
   border-radius: var(--radius-card);
-  background: var(--bg-surface-glass);
+  background: rgb(255 255 255 / 94%);
   backdrop-filter: blur(16px);
-  border: 1px solid var(--border-subtle);
-  box-shadow: var(--shadow-soft);
+  border: 1px solid rgb(17 18 22 / 14%);
+  box-shadow:
+    var(--inset-surface),
+    0 10px 26px rgb(17 18 22 / 7%),
+    0 1px 3px rgb(17 18 22 / 5%);
   transition:
     transform var(--duration-fast) ease,
     border-color var(--duration-fast) ease,
@@ -915,30 +919,83 @@ h1 > span {
 .hero-evidence-card:hover {
   transform: translateY(-3px);
   border-color: var(--gold-500);
-  box-shadow: var(--shadow-card-hover);
+  box-shadow:
+    0 0 0 1px rgb(197 155 56 / 26%),
+    0 16px 34px rgb(17 18 22 / 12%);
 }
 .hero-evidence-card.is-primary {
-  background: var(--bg-surface-glass-strong);
-  border-color: var(--border-gold-subtle);
+  background: linear-gradient(180deg, #ffffff 0%, var(--gold-100) 100%);
+  border-color: rgb(197 155 56 / 52%);
 }
 .hero-evidence-meta {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  color: var(--text-muted);
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border-subtle);
   min-width: 0;
 }
+.hero-evidence-badges {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  flex: 1;
+}
+.hero-evidence-index {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 7px;
+  border-radius: var(--radius-pill);
+  background: var(--obsidian-900);
+  color: var(--gold-300);
+  font-size: 11px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
 .hero-evidence-meta .status-pill {
-  max-width: calc(100% - 26px);
+  padding: 4px 10px;
+  font-size: 11.5px;
+  max-width: 100%;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.hero-evidence-meta svg {
+.hero-evidence-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--bg-surface-subtle);
+  border: 1px solid var(--border-default);
+  color: var(--text-primary);
   flex-shrink: 0;
+  transition:
+    background-color var(--duration-fast) ease,
+    border-color var(--duration-fast) ease,
+    color var(--duration-fast) ease,
+    transform var(--duration-fast) ease;
 }
-.hero-evidence-card strong {
+.hero-evidence-card:hover .hero-evidence-arrow {
+  background: var(--obsidian-900);
+  border-color: var(--obsidian-900);
+  color: var(--gold-300);
+  transform: translate(1px, -1px);
+}
+.hero-evidence-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.hero-evidence-body strong {
   font-size: 16px;
   font-weight: 600;
   letter-spacing: -0.02em;
@@ -947,16 +1004,18 @@ h1 > span {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  transition: color var(--duration-fast) ease;
 }
-.hero-evidence-card > span:last-child {
+.hero-evidence-card:hover .hero-evidence-body strong {
+  color: var(--text-gold-on-light);
+}
+.hero-evidence-body > span {
   font-size: 12px;
   color: var(--text-muted);
   line-height: 1.45;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
+  white-space: nowrap;
   overflow: hidden;
-  margin-top: auto;
+  text-overflow: ellipsis;
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-evidence-bar {
@@ -1618,6 +1677,13 @@ details[open] > summary .plus-mark {
 .scope-details strong {
   color: var(--text-primary);
   font-weight: 600;
+}
+.featured-arch-shell {
+  border-radius: var(--radius-card);
+  border: 1px solid var(--border-default);
+  background: var(--bg-surface);
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
 }
 .architecture-preview {
   min-height: 448px;

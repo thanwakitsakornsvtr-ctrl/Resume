@@ -24,6 +24,7 @@ export function ProjectGallery({
   const image = screenshots[selected]
   if (!image) return children
   const failed = failedSources.includes(image.src)
+  const hasMultiple = screenshots.length > 1
 
   return (
     <div className="project-gallery">
@@ -33,10 +34,12 @@ export function ProjectGallery({
             ? 'ภาพหน้าจอจากระบบจริง'
             : 'Actual application screens'}
         </span>
-        <span>
-          {String(selected + 1).padStart(2, '0')} /{' '}
-          {String(screenshots.length).padStart(2, '0')}
-        </span>
+        {hasMultiple && (
+          <span className="project-gallery-count">
+            {String(selected + 1).padStart(2, '0')} /{' '}
+            {String(screenshots.length).padStart(2, '0')}
+          </span>
+        )}
       </div>
       <figure>
         <div className="project-gallery-stage">
@@ -80,40 +83,42 @@ export function ProjectGallery({
           <p>{image.caption[locale]}</p>
         </figcaption>
       </figure>
-      <div
-        className="project-gallery-choices"
-        role="group"
-        style={{
-          gridTemplateColumns: `repeat(${Math.min(screenshots.length, 3)}, minmax(0, 1fr))`,
-        }}
-        aria-label={`${locale === 'th' ? 'เลือกภาพหน้าจอ' : 'Choose a screenshot'}: ${projectName}`}
-      >
-        {screenshots.map((screenshot, index) => (
-          <button
-            type="button"
-            key={screenshot.id}
-            aria-pressed={selected === index}
-            onClick={() => setSelected(index)}
-          >
-            <span className="project-gallery-thumbnail" aria-hidden="true">
-              <img
-                src={screenshot.src}
-                alt=""
-                width={screenshot.width}
-                height={screenshot.height}
-                loading="lazy"
-                decoding="async"
-              />
-            </span>
-            <span className="project-gallery-choice-label">
-              <span className="project-gallery-number" aria-hidden="true">
-                0{index + 1}
+      {hasMultiple && (
+        <div
+          className="project-gallery-choices"
+          role="group"
+          style={{
+            gridTemplateColumns: `repeat(${Math.min(screenshots.length, 3)}, minmax(0, 1fr))`,
+          }}
+          aria-label={`${locale === 'th' ? 'เลือกภาพหน้าจอ' : 'Choose a screenshot'}: ${projectName}`}
+        >
+          {screenshots.map((screenshot, index) => (
+            <button
+              type="button"
+              key={screenshot.id}
+              aria-pressed={selected === index}
+              onClick={() => setSelected(index)}
+            >
+              <span className="project-gallery-thumbnail" aria-hidden="true">
+                <img
+                  src={screenshot.src}
+                  alt=""
+                  width={screenshot.width}
+                  height={screenshot.height}
+                  loading="lazy"
+                  decoding="async"
+                />
               </span>
-              {screenshot.title[locale]}
-            </span>
-          </button>
-        ))}
-      </div>
+              <span className="project-gallery-choice-label">
+                <span className="project-gallery-number" aria-hidden="true">
+                  0{index + 1}
+                </span>
+                {screenshot.title[locale]}
+              </span>
+            </button>
+          ))}
+        </div>
+      )}
       {note && <p className="project-gallery-note">{note}</p>}
       {viewing && (
         <ScreenshotViewer

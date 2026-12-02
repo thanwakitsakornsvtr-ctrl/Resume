@@ -203,6 +203,24 @@ const phoenixScreenshots: ProjectScreenshot[] = [
 
 const thanwaSdlcScreenshots: ProjectScreenshot[] = [
   {
+    id: 'sdlc-workspace',
+    src: '/projects/thanwa-sdlc/sdlc-workspace.jpg',
+    width: 1024,
+    height: 534,
+    title: {
+      en: '6-stage SDLC project workspace',
+      th: 'พื้นที่ทำงาน SDLC ครบ 6 ระยะ (Project Workspace)',
+    },
+    alt: {
+      en: 'Thanwa SDLC Enterprise Platform project workspace showing active lifecycle metrics (12 requirements, 6 tables, 10 APIs, 3 completed phases), PDF export, and 6 stage cards from Requirements through Deploy & VPS.',
+      th: 'หน้าพื้นที่ทำงาน Thanwa SDLC Enterprise Platform แสดงตัวชี้วัดโปรเจกต์ (ความต้องการ 12, ตาราง 6, API 10, เสร็จแล้ว 3 เฟส) ปุ่ม Export PDF และการ์ดขั้นตอน 6 ระยะตั้งแต่ Requirements ถึง Deploy & VPS',
+    },
+    caption: {
+      en: 'Unified 6-stage engineering workspace covering Requirements, Design System, Implementation, Testing & QA, Completed delivery, and Deploy & VPS with PDF export and strategic brief actions.',
+      th: 'พื้นที่ทำงานวิศวกรรมซอฟต์แวร์ 6 ระยะ (Requirements, Design System, Implementation, Testing & QA, Completed และ Deploy & VPS) พร้อมรายงานสรุปรวม PDF',
+    },
+  },
+  {
     id: 'sdlc-portal',
     src: '/projects/thanwa-sdlc/sdlc-portal.jpg',
     width: 1265,

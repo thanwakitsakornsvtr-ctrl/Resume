@@ -40,17 +40,26 @@
   border-color: var(--obsidian-900);
   color: var(--gold-300);
 }
-.project-arch-legend {
+.project-arch-legend-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  margin-bottom: 12px;
+}
+.project-arch-legend,
+.project-arch-line-legend {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 14px;
-  margin-bottom: 12px;
+  gap: 12px;
   font-size: 11.5px;
   font-weight: 500;
   color: var(--text-secondary);
 }
-.project-arch-legend > span {
+.project-arch-legend > span,
+.project-arch-line-legend > span {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -77,6 +86,18 @@
   background: var(--bg-surface-subtle);
   border: 1.5px solid var(--border-strong);
 }
+.legend-line {
+  display: inline-block;
+  width: 16px;
+  height: 0;
+  border-top: 2px solid #2a2e38;
+}
+.legend-line.is-data {
+  border-top-color: #9a7420;
+}
+.legend-line.is-infra {
+  border-top: 2px dashed #5d6475;
+}
 .project-arch-stage {
   border: 1px solid var(--border-default);
   border-radius: var(--radius-md);
@@ -90,20 +111,25 @@
   height: auto;
   user-select: none;
 }
-.arch-edge {
-  transition: opacity var(--duration-fast) ease;
-}
-.arch-edge.is-dimmed {
-  opacity: 0.25;
-}
 .arch-edge-path {
   transition:
+    opacity var(--duration-fast) ease,
     stroke var(--duration-fast) ease,
     stroke-width var(--duration-fast) ease;
 }
+.arch-edge-path.is-dimmed {
+  opacity: 0.22;
+}
+.arch-edge-pill {
+  pointer-events: none;
+  transition: opacity var(--duration-fast) ease;
+}
+.arch-edge-pill.is-dimmed {
+  opacity: 0.24;
+}
 .arch-edge-label {
   font-family: var(--font-sans);
-  font-size: 9.5px;
+  font-size: 10.2px;
   font-weight: 600;
   letter-spacing: -0.01em;
 }
@@ -113,7 +139,7 @@
   transition: opacity var(--duration-fast) ease;
 }
 .arch-node.is-dimmed {
-  opacity: 0.34;
+  opacity: 0.38;
 }
 .arch-node-box {
   transition:
@@ -124,44 +150,44 @@
 .arch-node.tone-client .arch-node-box {
   fill: #ffffff;
   stroke: #1c1e24;
-  stroke-width: 1.4;
+  stroke-width: 1.5;
 }
 .arch-node.tone-core .arch-node-box {
   fill: #14161c;
   stroke: #c59b38;
-  stroke-width: 1.5;
+  stroke-width: 1.6;
 }
 .arch-node.tone-service .arch-node-box,
 .arch-node.tone-infra .arch-node-box {
   fill: #faf6eb;
   stroke: #d7b96b;
-  stroke-width: 1.35;
+  stroke-width: 1.45;
 }
 .arch-node.tone-data .arch-node-box {
   fill: #f2f3f6;
-  stroke: #cfd2db;
-  stroke-width: 1.35;
+  stroke: #bfc4d1;
+  stroke-width: 1.45;
 }
 .arch-node.is-active .arch-node-box,
 .arch-node:focus-visible .arch-node-box {
-  stroke: #c59b38;
-  stroke-width: 2.2;
+  stroke: #b88924;
+  stroke-width: 2.3;
 }
 .arch-node-badge {
   font-family: var(--font-sans);
-  font-size: 8.5px;
+  font-size: 8.8px;
   font-weight: 700;
   letter-spacing: 0.08em;
 }
 .arch-node-title {
   font-family: var(--font-sans);
-  font-size: 12.2px;
+  font-size: 12.6px;
   font-weight: 650;
   letter-spacing: -0.015em;
 }
 .arch-node-sub {
   font-family: var(--font-sans);
-  font-size: 9.8px;
+  font-size: 10.2px;
   font-weight: 500;
 }
 .project-arch-inspector {
@@ -246,7 +272,7 @@
   padding: var(--space-3);
 }
 .arch-viewer-canvas .project-arch-svg {
-  max-width: 1120px;
+  max-width: 1180px;
   max-height: 100%;
   border: 1px solid var(--border-default);
   border-radius: var(--radius-md);

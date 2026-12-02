@@ -85,14 +85,21 @@ export function Hero() {
                   tabIndex={isDuplicate ? -1 : undefined}
                 >
                   <span className="hero-evidence-meta">
-                    <span className="status-pill is-live">
-                      <span className="status-pill-dot" />
-                      01 · {t('FEATURED PROJECT')}
+                    <span className="hero-evidence-badges">
+                      <span className="hero-evidence-index">01</span>
+                      <span className="status-pill is-live">
+                        <span className="status-pill-dot" />
+                        {t('FEATURED PROJECT')}
+                      </span>
                     </span>
-                    <ArrowUpRight size={16} aria-hidden="true" />
+                    <span className="hero-evidence-arrow" aria-hidden="true">
+                      <ArrowUpRight size={14} />
+                    </span>
                   </span>
-                  <strong>{featuredProject.title}</strong>
-                  <span>{featuredProject.scope}</span>
+                  <div className="hero-evidence-body">
+                    <strong>{featuredProject.title}</strong>
+                    <span>{featuredProject.scope}</span>
+                  </div>
                 </a>
                 {projects.map((project, index) => (
                   <a
@@ -102,14 +109,27 @@ export function Hero() {
                     tabIndex={isDuplicate ? -1 : undefined}
                   >
                     <span className="hero-evidence-meta">
-                      <span className="status-pill is-online">
-                        <span className="status-pill-dot" />0{index + 2} ·{' '}
-                        {project.stage ?? t('Project')}
+                      <span className="hero-evidence-badges">
+                        <span className="hero-evidence-index">
+                          {String(index + 2).padStart(2, '0')}
+                        </span>
+                        <span
+                          className={`status-pill ${
+                            project.demoUrl ? 'is-online' : 'is-neutral'
+                          }`}
+                        >
+                          <span className="status-pill-dot" />
+                          {project.stage ?? t('Project')}
+                        </span>
                       </span>
-                      <ArrowUpRight size={16} aria-hidden="true" />
+                      <span className="hero-evidence-arrow" aria-hidden="true">
+                        <ArrowUpRight size={14} />
+                      </span>
                     </span>
-                    <strong>{project.title}</strong>
-                    <span>{project.category}</span>
+                    <div className="hero-evidence-body">
+                      <strong>{project.title}</strong>
+                      <span>{project.category}</span>
+                    </div>
                   </a>
                 ))}
               </div>

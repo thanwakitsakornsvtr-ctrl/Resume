@@ -1,5 +1,4 @@
 import {
-  ArrowDown,
   ArrowRight,
   Landmark,
   Leaf,
@@ -9,7 +8,9 @@ import {
 } from 'lucide-react'
 import { useContent } from '../hooks/useContent'
 import { bcgScreenshots } from '../content/project-assets'
+import { bcgArchitecture } from '../content/project-architectures'
 import { ProjectGallery } from './ProjectGallery'
+import { ProjectArchitectureDiagram } from './ProjectArchitectureDiagram'
 
 const roleIcons = [Users, Store, Landmark, ShieldCheck]
 
@@ -73,46 +74,13 @@ function WorkspaceOverview() {
 }
 
 export function ArchitecturePreview() {
-  const { architectureLayers, architecture } = useContent()
+  const { featuredProject } = useContent()
   return (
-    <div className="architecture-preview">
-      <div className="architecture-caption">
-        <span className="tiny-dot" />
-        {architecture.caption}
-      </div>
-      <div className="architecture-layers">
-        {architectureLayers.map((layer, index) => (
-          <div key={layer.number}>
-            <div className="architecture-layer">
-              <span className="architecture-number">{layer.number}</span>
-              <div>
-                <h3>{layer.name}</h3>
-                <p>{layer.detail}</p>
-              </div>
-              <div className="architecture-tags">
-                {layer.tags.map((tag) => (
-                  <span key={tag}>{tag}</span>
-                ))}
-              </div>
-            </div>
-            {index < architectureLayers.length - 1 && (
-              <div className="architecture-connector">
-                <ArrowDown size={20} aria-hidden="true" />
-                <span>{architecture.connectors[index]}</span>
-              </div>
-            )}
-          </div>
-        ))}
-      </div>
-      <div className="deployment-chain">
-        {architecture.deployment.map((step, index) => (
-          <span key={step}>
-            {index > 0 && <ArrowRight size={14} aria-hidden="true" />}
-            {step}
-          </span>
-        ))}
-      </div>
-      <p className="architecture-note">{architecture.note}</p>
+    <div className="featured-arch-shell">
+      <ProjectArchitectureDiagram
+        architecture={bcgArchitecture}
+        projectName={featuredProject.title}
+      />
     </div>
   )
 }

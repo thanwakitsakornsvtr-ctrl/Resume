@@ -10,6 +10,7 @@ import { ArrowRight, Maximize2, Minimize2, X } from 'lucide-react'
 import { useContent } from '../hooks/useContent'
 import type {
   ArchEdge,
+  ArchEdgeKind,
   ArchNode,
   ArchSide,
   ProjectArchitecture,
@@ -17,12 +18,41 @@ import type {
 import './screenshot-viewer.css'
 import './project-architecture.css'
 
-const DEFAULT_NODE_WIDTH = 182
-const DEFAULT_NODE_HEIGHT = 68
+const DEFAULT_NODE_WIDTH = 196
+const DEFAULT_NODE_HEIGHT = 72
 
 interface Point {
   x: number
   y: number
+}
+
+const edgePalette: Record<
+  ArchEdgeKind,
+  {
+    stroke: string
+    pillBg: string
+    pillBorder: string
+    pillText: string
+  }
+> = {
+  request: {
+    stroke: '#2a2e38',
+    pillBg: '#ffffff',
+    pillBorder: '#cfd3de',
+    pillText: '#111216',
+  },
+  data: {
+    stroke: '#9a7420',
+    pillBg: '#faf6eb',
+    pillBorder: '#d9bc6c',
+    pillText: '#6e4f0e',
+  },
+  infra: {
+    stroke: '#5d6475',
+    pillBg: '#ffffff',
+    pillBorder: '#d6d9e2',
+    pillText: '#464b57',
+  },
 }
 
 function getNodeRect(node: ArchNode) {
@@ -72,6 +102,24 @@ function sideVector(side: ArchSide): Point {
   }
 }
 
+function bezierPoint(
+  p0: Point,
+  c1: Point,
+  c2: Point,
+  p3: Point,
+  t: number,
+): Point {
+  const mt = 1 - t
+  const mt2 = mt * mt
+  const t2 = t * t
+  return {
+    x:
+      mt2 * mt * p0.x + 3 * mt2 * t * c1.x + 3 * mt * t2 * c2.x + t2 * t * p3.x,
+    y:
+      mt2 * mt * p0.y + 3 * mt2 * t * c1.y + 3 * mt * t2 * c2.y + t2 * t * p3.y,
+  }
+}
+
 function buildEdgeGeometry(edge: ArchEdge, from: ArchNode, to: ArchNode) {
   const [inferredFrom, inferredTo] = inferSides(from, to)
   const fromSide = edge.fromSide ?? inferredFrom
@@ -82,12 +130,11 @@ function buildEdgeGeometry(edge: ArchEdge, from: ArchNode, to: ArchNode) {
   const dx = p3.x - p0.x
   const dy = p3.y - p0.y
   const dist = Math.hypot(dx, dy) || 1
-  const tension = Math.max(36, Math.min(92, dist * 0.42))
+  const tension = Math.max(44, Math.min(110, dist * 0.44))
 
   const vFrom = sideVector(fromSide)
   const vTo = sideVector(toSide)
   const curveOffset = edge.curve ?? 0
-  // Perpendicular unit vector for optional curve separation
   const nx = -dy / dist
   const ny = dx / dist
 
@@ -101,20 +148,23 @@ function buildEdgeGeometry(edge: ArchEdge, from: ArchNode, to: ArchNode) {
   }
 
   const path = `M ${p0.x} ${p0.y} C ${c1.x} ${c1.y}, ${c2.x} ${c2.y}, ${p3.x} ${p3.y}`
-  // Exact cubic Bezier midpoint at t = 0.5
-  const midX = 0.125 * p0.x + 0.375 * c1.x + 0.375 * c2.x + 0.125 * p3.x
-  const midY = 0.125 * p0.y + 0.375 * c1.y + 0.375 * c2.y + 0.125 * p3.y
+  const labelT = Math.min(0.82, Math.max(0.18, edge.labelT ?? 0.5))
+  const labelPos = bezierPoint(p0, c1, c2, p3, labelT)
 
-  return { path, midX, midY }
+  return { path, midX: labelPos.x, midY: labelPos.y }
 }
 
 function estimatePillWidth(text: string) {
   let units = 0
   for (const ch of text) {
-    // Thai base/vowels tend to be slightly wider than narrow Latin glyphs
-    units += /[\u0E00-\u0E7F]/.test(ch) ? 6.4 : 5.7
+    units += /[\u0E00-\u0E7F]/.test(ch) ? 6.6 : 6.0
   }
-  return Math.max(58, Math.ceil(units + 16))
+  return Math.max(66, Math.ceil(units + 20))
+}
+
+function getEdgeKind(edge: ArchEdge): ArchEdgeKind {
+  if (edge.kind) return edge.kind
+  return edge.style === 'dashed' ? 'infra' : 'request'
 }
 
 function ArchitectureSvg({
@@ -133,13 +183,28 @@ function ArchitectureSvg({
   const { locale } = useContent()
   const rawUid = useId().replace(/:/g, '')
   const gridId = `arch-grid-${rawUid}`
-  const arrowId = `arch-arrow-${rawUid}`
-  const arrowActiveId = `arch-arrow-active-${rawUid}`
-  const arrowStartId = `arch-arrow-start-${rawUid}`
-  const arrowStartActiveId = `arch-arrow-start-active-${rawUid}`
 
-  const width = architecture.width ?? 760
-  const height = architecture.height ?? 420
+  const markerIds = {
+    request: {
+      end: `arch-end-req-${rawUid}`,
+      start: `arch-start-req-${rawUid}`,
+    },
+    data: {
+      end: `arch-end-data-${rawUid}`,
+      start: `arch-start-data-${rawUid}`,
+    },
+    infra: {
+      end: `arch-end-infra-${rawUid}`,
+      start: `arch-start-infra-${rawUid}`,
+    },
+    active: {
+      end: `arch-end-active-${rawUid}`,
+      start: `arch-start-active-${rawUid}`,
+    },
+  } as const
+
+  const width = architecture.width ?? 960
+  const height = architecture.height ?? 440
 
   const nodeMap = useMemo(() => {
     const map = new Map<string, ArchNode>()
@@ -157,6 +222,42 @@ function ArchitectureSvg({
     }
     return set
   }, [activeNodeId, architecture.edges])
+
+  const computedEdges = useMemo(() => {
+    return architecture.edges
+      .map((edge) => {
+        const from = nodeMap.get(edge.from)
+        const to = nodeMap.get(edge.to)
+        if (!from || !to) return null
+        const geometry = buildEdgeGeometry(edge, from, to)
+        const kind = getEdgeKind(edge)
+        const isConnected =
+          !activeNodeId ||
+          edge.from === activeNodeId ||
+          edge.to === activeNodeId
+        const isHighlighted =
+          Boolean(activeNodeId) &&
+          (edge.from === activeNodeId || edge.to === activeNodeId)
+        return {
+          edge,
+          kind,
+          geometry,
+          isConnected,
+          isHighlighted,
+        }
+      })
+      .filter((item): item is NonNullable<typeof item> => item !== null)
+  }, [activeNodeId, architecture.edges, nodeMap])
+
+  const markerDefs: Array<{
+    key: keyof typeof markerIds
+    color: string
+  }> = [
+    { key: 'request', color: edgePalette.request.stroke },
+    { key: 'data', color: edgePalette.data.stroke },
+    { key: 'infra', color: edgePalette.infra.stroke },
+    { key: 'active', color: '#b88924' },
+  ]
 
   return (
     <svg
@@ -179,121 +280,68 @@ function ArchitectureSvg({
             strokeWidth="0.75"
           />
         </pattern>
-        <marker
-          id={arrowId}
-          viewBox="0 0 10 10"
-          refX="8.5"
-          refY="5"
-          markerWidth="6.5"
-          markerHeight="6.5"
-          orient="auto"
-        >
-          <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#7c818f" />
-        </marker>
-        <marker
-          id={arrowActiveId}
-          viewBox="0 0 10 10"
-          refX="8.5"
-          refY="5"
-          markerWidth="7"
-          markerHeight="7"
-          orient="auto"
-        >
-          <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#b88a28" />
-        </marker>
-        <marker
-          id={arrowStartId}
-          viewBox="0 0 10 10"
-          refX="1.5"
-          refY="5"
-          markerWidth="6.5"
-          markerHeight="6.5"
-          orient="auto"
-        >
-          <path d="M 9 1.5 L 1.5 5 L 9 8.5 z" fill="#7c818f" />
-        </marker>
-        <marker
-          id={arrowStartActiveId}
-          viewBox="0 0 10 10"
-          refX="1.5"
-          refY="5"
-          markerWidth="7"
-          markerHeight="7"
-          orient="auto"
-        >
-          <path d="M 9 1.5 L 1.5 5 L 9 8.5 z" fill="#b88a28" />
-        </marker>
+        {markerDefs.map(({ key, color }) => (
+          <g key={key}>
+            <marker
+              id={markerIds[key].end}
+              viewBox="0 0 10 10"
+              refX="8.5"
+              refY="5"
+              markerWidth="6.5"
+              markerHeight="6.5"
+              orient="auto"
+            >
+              <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill={color} />
+            </marker>
+            <marker
+              id={markerIds[key].start}
+              viewBox="0 0 10 10"
+              refX="1.5"
+              refY="5"
+              markerWidth="6.5"
+              markerHeight="6.5"
+              orient="auto"
+            >
+              <path d="M 9 1.5 L 1.5 5 L 9 8.5 z" fill={color} />
+            </marker>
+          </g>
+        ))}
       </defs>
 
+      {/* Layer 1: Clean architectural canvas & grid */}
       <rect width={width} height={height} fill="#fafafc" rx="12" />
       <rect width={width} height={height} fill={`url(#${gridId})`} rx="12" />
 
-      {/* Relationship lines */}
-      <g className="project-arch-edges">
-        {architecture.edges.map((edge) => {
-          const from = nodeMap.get(edge.from)
-          const to = nodeMap.get(edge.to)
-          if (!from || !to) return null
-          const { path, midX, midY } = buildEdgeGeometry(edge, from, to)
-          const isConnected =
-            !activeNodeId ||
-            edge.from === activeNodeId ||
-            edge.to === activeNodeId
-          const isHighlighted =
-            Boolean(activeNodeId) &&
-            (edge.from === activeNodeId || edge.to === activeNodeId)
+      {/* Layer 2: Relationship connector paths (always behind nodes and labels) */}
+      <g className="project-arch-paths">
+        {computedEdges.map(
+          ({ edge, kind, geometry, isConnected, isHighlighted }) => {
+            const palette = edgePalette[kind]
+            const strokeColor = isHighlighted ? '#b88924' : palette.stroke
+            const markerSet = isHighlighted ? markerIds.active : markerIds[kind]
 
-          const labelText = edge.label[locale]
-          const pillW = estimatePillWidth(labelText)
-          const pillH = 20
-
-          return (
-            <g
-              key={edge.id}
-              className={`arch-edge${isHighlighted ? ' is-active' : ''}${
-                !isConnected ? ' is-dimmed' : ''
-              }`}
-            >
+            return (
               <path
-                d={path}
+                key={edge.id}
+                d={geometry.path}
                 fill="none"
-                className="arch-edge-path"
-                stroke={isHighlighted ? '#c59b38' : '#8b909e'}
-                strokeWidth={isHighlighted ? 2.1 : 1.45}
+                className={`arch-edge-path${isHighlighted ? ' is-active' : ''}${
+                  !isConnected ? ' is-dimmed' : ''
+                }`}
+                stroke={strokeColor}
+                strokeWidth={isHighlighted ? 2.3 : 1.6}
                 strokeDasharray={edge.style === 'dashed' ? '5 4' : undefined}
-                markerEnd={`url(#${isHighlighted ? arrowActiveId : arrowId})`}
+                markerEnd={`url(#${markerSet.end})`}
                 markerStart={
-                  edge.bidirectional
-                    ? `url(#${isHighlighted ? arrowStartActiveId : arrowStartId})`
-                    : undefined
+                  edge.bidirectional ? `url(#${markerSet.start})` : undefined
                 }
               />
-              <g transform={`translate(${midX}, ${midY})`}>
-                <rect
-                  x={-pillW / 2}
-                  y={-pillH / 2}
-                  width={pillW}
-                  height={pillH}
-                  rx="10"
-                  fill={isHighlighted ? '#faf6eb' : '#ffffff'}
-                  stroke={isHighlighted ? '#c59b38' : '#d6d9e2'}
-                  strokeWidth="1"
-                />
-                <text
-                  textAnchor="middle"
-                  dominantBaseline="central"
-                  className="arch-edge-label"
-                  fill={isHighlighted ? '#7c5b14' : '#4e525d'}
-                >
-                  {labelText}
-                </text>
-              </g>
-            </g>
-          )
-        })}
+            )
+          },
+        )}
       </g>
 
-      {/* Architecture nodes */}
+      {/* Layer 3: Architecture component nodes */}
       <g className="project-arch-nodes">
         {architecture.nodes.map((node) => {
           const { x, y, w, h } = getNodeRect(node)
@@ -336,8 +384,8 @@ function ArchitectureSvg({
               />
               {node.badge && (
                 <text
-                  x="13"
-                  y="19"
+                  x="14"
+                  y="20"
                   className="arch-node-badge"
                   fill={isCore ? '#dfc070' : '#7c5b14'}
                 >
@@ -346,8 +394,8 @@ function ArchitectureSvg({
               )}
               <circle
                 cx={w - 15}
-                cy="16"
-                r="3.2"
+                cy="17"
+                r="3.4"
                 fill={
                   isCore
                     ? '#dfc070'
@@ -359,24 +407,65 @@ function ArchitectureSvg({
                 }
               />
               <text
-                x="13"
-                y="37"
+                x="14"
+                y="39"
                 className="arch-node-title"
                 fill={isCore ? '#f7f7f9' : '#111216'}
               >
                 {node.label}
               </text>
               <text
-                x="13"
-                y="54"
+                x="14"
+                y="57"
                 className="arch-node-sub"
-                fill={isCore ? '#b4b9c5' : '#5b606d'}
+                fill={isCore ? '#b4b9c5' : '#555a66'}
               >
                 {subText}
               </text>
             </g>
           )
         })}
+      </g>
+
+      {/* Layer 4: Relationship pill labels (always readable above paths) */}
+      <g className="project-arch-labels" aria-hidden="true">
+        {computedEdges.map(
+          ({ edge, kind, geometry, isConnected, isHighlighted }) => {
+            const palette = edgePalette[kind]
+            const labelText = edge.label[locale]
+            const pillW = estimatePillWidth(labelText)
+            const pillH = 22
+
+            return (
+              <g
+                key={`${edge.id}-label`}
+                transform={`translate(${geometry.midX}, ${geometry.midY})`}
+                className={`arch-edge-pill${isHighlighted ? ' is-active' : ''}${
+                  !isConnected ? ' is-dimmed' : ''
+                }`}
+              >
+                <rect
+                  x={-pillW / 2}
+                  y={-pillH / 2}
+                  width={pillW}
+                  height={pillH}
+                  rx="11"
+                  fill={isHighlighted ? '#faf6eb' : palette.pillBg}
+                  stroke={isHighlighted ? '#b88924' : palette.pillBorder}
+                  strokeWidth={isHighlighted ? 1.5 : 1}
+                />
+                <text
+                  textAnchor="middle"
+                  dominantBaseline="central"
+                  className="arch-edge-label"
+                  fill={isHighlighted ? '#6b4c0c' : palette.pillText}
+                >
+                  {labelText}
+                </text>
+              </g>
+            )
+          },
+        )}
       </g>
     </svg>
   )
@@ -512,23 +601,40 @@ export function ProjectArchitectureDiagram({
         </button>
       </div>
 
-      <div className="project-arch-legend" aria-hidden="true">
-        <span>
-          <i className="legend-swatch is-client" />
-          {t('Client')}
-        </span>
-        <span>
-          <i className="legend-swatch is-core" />
-          {t('Core')}
-        </span>
-        <span>
-          <i className="legend-swatch is-service" />
-          {t('Service / Infra')}
-        </span>
-        <span>
-          <i className="legend-swatch is-data" />
-          {t('Data')}
-        </span>
+      <div className="project-arch-legend-bar" aria-hidden="true">
+        <div className="project-arch-legend">
+          <span>
+            <i className="legend-swatch is-client" />
+            {t('Client')}
+          </span>
+          <span>
+            <i className="legend-swatch is-core" />
+            {t('Core')}
+          </span>
+          <span>
+            <i className="legend-swatch is-service" />
+            {t('Service / Infra')}
+          </span>
+          <span>
+            <i className="legend-swatch is-data" />
+            {t('Data')}
+          </span>
+        </div>
+
+        <div className="project-arch-line-legend">
+          <span>
+            <i className="legend-line is-request" />
+            {t('Primary flow')}
+          </span>
+          <span>
+            <i className="legend-line is-data" />
+            {t('Data path')}
+          </span>
+          <span>
+            <i className="legend-line is-infra" />
+            {t('Control & proxy')}
+          </span>
+        </div>
       </div>
 
       <div className="project-arch-stage">

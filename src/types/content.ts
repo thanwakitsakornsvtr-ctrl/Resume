@@ -142,15 +142,19 @@ export interface ArchNode {
   height?: number
 }
 
+export type ArchEdgeKind = 'request' | 'data' | 'infra'
+
 export interface ArchEdge {
   id: string
   from: string
   to: string
   label: { en: string; th: string }
+  kind?: ArchEdgeKind
   style?: 'solid' | 'dashed'
   fromSide?: ArchSide
   toSide?: ArchSide
   curve?: number
+  labelT?: number
   bidirectional?: boolean
 }
 

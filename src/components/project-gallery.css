@@ -18,7 +18,7 @@
   letter-spacing: 0.05em;
   text-transform: uppercase;
 }
-.project-gallery-heading > :last-child {
+.project-gallery-count {
   flex-shrink: 0;
   font-variant-numeric: tabular-nums;
   padding: 4px 12px;
