@@ -27,7 +27,9 @@ export default function App({ pathname = '/' }: { pathname?: string }) {
   const project = projects.find((item) => item.id === projectId)
 
   useEffect(() => {
-    document.title = project ? `${project.title} | Thanwa` : 'Resume | Thanwa'
+    document.title = project
+      ? `${project.title} | Thanwa Kitsakorn`
+      : 'Thanwa Kitsakorn | Software Engineering Portfolio'
   }, [project])
 
   useEffect(() => {
