@@ -26,7 +26,7 @@ export const profile: Profile = {
   about:
     'I’m studying Software Engineering and developing experience through practical projects. My interests span backend architecture, database design, and the interface between an application and the people using it.',
   interests:
-    'BCG Platform brings those interests together: frontend and API work, role-based access, Prisma and PostgreSQL, and deployment with Docker on a VPS. I enjoy following the evidence behind an error and understanding how the layers of a system fit together.',
+    'Across BCG Platform, Thanwa SDLC, SEAI, Thanwa POS, and Nong C, I bring together Go and TypeScript modular monoliths, PostgreSQL and SQLite/MongoDB data models, Zero-Trust media and auth, and Docker deployments behind Nginx or Cloudflare Tunnel. I enjoy tracing root causes through logs and understanding how every layer fits together.',
   principles: [
     'Follow the evidence.',
     'Keep responsibilities clear.',
@@ -590,7 +590,7 @@ export const practices: Practice[] = [
     description:
       'Follow the symptom through errors, logs, and the data crossing each boundary. Make the fix explain the cause rather than just hide the symptom.',
     example:
-      'BCG Platform: investigate the frontend error and missing data behind a blank screen, then distinguish an empty result from an actual failure.',
+      'BCG Platform & Thanwa SDLC: traced blank-screen states to missing API shapes and resolved multi-hop Nginx X-Forwarded-Host overrides causing AWS SigV4 403 errors.',
   },
   {
     number: '02',
@@ -599,7 +599,7 @@ export const practices: Practice[] = [
     description:
       'Keep API handling, business logic, data access, and role-based decisions understandable as the application grows.',
     example:
-      'BCG Platform: Node.js, TypeScript, and Express organized as a modular monolith, with role-based access across four kinds of users.',
+      'Modular Monoliths in pure Go (10 domains in SDLC, 11 in SEAI, 6 in POS) and TypeScript/Express (BCG), communicating strictly across module interfaces.',
   },
   {
     number: '03',
@@ -608,7 +608,7 @@ export const practices: Practice[] = [
     description:
       'Review schema relationships and the meaning of existing records before extending the model. A new requirement can affect more than one query or screen.',
     example:
-      'BCG Platform: Prisma and PostgreSQL migrations, with province expansion treated as a design task that must account for existing data.',
+      'PostgreSQL migrations (BCG & 26 SDLC tables), pgvector + pg_trgm RRF retrieval (Nong C), SQLite WAL (SEAI), and atomic MongoDB $inc with Saga rollback (POS).',
   },
   {
     number: '04',
@@ -617,7 +617,7 @@ export const practices: Practice[] = [
     description:
       'Be able to trace how a request reaches the application—from the HTTPS entry point through the reverse proxy to the container and its service.',
     example:
-      'Project experience with Docker, a VPS, Cloudflare-facing HTTPS, Apache reverse proxy configuration, and container/network log investigation.',
+      'Docker Compose & Distroless containers on VPS and university servers behind Cloudflare, Apache/Nginx reverse proxies, Cloudflare Tunnel, and a Rust systemd daemon.',
   },
   {
     number: '05',
@@ -626,6 +626,6 @@ export const practices: Practice[] = [
     description:
       'Prioritize missing data, access boundaries, and post-deployment behavior. Keep the distinction between a proposed check and a recorded test result clear.',
     example:
-      'Verification priorities: missing or malformed data, HTTP/HTTPS responses after deployment, and compatibility after schema migrations. Recorded examples will be added.',
+      'Verified with go test -race (19 SEAI tests, 11 SDLC suites), 25/25 Nong C RAG benchmarks, and 25 Operation Phoenix tests with a mock FortiGate server.',
   },
 ]

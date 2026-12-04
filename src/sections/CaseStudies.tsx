@@ -1,5 +1,5 @@
 import { useContent } from '../hooks/useContent'
-import { ArrowDownRight, ArrowUpRight } from 'lucide-react'
+import { ArrowUpRight, ChevronDown } from 'lucide-react'
 import { Icon, SectionHeading, Tag } from '../components/ui'
 import { usePortfolioStore } from '../store/usePortfolioStore'
 
@@ -57,7 +57,7 @@ export function CaseStudies() {
                 </span>
                 <span className="case-action">
                   <span>{t('Read case study')}</span>
-                  <ArrowDownRight size={24} aria-hidden="true" />
+                  <ChevronDown size={20} aria-hidden="true" />
                 </span>
               </summary>
               <div className="case-detail">

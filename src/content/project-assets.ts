@@ -8,12 +8,30 @@ const mushroomScreenshots: ProjectScreenshot[] = [
     height: 712,
     title: { en: 'Greenhouse conditions', th: 'ติดตามสภาพโรงเรือน' },
     alt: {
-      en: 'Mushroom greenhouse dashboard displaying carbon dioxide, temperature, humidity, and the time of the latest readings.',
-      th: 'หน้าสภาพโรงเรือนเห็ด แสดงค่าคาร์บอนไดออกไซด์ อุณหภูมิ ความชื้น และเวลาที่ได้รับข้อมูลล่าสุด',
+      en: 'Redesigned Mushroom-O greenhouse dashboard showing temperature (23.9°C), relative humidity (84.3%), CO₂ (2382 ppm), and clear stale-data freshness indicators.',
+      th: 'หน้าสภาพโรงเรือนเห็ดโฉมใหม่ แสดงอุณหภูมิ (23.9°C), ความชื้นสัมพัทธ์ (84.3%), ก๊าซ CO₂ (2382 ppm) พร้อมป้ายเตือนความสดใหม่ของข้อมูล',
     },
     caption: {
-      en: 'Environmental readings appear alongside configured ranges, freshness indicators, and equipment status. Values in this screenshot reflect the capture time.',
-      th: 'แสดงค่าที่วัดได้เทียบกับช่วงที่กำหนด พร้อมเวลาที่ได้รับข้อมูลและสถานะอุปกรณ์ ตัวเลขในภาพเป็นข้อมูลขณะบันทึกหน้าจอ',
+      en: 'Displays temperature, humidity, and CO₂ with explicit freshness timestamps and stale-sensor alerts when the greenhouse controller goes offline.',
+      th: 'แสดงค่าอุณหภูมิ ความชื้นสัมพัทธ์ และ CO₂ พร้อมเวลาอัปเดตล่าสุดและป้ายเตือนข้อมูลเก่าชัดเจนเมื่อกล่องควบคุมขาดการติดต่อ',
+    },
+  },
+  {
+    id: 'simulation',
+    src: '/projects/mushroom-o/mushroom-simulation.jpg',
+    width: 1265,
+    height: 712,
+    title: {
+      en: 'Interior greenhouse visualization',
+      th: 'ภาพจำลองภายในโรงเรือน',
+    },
+    alt: {
+      en: 'Interactive Mushroom-O greenhouse interior visualization (2.0 × 2.0 m) showing misting nozzles, mushroom shelves, 84.3% humidity overlay, and a 23.9°C thermometer gauge.',
+      th: 'ภาพจำลองภายในโรงเรือนเห็ดขนาด 2.0 × 2.0 ม. แสดงหัวพ่นหมอก ชั้นก้อนเห็ด ค่าความชื้น 84.3% และปรอทวัดอุณหภูมิ 23.9°C',
+    },
+    caption: {
+      en: 'Visualizes greenhouse dimensions (2.0 × 2.0 m), rack layout, misting nozzle state, humidity, and a live thermometer gauge for quick farmer inspection.',
+      th: 'จำลองมิติโรงเรือน (2.0 × 2.0 ม.) ตำแหน่งชั้นเห็ด สถานะหัวพ่นหมอก ความชื้น และระดับปรอทอุณหภูมิให้เกษตรกรเข้าใจได้ทันที',
     },
   },
   {
@@ -21,14 +39,17 @@ const mushroomScreenshots: ProjectScreenshot[] = [
     src: '/projects/mushroom-o/mushroom-automation.jpg',
     width: 1265,
     height: 712,
-    title: { en: 'Automatic control explained', th: 'เข้าใจการทำงานอัตโนมัติ' },
+    title: {
+      en: 'Technician monitoring & runbook',
+      th: 'หน้า Monitoring & คู่มือแก้ปัญหา',
+    },
     alt: {
-      en: 'Greenhouse automation page explaining sensor readings, validation, and fan and misting control rules.',
-      th: 'หน้าอธิบายการทำงานอัตโนมัติ เรียงขั้นตอนวัดค่า ตรวจข้อมูล และสั่งงาน พร้อมเกณฑ์ควบคุมพัดลมและเครื่องพ่นเพิ่มความชื้น',
+      en: 'Mushroom-O technician monitoring view showing ESP32 controller status (esp32-scd40-01), Tapo smart plug status, SHT40/SCD40 sensor readings, hysteresis thresholds, and troubleshooting runbooks.',
+      th: 'หน้า Monitoring สำหรับช่างและทีมพัฒนา แสดงสถานะกล่อง ESP32 (esp32-scd40-01), ปลั๊กเครื่องพ่นน้ำ Tapo, ค่า SHT40/SCD40, เกณฑ์ Hysteresis และคู่มือรับมือเหตุผิดปกติ',
     },
     caption: {
-      en: 'The public page explains the controller’s measurement, validation, and actuation sequence, with separate start and stop conditions for each device.',
-      th: 'อธิบายลำดับวัดค่า ตรวจค่าที่วัดได้ และสั่งอุปกรณ์ โดยแยกเงื่อนไขเปิดกับปิดของอุปกรณ์แต่ละชนิดให้ตรวจสอบได้',
+      en: 'Separates technical telemetry (ESP32 offline threshold, Tapo plug state, SHT40/SCD40 hysteresis rules, and 6 troubleshooting cases) from the farmer dashboard.',
+      th: 'แยกข้อมูลเชิงเทคนิค (สถานะ ESP32, ปลั๊ก Tapo, เกณฑ์ Hysteresis ของ SHT40/SCD40 และคู่มือแก้เหตุผิดปกติ 6 กรณี) ออกจากหน้าหลักของเกษตรกร',
     },
   },
 ]
@@ -206,18 +227,18 @@ const thanwaSdlcScreenshots: ProjectScreenshot[] = [
     id: 'sdlc-workspace',
     src: '/projects/thanwa-sdlc/sdlc-workspace.jpg',
     width: 1024,
-    height: 534,
+    height: 536,
     title: {
-      en: '6-stage SDLC project workspace',
-      th: 'พื้นที่ทำงาน SDLC ครบ 6 ระยะ (Project Workspace)',
+      en: 'SDLC sequential pipeline workspace',
+      th: 'พื้นที่ทำงาน SDLC แบบลำดับขั้น (Sequential Pipeline)',
     },
     alt: {
-      en: 'Thanwa SDLC Enterprise Platform project workspace showing active lifecycle metrics (12 requirements, 6 tables, 10 APIs, 3 completed phases), PDF export, and 6 stage cards from Requirements through Deploy & VPS.',
-      th: 'หน้าพื้นที่ทำงาน Thanwa SDLC Enterprise Platform แสดงตัวชี้วัดโปรเจกต์ (ความต้องการ 12, ตาราง 6, API 10, เสร็จแล้ว 3 เฟส) ปุ่ม Export PDF และการ์ดขั้นตอน 6 ระยะตั้งแต่ Requirements ถึง Deploy & VPS',
+      en: 'Thanwa SDLC Enterprise Platform sequential pipeline workspace showing project summary metrics (12 requirements, 6 tables / 10 APIs, 2 completed phases), PDF export, and ordered stages 01 through 06 with status pills.',
+      th: 'หน้าพื้นที่ทำงาน Thanwa SDLC Enterprise Platform แบบ Sequential Pipeline (01..07) แสดงตัวชี้วัด (ความต้องการ 12 ข้อ, ตาราง 6 / API 10, เฟสเสร็จสมบูรณ์ 2 เฟส) ปุ่ม Export PDF และรายการขั้นตอน 01–06',
     },
     caption: {
-      en: 'Unified 6-stage engineering workspace covering Requirements, Design System, Implementation, Testing & QA, Completed delivery, and Deploy & VPS with PDF export and strategic brief actions.',
-      th: 'พื้นที่ทำงานวิศวกรรมซอฟต์แวร์ 6 ระยะ (Requirements, Design System, Implementation, Testing & QA, Completed และ Deploy & VPS) พร้อมรายงานสรุปรวม PDF',
+      en: 'Unified 7-stage sequential SDLC ledger covering Requirements, Design System, Implementation, Testing & QA, Completed delivery, and Deploy & VPS with PDF export and strategic brief actions.',
+      th: 'มุมมองลำดับขั้น SDLC (01..07) แบบสะอาดตา ไล่ตั้งแต่ Requirements, Design System, Implementation, Testing & QA, Completed ไปจนถึง Deploy & VPS พร้อมปุ่มออกรายงาน PDF',
     },
   },
   {
@@ -264,7 +285,7 @@ export const projectAssets: Record<
   ProjectAssets
 > = {
   bcg: {
-    demoUrl: undefined,
+    demoUrl: 'https://oldtown.kitsakorn.com/',
     sourceUrl: undefined,
     image: undefined,
     architectureImage: undefined,
@@ -274,7 +295,10 @@ export const projectAssets: Record<
     sourceUrl: undefined,
     image: mushroomScreenshots[0],
     screenshots: mushroomScreenshots,
-    screenshotNote: publicCaptureNote,
+    screenshotNote: {
+      en: 'Captured from mushroom.kitsakorn.com on 4 December 2026.',
+      th: 'บันทึกจากเว็บไซต์จริง (mushroom.kitsakorn.com) เมื่อ 4 ธ.ค. 2569',
+    },
   },
   lifelong: {
     demoUrl: 'https://lifelong.kitsakorn.com/',
@@ -340,14 +364,17 @@ export const bcgScreenshots: ProjectScreenshot[] = [
     src: '/projects/bcg/bcg-home.jpg',
     width: 1265,
     height: 712,
-    title: { en: 'Discover the platform', th: 'รู้จักแพลตฟอร์ม' },
+    title: {
+      en: 'Discover low-carbon districts',
+      th: 'หน้าแรกและทางเลือกจังหวัด',
+    },
     alt: {
-      en: 'Smart Old Town home page introducing low-carbon products, eco-friendly actions, and participating shops.',
-      th: 'หน้าแรก Smart Old Town แนะนำสินค้าลดคาร์บอน พฤติกรรมรักษ์โลก และการค้นหาร้านค้าในเครือข่าย',
+      en: 'Smart Old Town home page at oldtown.kitsakorn.com showing NFC tap-to-earn highlights and quick province selection for Yasothon (21 shops) and Nakhon Phanom (28 shops).',
+      th: 'หน้าแรก Smart Old Town ที่ oldtown.kitsakorn.com แสดงจุดเด่นการแตะ NFC สะสมแต้ม และกล่องเลือกจังหวัดยโสธร (21 ร้าน) และนครพนม (28 ร้าน)',
     },
     caption: {
-      en: 'A public entry point that introduces low-carbon shopping and guides visitors toward participating shops and point collection.',
-      th: 'หน้าแรกอธิบายการเลือกสินค้าลดคาร์บอนและพฤติกรรมรักษ์โลก พร้อมนำผู้ใช้ไปค้นหาร้านค้าและเรียนรู้วิธีสะสมแต้ม',
+      en: 'Public entry point featuring NFC tap-to-collect flow and instant province entry for Yasothon and Nakhon Phanom Old Town districts.',
+      th: 'หน้าแรกแนะนำระบบแตะ NFC สะสมแต้มโดยไม่ต้องลงแอป พร้อมทางเข้าสู่ย่านเมืองเก่ายโสธรและนครพนมได้ทันที',
     },
   },
   {
@@ -355,14 +382,17 @@ export const bcgScreenshots: ProjectScreenshot[] = [
     src: '/projects/bcg/bcg-map.jpg',
     width: 1265,
     height: 712,
-    title: { en: 'Find participating shops', th: 'ค้นหาร้านค้าบนแผนที่' },
+    title: {
+      en: 'Illustrated old-town map',
+      th: 'แผนที่ภาพประกอบเมืองนครพนม',
+    },
     alt: {
-      en: 'BCG shop discovery page with province filters, a shop search, an interactive map, and a matching shop list.',
-      th: 'หน้าค้นหาร้านค้า BCG มีตัวกรองจังหวัด ช่องค้นหาชื่อร้าน แผนที่หมุดร้านค้า และรายการร้านที่ตรงกับตัวกรอง',
+      en: 'Smart Old Town illustrated city map for Nakhon Phanom riverside zone with landmarks, participating green shops, street-map toggle, and A3/A2 poster export.',
+      th: 'แผนที่ภาพประกอบเมืองนครพนมโซนริมโขง แสดงจุดสำคัญคู่เมือง ร้านค้ารักษ์โลก ปุ่มสลับแผนที่ถนนจริง และส่งออกโปสเตอร์ A3/A2',
     },
     caption: {
-      en: 'Province and shop-name filters connect the map with a shop list, so visitors can explore the network without sharing their location.',
-      th: 'ตัวกรองจังหวัดและชื่อร้านเชื่อมแผนที่กับรายการร้านค้า ผู้ใช้จึงสำรวจเครือข่ายได้แม้ไม่อนุญาตให้เข้าถึงตำแหน่ง',
+      en: 'Interactive illustrated map of Nakhon Phanom’s riverside district with landmark/shop filters, street-map toggle, and printable A3/A2 poster export.',
+      th: 'แผนที่ภาพประกอบตัวเมืองนครพนมโซนริมโขง กรองแลนด์มาร์กและร้านค้า สลับดูแผนที่ถนนจริง และส่งออกโปสเตอร์ A3/A2 ได้',
     },
   },
   {
@@ -370,14 +400,17 @@ export const bcgScreenshots: ProjectScreenshot[] = [
     src: '/projects/bcg/bcg-first-time.jpg',
     width: 1265,
     height: 904,
-    title: { en: 'First-time account access', th: 'เริ่มใช้งานบัญชี' },
+    title: {
+      en: 'Unified account portal',
+      th: 'พอร์ทัลเข้าสู่ระบบและภาคีเครือข่าย',
+    },
     alt: {
-      en: 'First-time password setup screen with phone verification, a three-step progress indicator, and partner logos below the form.',
-      th: 'หน้าตั้งรหัสผ่านครั้งแรก มีฟอร์มระบุเบอร์โทร ตัวบอกขั้นตอนยืนยัน OTP และกำหนดรหัสผ่าน พร้อมโลโก้ภาคีใต้ฟอร์ม',
+      en: 'Smart Old Town unified sign-in and registration screen supporting members, shops, municipalities, and admins alongside project partner agency logos.',
+      th: 'หน้าเข้าสู่ระบบและสมัครสมาชิก Smart Old Town รองรับสมาชิก ร้านค้า เทศบาล และผู้ดูแลระบบ พร้อมโลโก้ภาคีเครือข่ายผู้สนับสนุนโครงการ',
     },
     caption: {
-      en: 'Customers who previously collected points at a shop can begin phone verification and password setup through a clear three-step flow.',
-      th: 'ลูกค้าที่เคยสะสมแต้มด้วยเบอร์โทรที่ร้าน เริ่มยืนยันเบอร์และตั้งรหัสผ่านได้ โดยหน้าจอแสดงลำดับการใช้งาน 3 ขั้นตอนอย่างชัดเจน',
+      en: 'Role-unified sign-in and registration flow serving members, merchants, municipalities, and administrators with partner attribution.',
+      th: 'หน้าเข้าสู่ระบบและสมัครสมาชิกแบบรวมศูนย์ รองรับทั้งสมาชิกทั่วไป ร้านค้า เทศบาล และผู้ดูแลระบบ พร้อมแสดงภาคีเครือข่าย',
     },
   },
 ]

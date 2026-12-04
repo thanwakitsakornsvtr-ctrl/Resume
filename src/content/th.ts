@@ -16,7 +16,7 @@ export const thaiContent: typeof en = {
     about:
       'ผมกำลังศึกษาด้านวิศวกรรมซอฟต์แวร์ และสร้างประสบการณ์ผ่านการพัฒนาระบบจริง สนใจทั้งสถาปัตยกรรม Backend การออกแบบฐานข้อมูล และการเชื่อมระบบให้ตอบโจทย์คนที่ใช้งาน',
     interests:
-      'BCG Platform เป็นโปรเจกต์ที่เชื่อมสิ่งเหล่านี้เข้าด้วยกัน ตั้งแต่หน้าบ้านและ API การแบ่งสิทธิ์ผู้ใช้ Prisma และ PostgreSQL ไปจนถึง Docker บน VPS ผมชอบการตามหาสาเหตุจากหลักฐาน และทำความเข้าใจว่าแต่ละชั้นของระบบทำงานร่วมกันอย่างไร',
+      'ตั้งแต่ BCG Platform, Thanwa SDLC, SEAI, Thanwa POS ไปจนถึงน้องซี ผมนำสถาปัตยกรรม Modular Monolith ด้วย Go และ TypeScript แบบจำลองข้อมูล PostgreSQL/SQLite/MongoDB ความปลอดภัย Zero-Trust และการติดตั้งบน Docker ร่วมกับ Nginx หรือ Cloudflare Tunnel มาเชื่อมต่อเป็นระบบจริง ผมชอบการตามหาสาเหตุจากหลักฐานและเข้าใจการทำงานร่วมกันของทุกชั้นระบบ',
     principles: [
       'แก้ปัญหาจากหลักฐาน',
       'แบ่งความรับผิดชอบให้ชัด',
@@ -527,7 +527,7 @@ export const thaiContent: typeof en = {
       description:
         'ตามอาการผ่าน Error, Log และข้อมูลที่ข้ามแต่ละชั้นของระบบ ให้การแก้ไขอธิบายสาเหตุได้ ไม่ใช่เพียงซ่อนอาการ',
       example:
-        'BCG Platform: ตรวจ Error ฝั่ง Frontend และข้อมูลที่ขาดหายเบื้องหลังหน้าจอว่าง แล้วแยกผลลัพธ์ว่างออกจากความล้มเหลวจริง',
+        'BCG Platform & Thanwa SDLC: ไล่ตรวจข้อมูลที่ขาดหายเบื้องหลังหน้าจอว่าง และแกะปัญหา X-Forwarded-Host บน Nginx ที่ทำให้ AWS SigV4 คืน 403 SignatureDoesNotMatch',
     },
     {
       ...en.practices[1]!,
@@ -535,7 +535,7 @@ export const thaiContent: typeof en = {
       description:
         'ทำให้ API, Business Logic, การเข้าถึงข้อมูล และการตัดสินสิทธิ์ เข้าใจและดูแลต่อได้เมื่อระบบเติบโต',
       example:
-        'BCG Platform: Node.js, TypeScript และ Express แบบ Modular Monolith พร้อมการแบ่งสิทธิ์ตามบทบาทผู้ใช้สี่กลุ่ม',
+        'ออกแบบ Modular Monolith ด้วย Go (10 โดเมนใน SDLC, 11 ใน SEAI, 6 ใน POS) และ TypeScript/Express (BCG) โดยแยกขอบเขตและสื่อสารผ่าน Interface',
     },
     {
       ...en.practices[2]!,
@@ -543,7 +543,7 @@ export const thaiContent: typeof en = {
       description:
         'ทบทวนความสัมพันธ์และความหมายของข้อมูลเดิมก่อนขยายแบบจำลอง เพราะข้อกำหนดใหม่อาจกระทบมากกว่าหนึ่ง Query หรือหน้าจอ',
       example:
-        'BCG Platform: ทำงานกับ Prisma, PostgreSQL และ Migration พร้อมพิจารณาการเพิ่มจังหวัดเป็นงานออกแบบที่ต้องดูแลข้อมูลเดิม',
+        'PostgreSQL Migration (BCG และ 26 ตารางใน SDLC), Hybrid RRF ด้วย pgvector + pg_trgm (น้องซี), SQLite WAL (SEAI) และ MongoDB Atomic $inc + Saga Rollback (POS)',
     },
     {
       ...en.practices[3]!,
@@ -551,7 +551,7 @@ export const thaiContent: typeof en = {
       description:
         'อธิบายเส้นทางจาก HTTPS ผ่าน Reverse Proxy ไปยัง Container และบริการของแอปได้ พร้อมตรวจปัญหาแยกตามแต่ละขอบเขต',
       example:
-        'ประสบการณ์กับ Docker, VPS, HTTPS ผ่าน Cloudflare, Apache Reverse Proxy และการตรวจ Container/Network จาก Log',
+        'Docker Compose และ Distroless Container บน VPS กับเครื่องมหาวิทยาลัย หลัง Cloudflare, Apache/Nginx Reverse Proxy, Cloudflare Tunnel และ Rust systemd daemon',
     },
     {
       ...en.practices[4]!,
@@ -559,7 +559,7 @@ export const thaiContent: typeof en = {
       description:
         'ให้ความสำคัญกับข้อมูลที่ขาดหาย ขอบเขตสิทธิ์ และพฤติกรรมหลังติดตั้ง แยกการตรวจที่เสนอออกจากผลทดสอบที่มีบันทึกไว้จริง',
       example:
-        'สิ่งที่ให้ความสำคัญในการตรวจ: ข้อมูลขาดหายหรือผิดรูปแบบ ผลตอบกลับ HTTP/HTTPS หลังติดตั้ง และความเข้ากันได้หลัง Migration โดยจะเพิ่มตัวอย่างผลที่บันทึกไว้',
+        'ยืนยันผลด้วย go test -race (19 ชุดใน SEAI, 11 ไฟล์ใน SDLC), ชุดทดสอบ RAG 25/25 scenarios (น้องซี) และ 25 tests พร้อม mock FortiGate (Operation Phoenix)',
     },
   ],
 }

@@ -16,7 +16,7 @@ export function SiteHeader({ homeHref = '' }: { homeHref?: string }) {
   const menuButton = useRef<HTMLButtonElement>(null)
   const { ref, compact } = useCompactHeader()
   useActiveSection(homeHref)
-  const currentSection = homeHref ? 'featured-project' : activeSection
+  const currentSection = homeHref ? '' : activeSection
 
   useEffect(() => {
     if (!menuOpen) return

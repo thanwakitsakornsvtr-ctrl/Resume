@@ -45,7 +45,10 @@ export function SelectedProjects() {
                   <ProjectMedia image={project.image} variant="selected">
                     <ProjectPreview type={project.preview} />
                   </ProjectMedia>
-                  <div className="project-card-media-overlay">
+                </div>
+
+                <div className="project-card-body">
+                  <div className="project-card-meta">
                     <span className="project-card-index" aria-hidden="true">
                       {String(index + 1).padStart(2, '0')}
                     </span>
@@ -58,9 +61,6 @@ export function SelectedProjects() {
                       {project.stage ?? t('Project')}
                     </span>
                   </div>
-                </div>
-
-                <div className="project-card-body">
                   <p className="project-category">{project.category}</p>
                   <h3 className="project-card-title">{project.title}</h3>
                   <p className="project-description">{project.summary}</p>

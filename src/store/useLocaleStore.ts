@@ -1,7 +1,7 @@
 import { create } from 'zustand'
 
 export type Locale = 'en' | 'th'
-import { LOCALE_STORAGE_KEY, MUSIC_STORAGE_KEY } from './preferences.ts'
+import { LOCALE_STORAGE_KEY } from './preferences.ts'
 export { LOCALE_STORAGE_KEY } from './preferences.ts'
 
 interface LocaleState {
@@ -9,6 +9,8 @@ interface LocaleState {
   initialized: boolean
   dialogOpen: boolean
   initialize: () => void
+  openDialog: () => void
+  closeDialog: () => void
   selectLocale: (locale: Locale) => void
 }
 
@@ -20,20 +22,19 @@ export const useLocaleStore = create<LocaleState>((set, get) => ({
   initialize: () => {
     if (get().initialized) return
     let saved: string | null = null
-    let music: string | null = null
     try {
       saved = localStorage.getItem(LOCALE_STORAGE_KEY)
-      music = localStorage.getItem(MUSIC_STORAGE_KEY)
     } catch {
       /* Storage can be unavailable in private/restricted contexts. */
     }
-    const valid = saved === 'en' || saved === 'th'
     set({
       locale: saved === 'th' ? 'th' : 'en',
       initialized: true,
-      dialogOpen: !valid || !['on', 'off'].includes(music ?? ''),
+      dialogOpen: false,
     })
   },
+  openDialog: () => set({ dialogOpen: true }),
+  closeDialog: () => set({ dialogOpen: false }),
   selectLocale: (locale) => {
     try {
       localStorage.setItem(LOCALE_STORAGE_KEY, locale)

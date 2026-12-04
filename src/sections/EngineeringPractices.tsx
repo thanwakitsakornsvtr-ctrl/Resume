@@ -1,13 +1,13 @@
-import { ArrowUpRight, Sparkles } from 'lucide-react'
+import { ArrowUpRight, Layers } from 'lucide-react'
 import { useContent } from '../hooks/useContent'
 import { Icon, SectionHeading } from '../components/ui'
 
 const workflowTags = [
-  'TypeScript',
-  'Node.js & Express',
-  'Prisma & PostgreSQL',
-  'Docker & VPS',
-  'Reverse Proxy & HTTPS',
+  'Go (stdlib)',
+  'TypeScript & Angular',
+  'PostgreSQL · SQLite · MongoDB',
+  'Docker & Nginx',
+  'AWS SigV4 · Local AI',
 ] as const
 
 export function EngineeringPractices() {
@@ -69,7 +69,7 @@ export function EngineeringPractices() {
           >
             <div className="practice-summary-top">
               <span className="practice-summary-badge">
-                <Sparkles size={14} aria-hidden="true" />
+                <Layers size={14} aria-hidden="true" />
                 {t('SYSTEM WORKFLOW')}
               </span>
               <span className="practice-summary-number" aria-hidden="true">

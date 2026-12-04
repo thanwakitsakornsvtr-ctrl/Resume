@@ -110,12 +110,32 @@ export default function App({ pathname = '/' }: { pathname?: string }) {
         ) : project ? (
           <ProjectDetail key={project.id} project={project} />
         ) : (
-          <div className="project-page container" data-hero-reveal>
-            <h1>{t('Page not found')}</h1>
-            <a className="text-link" href="/#selected-projects">
-              {t('Back to projects')}
-            </a>
-          </div>
+          <section
+            className="project-page container"
+            aria-labelledby="not-found-heading"
+            data-hero-reveal
+          >
+            <div className="not-found-shell">
+              <p className="eyebrow project-eyebrow">
+                <span className="tiny-dot" aria-hidden="true" />
+                <span>404 · {t('Page not found')}</span>
+              </p>
+              <h1 id="not-found-heading">{t('Page not found')}</h1>
+              <p className="not-found-description">
+                {t(
+                  'The requested page or project route could not be found. You can browse all projects or return to the main overview.',
+                )}
+              </p>
+              <div className="not-found-actions">
+                <a className="button button-primary" href="/#selected-projects">
+                  {t('Back to projects')}
+                </a>
+                <a className="button button-secondary" href="/">
+                  {t('Return home')}
+                </a>
+              </div>
+            </div>
+          </section>
         )}
       </main>
       <SiteFooter homeHref={isHome ? '' : '/'} />

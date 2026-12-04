@@ -5,8 +5,6 @@ import {
   useLocaleStore,
 } from '../src/store/useLocaleStore.ts'
 
-import { MUSIC_STORAGE_KEY } from '../src/store/preferences.ts'
-
 const originalStorage = Object.getOwnPropertyDescriptor(
   globalThis,
   'localStorage',
@@ -33,31 +31,33 @@ after(() => {
   else delete globalThis.localStorage
 })
 
-test('a new visitor receives the chooser with English as the initial language', () => {
+test('a new visitor enters directly in English without a blocking language modal', () => {
   assert.equal(useLocaleStore.getState().locale, 'en')
   assert.equal(useLocaleStore.getState().dialogOpen, false)
   useLocaleStore.getState().initialize()
   assert.equal(useLocaleStore.getState().locale, 'en')
-  assert.equal(useLocaleStore.getState().dialogOpen, true)
+  assert.equal(useLocaleStore.getState().initialized, true)
+  assert.equal(useLocaleStore.getState().dialogOpen, false)
 })
 
-test('a returning visitor keeps Thai without repeating the chooser', () => {
+test('a returning visitor keeps Thai without opening a dialog', () => {
   memory.set(LOCALE_STORAGE_KEY, 'th')
-  memory.set(MUSIC_STORAGE_KEY, 'off')
   useLocaleStore.getState().initialize()
   assert.equal(useLocaleStore.getState().locale, 'th')
   assert.equal(useLocaleStore.getState().dialogOpen, false)
 })
 
-test('an unsupported stored value falls back to the English chooser', () => {
+test('an unsupported stored value falls back safely to English', () => {
   memory.set(LOCALE_STORAGE_KEY, 'invalid')
   useLocaleStore.getState().initialize()
   assert.equal(useLocaleStore.getState().locale, 'en')
-  assert.equal(useLocaleStore.getState().dialogOpen, true)
+  assert.equal(useLocaleStore.getState().dialogOpen, false)
 })
 
-test('selection closes the chooser and subsequent switching persists the new language', () => {
+test('explicitly opening the chooser and selecting a language persists and closes it', () => {
   useLocaleStore.getState().initialize()
+  useLocaleStore.getState().openDialog()
+  assert.equal(useLocaleStore.getState().dialogOpen, true)
   useLocaleStore.getState().selectLocale('th')
   assert.equal(useLocaleStore.getState().dialogOpen, false)
   assert.equal(useLocaleStore.getState().locale, 'th')
@@ -69,7 +69,7 @@ test('selection closes the chooser and subsequent switching persists the new lan
   assert.equal(useLocaleStore.getState().locale, 'en')
 })
 
-test('blocked browser storage does not prevent choosing or switching languages', () => {
+test('blocked browser storage does not prevent initializing or switching languages', () => {
   Object.defineProperty(globalThis, 'localStorage', {
     configurable: true,
     get() {
@@ -77,15 +77,8 @@ test('blocked browser storage does not prevent choosing or switching languages',
     },
   })
   assert.doesNotThrow(() => useLocaleStore.getState().initialize())
-  assert.equal(useLocaleStore.getState().dialogOpen, true)
+  assert.equal(useLocaleStore.getState().dialogOpen, false)
   assert.doesNotThrow(() => useLocaleStore.getState().selectLocale('th'))
   assert.equal(useLocaleStore.getState().locale, 'th')
   assert.equal(useLocaleStore.getState().dialogOpen, false)
-})
-
-test('an existing language preference receives the music question once', () => {
-  memory.set(LOCALE_STORAGE_KEY, 'th')
-  useLocaleStore.getState().initialize()
-  assert.equal(useLocaleStore.getState().locale, 'th')
-  assert.equal(useLocaleStore.getState().dialogOpen, true)
 })

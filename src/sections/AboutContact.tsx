@@ -43,10 +43,6 @@ export function AboutContact() {
               <div className="profile-monogram">
                 <BrandEmblem size={68} />
               </div>
-              <span className="profile-art-caption">
-                <span className="status-dot" />
-                {t('ALWAYS A WORK IN PROGRESS.')}
-              </span>
             </div>
 
             <div className="about-identity-body">
@@ -60,10 +56,6 @@ export function AboutContact() {
                       : ''}
                   </span>
                 </div>
-                <span className="status-pill is-online">
-                  <span className="status-pill-dot" aria-hidden="true" />
-                  {t('Experience')}
-                </span>
               </div>
 
               {profile.education && (

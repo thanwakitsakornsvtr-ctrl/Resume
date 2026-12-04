@@ -146,7 +146,10 @@ export function FeaturedProject() {
             </div>
             <p className="preview-caption">
               <span className="tiny-dot" />
-              {t('PROJECT PREVIEW')} · {t('Development capture')}
+              {t('PROJECT PREVIEW')} ·{' '}
+              {featuredProject.demoUrl
+                ? t('Verified live deployment')
+                : t('Development capture')}
               {featuredProject.contentStatus === 'sample' &&
                 ` · ${t('SAMPLE CONTENT')}`}
             </p>

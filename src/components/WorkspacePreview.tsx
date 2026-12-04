@@ -22,8 +22,8 @@ export function WorkspacePreview() {
       projectName="BCG Platform"
       note={
         locale === 'th'
-          ? 'บันทึกจากสภาพแวดล้อมพัฒนา · บางหน้ามีข้อมูลตัวอย่างสำหรับทดสอบระบบ'
-          : 'Captured in the development environment · Some screens include test data.'
+          ? 'บันทึกจากเว็บไซต์จริง (oldtown.kitsakorn.com) เมื่อ 4 ธ.ค. 2569'
+          : 'Captured from the live platform (oldtown.kitsakorn.com) on 4 December 2026.'
       }
     >
       <WorkspaceOverview />
