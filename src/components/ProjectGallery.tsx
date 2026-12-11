@@ -50,6 +50,7 @@ export function ProjectGallery({
               ref={openButton}
               type="button"
               className="project-gallery-open"
+              style={{ aspectRatio: `${image.width} / ${image.height}` }}
               aria-haspopup="dialog"
               aria-expanded={viewing}
               onClick={() => setViewing(true)}

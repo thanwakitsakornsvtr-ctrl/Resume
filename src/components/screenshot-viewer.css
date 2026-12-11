@@ -109,7 +109,7 @@
   .screenshot-viewer {
     width: calc(100vw - 16px);
     height: calc(100dvh - 16px);
-    border-radius: 16px;
+    border-radius: var(--radius-md);
   }
   .screenshot-viewer-header {
     flex-direction: column;

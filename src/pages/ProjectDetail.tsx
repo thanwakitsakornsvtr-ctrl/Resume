@@ -111,9 +111,12 @@ export function ProjectDetail({ project }: { project: Project }) {
                 {t('Tech stack & capabilities')}
               </span>
               <div className="project-page-tags">
-                {project.tags.map((tag) => (
+                {project.tags.slice(0, 4).map((tag) => (
                   <Tag key={tag}>{tag}</Tag>
                 ))}
+                {project.tags.length > 4 && (
+                  <Tag>+{project.tags.length - 4}</Tag>
+                )}
               </div>
             </div>
 
@@ -236,11 +239,14 @@ export function ProjectDetail({ project }: { project: Project }) {
                 <h3 id={`note-${index}`}>{item.title}</h3>
                 <p className="project-note-lead">{item.lead}</p>
                 {item.bullets.length > 0 && (
-                  <ul className="project-note-bullets">
-                    {item.bullets.map((bullet) => (
-                      <li key={bullet}>{bullet}</li>
-                    ))}
-                  </ul>
+                  <details className="project-note-more">
+                    <summary>{t('More details')}</summary>
+                    <ul className="project-note-bullets">
+                      {item.bullets.map((bullet) => (
+                        <li key={bullet}>{bullet}</li>
+                      ))}
+                    </ul>
+                  </details>
                 )}
               </section>
             )
@@ -248,21 +254,25 @@ export function ProjectDetail({ project }: { project: Project }) {
         </div>
       </section>
 
-      <aside className="project-page-more" aria-labelledby="more-projects">
-        <div className="project-section-header project-more-header">
-          <div>
-            <p className="eyebrow">
+      <details className="project-page-more" aria-labelledby="more-projects">
+        <summary className="project-more-trigger">
+          <span className="project-more-trigger-label">
+            <span className="eyebrow">
               <span className="section-number">02</span>
               <span>{t('SELECTED PROJECTS')}</span>
-            </p>
-            <h2 id="more-projects">{t('More projects')}</h2>
-          </div>
-          <p className="project-more-subtitle">
-            {t(
-              'All other projects in the portfolio, kept concise for quick comparison.',
-            )}
-          </p>
-        </div>
+            </span>
+            <strong id="more-projects">{t('More projects')}</strong>
+          </span>
+          <span className="project-more-trigger-action">
+            {t('Show other projects')}
+            <ArrowUpRight size={16} aria-hidden="true" />
+          </span>
+        </summary>
+        <p className="project-more-subtitle">
+          {t(
+            'All other projects in the portfolio, kept concise for quick comparison.',
+          )}
+        </p>
 
         <div className="related-projects-ledger">
           {otherProjects.map((item, index) => {
@@ -318,7 +328,7 @@ export function ProjectDetail({ project }: { project: Project }) {
             )
           })}
         </div>
-      </aside>
+      </details>
 
       <div className="project-page-bottom">
         <a className="text-link" href="/#selected-projects">

@@ -30,7 +30,7 @@ export function SelectedProjects() {
         />
         <div className="projects-grid">
           {projects.map((project, index) => {
-            const visibleTags = project.tags.slice(0, 4)
+            const visibleTags = project.tags.slice(0, 3)
             const hiddenTagCount = project.tags.length - visibleTags.length
             const isOnline = Boolean(project.demoUrl)
 

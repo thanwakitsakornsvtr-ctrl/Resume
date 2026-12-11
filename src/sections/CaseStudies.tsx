@@ -50,9 +50,14 @@ export function CaseStudies() {
                   </span>
                   <span className="case-summary">{study.summary}</span>
                   <span className="case-tags">
-                    {study.tags.map((tag) => (
+                    {study.tags.slice(0, 3).map((tag) => (
                       <Tag key={tag}>{tag}</Tag>
                     ))}
+                    {study.tags.length > 3 && (
+                      <span className="tag tag-overflow">
+                        +{study.tags.length - 3}
+                      </span>
+                    )}
                   </span>
                 </span>
                 <span className="case-action">

@@ -34,6 +34,7 @@ export function MusicToggle() {
         ) : (
           <VolumeX size={17} aria-hidden="true" />
         )}
+        <span className="music-toggle-label">{label}</span>
       </button>
       <span className="sr-only" role="status" aria-live="polite">
         {feedback}

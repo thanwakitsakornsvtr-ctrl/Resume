@@ -1,9 +1,11 @@
 :root {
   /* Border Radii */
-  --radius-sm: 10px;
-  --radius-md: 14px;
-  --radius-card: 20px;
-  --radius-panel: 24px;
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-card: var(--radius-lg);
+  --radius-panel: var(--radius-lg);
   --radius-pill: 9999px;
 
   /* Shadows & Gloss */

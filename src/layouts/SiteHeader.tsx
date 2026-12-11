@@ -60,11 +60,8 @@ export function SiteHeader({ homeHref = '' }: { homeHref?: string }) {
             ))}
           </nav>
           <div className="header-actions">
-            <div className="header-utility-capsule">
-              <MusicToggle />
-              <span className="header-capsule-divider" aria-hidden="true" />
-              <LanguageDropdown />
-            </div>
+            <MusicToggle />
+            <LanguageDropdown />
             <a
               className="header-contact"
               href={`mailto:${profile.email}`}

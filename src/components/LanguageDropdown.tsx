@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react'
-import { Check, ChevronDown, Languages } from 'lucide-react'
+import { Check, ChevronDown } from 'lucide-react'
 import { useContent } from '../hooks/useContent'
 import { useLocaleStore, type Locale } from '../store/useLocaleStore'
 import { usePortfolioStore } from '../store/usePortfolioStore'
@@ -89,7 +89,6 @@ export function LanguageDropdown() {
           setOpen((value) => !value)
         }}
       >
-        <Languages size={16} aria-hidden="true" />
         <span lang="en">{locale.toUpperCase()}</span>
         <ChevronDown
           className="language-chevron"

@@ -22,8 +22,8 @@ export function WorkspacePreview() {
       projectName="BCG Platform"
       note={
         locale === 'th'
-          ? 'บันทึกจากเว็บไซต์จริง (oldtown.kitsakorn.com) เมื่อ 4 ธ.ค. 2569'
-          : 'Captured from the live platform (oldtown.kitsakorn.com) on 4 December 2026.'
+          ? 'ตัวอย่างหน้าระบบ Smart Old Town 2 หน้า'
+          : 'Two Smart Old Town application screens.'
       }
     >
       <WorkspaceOverview />

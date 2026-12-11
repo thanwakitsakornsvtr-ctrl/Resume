@@ -360,57 +360,39 @@ export const projectAssets: Record<
 
 export const bcgScreenshots: ProjectScreenshot[] = [
   {
-    id: 'home',
-    src: '/projects/bcg/bcg-home.jpg',
-    width: 1265,
-    height: 712,
+    id: 'landing-page',
+    src: '/projects/bcg/bcg-landing-page.png',
+    width: 1847,
+    height: 960,
     title: {
-      en: 'Discover low-carbon districts',
-      th: 'หน้าแรกและทางเลือกจังหวัด',
+      en: 'Smart Old Town landing page',
+      th: 'หน้าแรก Smart Old Town',
     },
     alt: {
-      en: 'Smart Old Town home page at oldtown.kitsakorn.com showing NFC tap-to-earn highlights and quick province selection for Yasothon (21 shops) and Nakhon Phanom (28 shops).',
-      th: 'หน้าแรก Smart Old Town ที่ oldtown.kitsakorn.com แสดงจุดเด่นการแตะ NFC สะสมแต้ม และกล่องเลือกจังหวัดยโสธร (21 ร้าน) และนครพนม (28 ร้าน)',
+      en: 'Smart Old Town public landing page introducing the low-carbon rewards program, with options to enter the Yasothon and Nakhon Phanom districts.',
+      th: 'หน้าแรก Smart Old Town แนะนำโครงการสะสมแต้มคาร์บอนต่ำ พร้อมทางเลือกเข้าสู่เครือข่ายร้านค้าในจังหวัดยโสธรและนครพนม',
     },
     caption: {
-      en: 'Public entry point featuring NFC tap-to-collect flow and instant province entry for Yasothon and Nakhon Phanom Old Town districts.',
-      th: 'หน้าแรกแนะนำระบบแตะ NFC สะสมแต้มโดยไม่ต้องลงแอป พร้อมทางเข้าสู่ย่านเมืองเก่ายโสธรและนครพนมได้ทันที',
+      en: 'Introduces the rewards program and lets visitors choose a province to explore participating shops.',
+      th: 'แนะนำระบบสะสมแต้มและให้ผู้เข้าชมเลือกจังหวัดเพื่อสำรวจร้านค้าที่เข้าร่วม',
     },
   },
   {
-    id: 'map',
-    src: '/projects/bcg/bcg-map.jpg',
-    width: 1265,
-    height: 712,
+    id: 'login-portal',
+    src: '/projects/bcg/bcg-login-portal.png',
+    width: 1847,
+    height: 960,
     title: {
-      en: 'Illustrated old-town map',
-      th: 'แผนที่ภาพประกอบเมืองนครพนม',
+      en: 'Smart Old Town sign-in',
+      th: 'หน้าเข้าสู่ระบบ Smart Old Town',
     },
     alt: {
-      en: 'Smart Old Town illustrated city map for Nakhon Phanom riverside zone with landmarks, participating green shops, street-map toggle, and A3/A2 poster export.',
-      th: 'แผนที่ภาพประกอบเมืองนครพนมโซนริมโขง แสดงจุดสำคัญคู่เมือง ร้านค้ารักษ์โลก ปุ่มสลับแผนที่ถนนจริง และส่งออกโปสเตอร์ A3/A2',
+      en: 'Smart Old Town sign-in page with a member registration option, help link, and phone or email and password fields.',
+      th: 'หน้าเข้าสู่ระบบ Smart Old Town มีทางเลือกสมัครสมาชิก ลิงก์คู่มือ และช่องกรอกเบอร์โทรศัพท์หรืออีเมลกับรหัสผ่าน',
     },
     caption: {
-      en: 'Interactive illustrated map of Nakhon Phanom’s riverside district with landmark/shop filters, street-map toggle, and printable A3/A2 poster export.',
-      th: 'แผนที่ภาพประกอบตัวเมืองนครพนมโซนริมโขง กรองแลนด์มาร์กและร้านค้า สลับดูแผนที่ถนนจริง และส่งออกโปสเตอร์ A3/A2 ได้',
-    },
-  },
-  {
-    id: 'first-time',
-    src: '/projects/bcg/bcg-first-time.jpg',
-    width: 1265,
-    height: 904,
-    title: {
-      en: 'Unified account portal',
-      th: 'พอร์ทัลเข้าสู่ระบบและภาคีเครือข่าย',
-    },
-    alt: {
-      en: 'Smart Old Town unified sign-in and registration screen supporting members, shops, municipalities, and admins alongside project partner agency logos.',
-      th: 'หน้าเข้าสู่ระบบและสมัครสมาชิก Smart Old Town รองรับสมาชิก ร้านค้า เทศบาล และผู้ดูแลระบบ พร้อมโลโก้ภาคีเครือข่ายผู้สนับสนุนโครงการ',
-    },
-    caption: {
-      en: 'Role-unified sign-in and registration flow serving members, merchants, municipalities, and administrators with partner attribution.',
-      th: 'หน้าเข้าสู่ระบบและสมัครสมาชิกแบบรวมศูนย์ รองรับทั้งสมาชิกทั่วไป ร้านค้า เทศบาล และผู้ดูแลระบบ พร้อมแสดงภาคีเครือข่าย',
+      en: 'The sign-in form sits alongside links to registration and the user guide.',
+      th: 'แบบฟอร์มเข้าสู่ระบบอยู่คู่กับทางไปสมัครสมาชิกและคู่มือใช้งาน',
     },
   },
 ]

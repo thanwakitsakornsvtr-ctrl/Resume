@@ -104,7 +104,7 @@
   padding: 8px;
   text-align: left;
   border: 1.5px solid var(--border-subtle);
-  border-radius: 12px;
+  border-radius: var(--radius-md);
   background: var(--bg-canvas-alt);
   color: var(--text-primary);
   transition:
@@ -125,7 +125,7 @@
   display: block;
   aspect-ratio: 16 / 9;
   overflow: hidden;
-  border-radius: 6px;
+  border-radius: var(--radius-xs);
   border: 1px solid var(--border-subtle);
   background: var(--bg-canvas);
 }
@@ -186,6 +186,8 @@
     aspect-ratio: auto;
   }
   .project-gallery-stage img {
-    aspect-ratio: 16 / 9;
+    height: auto;
+    aspect-ratio: auto;
+    object-fit: contain;
   }
 }

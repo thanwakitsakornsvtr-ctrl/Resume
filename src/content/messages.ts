@@ -119,6 +119,8 @@ export const thaiMessages = {
   Breadcrumb: 'เส้นทางการนำทาง',
   'Back to projects': 'กลับไปดูผลงานทั้งหมด',
   'More projects': 'ผลงานอื่น',
+  'More details': 'รายละเอียดเพิ่มเติม',
+  'Show other projects': 'ดูผลงานอื่น',
   'Discuss this project': 'พูดคุยเกี่ยวกับโปรเจกต์นี้',
   'Page not found': 'ไม่พบหน้าที่ต้องการ',
   'The requested page or project route could not be found. You can browse all projects or return to the main overview.':
