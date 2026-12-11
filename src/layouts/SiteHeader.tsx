@@ -45,7 +45,11 @@ export function SiteHeader({ homeHref = '' }: { homeHref?: string }) {
       </a>
       <header className="site-header" data-compact={compact}>
         <div ref={ref} className="container header-inner">
-          <Brand href={`${homeHref}#home`} onClick={() => setMenuOpen(false)} />
+          <Brand
+            showMark={false}
+            href={`${homeHref}#home`}
+            onClick={() => setMenuOpen(false)}
+          />
           <nav aria-label={t('Main navigation')} className="desktop-nav">
             {navigation.map((item) => (
               <a
