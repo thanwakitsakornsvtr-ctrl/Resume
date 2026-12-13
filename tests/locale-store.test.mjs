@@ -22,7 +22,6 @@ beforeEach(() => {
   useLocaleStore.setState({
     locale: 'en',
     initialized: false,
-    dialogOpen: false,
   })
 })
 after(() => {
@@ -31,35 +30,28 @@ after(() => {
   else delete globalThis.localStorage
 })
 
-test('a new visitor enters directly in English without a blocking language modal', () => {
+test('a new visitor enters directly in English', () => {
   assert.equal(useLocaleStore.getState().locale, 'en')
-  assert.equal(useLocaleStore.getState().dialogOpen, false)
   useLocaleStore.getState().initialize()
   assert.equal(useLocaleStore.getState().locale, 'en')
   assert.equal(useLocaleStore.getState().initialized, true)
-  assert.equal(useLocaleStore.getState().dialogOpen, false)
 })
 
-test('a returning visitor keeps Thai without opening a dialog', () => {
+test('a returning visitor keeps Thai from storage', () => {
   memory.set(LOCALE_STORAGE_KEY, 'th')
   useLocaleStore.getState().initialize()
   assert.equal(useLocaleStore.getState().locale, 'th')
-  assert.equal(useLocaleStore.getState().dialogOpen, false)
 })
 
 test('an unsupported stored value falls back safely to English', () => {
   memory.set(LOCALE_STORAGE_KEY, 'invalid')
   useLocaleStore.getState().initialize()
   assert.equal(useLocaleStore.getState().locale, 'en')
-  assert.equal(useLocaleStore.getState().dialogOpen, false)
 })
 
-test('explicitly opening the chooser and selecting a language persists and closes it', () => {
+test('selecting a language persists it to storage', () => {
   useLocaleStore.getState().initialize()
-  useLocaleStore.getState().openDialog()
-  assert.equal(useLocaleStore.getState().dialogOpen, true)
   useLocaleStore.getState().selectLocale('th')
-  assert.equal(useLocaleStore.getState().dialogOpen, false)
   assert.equal(useLocaleStore.getState().locale, 'th')
   assert.equal(memory.get(LOCALE_STORAGE_KEY), 'th')
   useLocaleStore.getState().selectLocale('en')
@@ -77,8 +69,6 @@ test('blocked browser storage does not prevent initializing or switching languag
     },
   })
   assert.doesNotThrow(() => useLocaleStore.getState().initialize())
-  assert.equal(useLocaleStore.getState().dialogOpen, false)
   assert.doesNotThrow(() => useLocaleStore.getState().selectLocale('th'))
   assert.equal(useLocaleStore.getState().locale, 'th')
-  assert.equal(useLocaleStore.getState().dialogOpen, false)
 })

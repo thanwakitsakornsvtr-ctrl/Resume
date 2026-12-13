@@ -22,7 +22,7 @@
   flex-shrink: 0;
   font-variant-numeric: tabular-nums;
   padding: 4px 12px;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-badge);
   background: var(--obsidian-900);
   color: var(--gold-400);
   border: 1px solid var(--border-gold-subtle);
@@ -62,7 +62,7 @@
   min-height: 36px;
   padding: 6px 14px;
   border: 1px solid var(--border-default);
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-sm);
   background: var(--bg-surface-glass-strong);
   backdrop-filter: blur(10px);
   color: var(--text-primary);

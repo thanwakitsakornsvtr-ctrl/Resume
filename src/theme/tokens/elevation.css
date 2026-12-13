@@ -1,12 +1,13 @@
 :root {
-  /* Border Radii */
+  /* Border Radii (Architectural Scale anchored to 8px navbar buttons) */
   --radius-xs: 4px;
+  --radius-badge: 6px;
   --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 20px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
   --radius-card: var(--radius-lg);
   --radius-panel: var(--radius-lg);
-  --radius-pill: 9999px;
+  --radius-pill: var(--radius-sm);
 
   /* Shadows & Gloss */
   --inset-gloss: inset 0 1px 0 rgb(255 255 255 / 18%);

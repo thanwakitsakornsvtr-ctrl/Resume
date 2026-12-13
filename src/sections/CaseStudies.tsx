@@ -68,7 +68,6 @@ export function CaseStudies() {
               <div className="case-detail">
                 <div className="case-detail-header">
                   <p className="detail-sample-label">
-                    <span className="tiny-dot" />
                     {study.recordLabel ?? t('Engineering notes')}
                   </p>
                   <a

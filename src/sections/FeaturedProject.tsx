@@ -59,10 +59,14 @@ export function FeaturedProject() {
                 </span>
                 <h3 id="featured-title">{featuredProject.title}</h3>
                 <span className="status-pill is-live">
-                  <span className="status-pill-dot" />
+                  {featuredProject.demoUrl && (
+                    <span className="status-pill-dot" aria-hidden="true" />
+                  )}
                   {featuredProject.stage}
                 </span>
-                <span className="concept-badge">{featuredProject.scope}</span>
+                <span className="featured-scope-meta">
+                  {featuredProject.scope}
+                </span>
               </div>
               <p className="featured-tagline">{featuredProject.eyebrow}</p>
               <p className="featured-description">
@@ -145,7 +149,6 @@ export function FeaturedProject() {
               </ProjectMedia>
             </div>
             <p className="preview-caption">
-              <span className="tiny-dot" />
               {t('PROJECT PREVIEW')} ·{' '}
               {featuredProject.demoUrl
                 ? t('Verified live deployment')

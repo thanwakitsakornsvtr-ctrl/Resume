@@ -57,7 +57,9 @@ export function SelectedProjects() {
                         isOnline ? 'is-online' : 'is-neutral'
                       }`}
                     >
-                      <span className="status-pill-dot" aria-hidden="true" />
+                      {isOnline && (
+                        <span className="status-pill-dot" aria-hidden="true" />
+                      )}
                       {project.stage ?? t('Project')}
                     </span>
                   </div>

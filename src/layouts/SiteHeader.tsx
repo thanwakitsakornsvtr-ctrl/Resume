@@ -8,7 +8,13 @@ import { Brand } from '../components/Brand'
 import { MusicToggle } from '../components/MusicToggle'
 import { LanguageDropdown } from '../components/LanguageDropdown'
 
-export function SiteHeader({ homeHref = '' }: { homeHref?: string }) {
+export function SiteHeader({
+  homeHref = '',
+  pagePath = '/',
+}: {
+  homeHref?: string
+  pagePath?: string
+}) {
   const { navigation, profile, t } = useContent()
   const menuOpen = usePortfolioStore((state) => state.menuOpen)
   const setMenuOpen = usePortfolioStore((state) => state.setMenuOpen)
@@ -19,7 +25,13 @@ export function SiteHeader({ homeHref = '' }: { homeHref?: string }) {
   const currentSection = homeHref ? '' : activeSection
 
   useEffect(() => {
+    setMenuOpen(false)
+  }, [pagePath, setMenuOpen])
+
+  useEffect(() => {
     if (!menuOpen) return
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
     const onKey = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         setMenuOpen(false)
@@ -33,6 +45,7 @@ export function SiteHeader({ homeHref = '' }: { homeHref?: string }) {
     window.addEventListener('keydown', onKey)
     media.addEventListener('change', onResize)
     return () => {
+      document.body.style.overflow = previousOverflow
       window.removeEventListener('keydown', onKey)
       media.removeEventListener('change', onResize)
     }
@@ -71,7 +84,6 @@ export function SiteHeader({ homeHref = '' }: { homeHref?: string }) {
               href={`mailto:${profile.email}`}
               aria-label={t('Let’s talk')}
             >
-              <span className="header-contact-dot" aria-hidden="true" />
               <span className="header-contact-label">{t('Let’s talk')}</span>
               <span className="header-contact-icon">
                 <ArrowUpRight size={14} aria-hidden="true" />
@@ -105,7 +117,9 @@ export function SiteHeader({ homeHref = '' }: { homeHref?: string }) {
           id="mobile-navigation"
           aria-label={t('Mobile navigation')}
           className="mobile-nav"
-          hidden={!menuOpen}
+          data-open={menuOpen}
+          aria-hidden={!menuOpen}
+          inert={!menuOpen}
         >
           {navigation.map((item) => (
             <a
@@ -128,6 +142,15 @@ export function SiteHeader({ homeHref = '' }: { homeHref?: string }) {
           </a>
         </nav>
       </header>
+      <div
+        className="mobile-nav-backdrop"
+        data-open={menuOpen}
+        aria-hidden="true"
+        onClick={() => {
+          setMenuOpen(false)
+          menuButton.current?.focus()
+        }}
+      />
     </>
   )
 }

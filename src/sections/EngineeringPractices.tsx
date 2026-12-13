@@ -54,7 +54,6 @@ export function EngineeringPractices() {
               <p className="practice-card-desc">{practice.description}</p>
               <div className="practice-evidence-box">
                 <span className="practice-evidence-label">
-                  <span className="tiny-dot" aria-hidden="true" />
                   {t('In practice')}
                 </span>
                 <p>{practice.example}</p>

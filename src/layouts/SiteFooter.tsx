@@ -18,10 +18,21 @@ export function SiteFooter({ homeHref = '' }: { homeHref?: string }) {
         </div>
         <p className="music-credit">
           {t('Background music')}:{' '}
-          <a href={backgroundMusic.sourceUrl}>
+          <a
+            href={backgroundMusic.sourceUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             {backgroundMusic.title} — {backgroundMusic.artist}
           </a>{' '}
-          · <a href={backgroundMusic.licenseUrl}>{backgroundMusic.license}</a>
+          ·{' '}
+          <a
+            href={backgroundMusic.licenseUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {backgroundMusic.license}
+          </a>
         </p>
         <div className="footer-bottom">
           <span>

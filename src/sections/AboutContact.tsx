@@ -121,7 +121,13 @@ export function AboutContact() {
               {(profile.links.length > 0 || profile.resumeUrl) && (
                 <div className="about-links">
                   {profile.links.map((link) => (
-                    <a key={link.href} href={link.href} className="text-link">
+                    <a
+                      key={link.href}
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-link"
+                    >
                       {link.label}
                       <ArrowUpRight size={16} aria-hidden="true" />
                     </a>
@@ -139,7 +145,6 @@ export function AboutContact() {
             <div id="contact" className="contact-panel" data-reveal>
               <div className="contact-panel-top">
                 <p className="eyebrow">
-                  <span className="tiny-dot" aria-hidden="true" />
                   {t('LET’S BUILD SOMETHING WORTH BUILDING.')}
                 </p>
                 <h3>

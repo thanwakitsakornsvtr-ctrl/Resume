@@ -10,7 +10,6 @@ import { EngineeringPractices } from './sections/EngineeringPractices'
 import { AboutContact } from './sections/AboutContact'
 import { usePortfolioMotion } from './hooks/usePortfolioEffects'
 import { useLocaleEffects } from './hooks/useLocaleEffects'
-import { LanguageDialog } from './components/LanguageDialog'
 import { ProjectDetail } from './pages/ProjectDetail'
 import { useContent } from './hooks/useContent'
 
@@ -96,7 +95,7 @@ export default function App({ pathname = '/' }: { pathname?: string }) {
   }, [])
   return (
     <div ref={scope} className="portfolio" id="page-top">
-      <SiteHeader homeHref={isHome ? '' : '/'} />
+      <SiteHeader homeHref={isHome ? '' : '/'} pagePath={pagePath} />
       <main id="main" tabIndex={-1}>
         {isHome ? (
           <>
@@ -117,7 +116,6 @@ export default function App({ pathname = '/' }: { pathname?: string }) {
           >
             <div className="not-found-shell">
               <p className="eyebrow project-eyebrow">
-                <span className="tiny-dot" aria-hidden="true" />
                 <span>404 · {t('Page not found')}</span>
               </p>
               <h1 id="not-found-heading">{t('Page not found')}</h1>
@@ -139,7 +137,6 @@ export default function App({ pathname = '/' }: { pathname?: string }) {
         )}
       </main>
       <SiteFooter homeHref={isHome ? '' : '/'} />
-      <LanguageDialog />
     </div>
   )
 }

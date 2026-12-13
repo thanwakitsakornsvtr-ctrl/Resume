@@ -1,5 +1,5 @@
 import { useContent } from '../hooks/useContent'
-import { ArrowDown, ArrowUpRight, CheckCircle2 } from 'lucide-react'
+import { ArrowDown, ArrowUpRight } from 'lucide-react'
 
 export function Hero() {
   const { profile, featuredProject, projects, t } = useContent()
@@ -25,7 +25,6 @@ export function Hero() {
       <div className="hero-section container">
         <div className="hero-content">
           <p className="eyebrow hero-eyebrow" data-hero-reveal>
-            <span className="status-dot" />
             <span>{profile.role.toUpperCase()}</span>
             <span className="eyebrow-divider" aria-hidden="true">
               /
@@ -60,7 +59,6 @@ export function Hero() {
           <div className="hero-focus" data-hero-reveal>
             {profile.focus.map((focus) => (
               <span key={focus} className="hero-focus-pill">
-                <CheckCircle2 size={14} aria-hidden="true" />
                 {focus}
               </span>
             ))}
@@ -73,66 +71,60 @@ export function Hero() {
           data-hero-reveal
         >
           <div className="hero-evidence-track">
-            {[false, true].map((isDuplicate) => (
-              <div
-                key={isDuplicate ? 'clone' : 'primary'}
-                className="hero-evidence-group"
-                aria-hidden={isDuplicate || undefined}
+            <a
+              href="#featured-project"
+              className="hero-evidence-card is-primary"
+            >
+              <span className="hero-evidence-meta">
+                <span className="hero-evidence-badges">
+                  <span className="hero-evidence-index">01</span>
+                  <span className="status-pill is-live">
+                    {featuredProject.demoUrl && (
+                      <span className="status-pill-dot" aria-hidden="true" />
+                    )}
+                    {t('FEATURED PROJECT')}
+                  </span>
+                </span>
+                <span className="hero-evidence-arrow" aria-hidden="true">
+                  <ArrowUpRight size={14} />
+                </span>
+              </span>
+              <div className="hero-evidence-body">
+                <strong>{featuredProject.title}</strong>
+                <span>{featuredProject.scope}</span>
+              </div>
+            </a>
+            {projects.map((project, index) => (
+              <a
+                key={project.id}
+                href={`/projects/${project.id}/`}
+                className="hero-evidence-card"
               >
-                <a
-                  href="#featured-project"
-                  className="hero-evidence-card is-primary"
-                  tabIndex={isDuplicate ? -1 : undefined}
-                >
-                  <span className="hero-evidence-meta">
-                    <span className="hero-evidence-badges">
-                      <span className="hero-evidence-index">01</span>
-                      <span className="status-pill is-live">
-                        <span className="status-pill-dot" />
-                        {t('FEATURED PROJECT')}
-                      </span>
+                <span className="hero-evidence-meta">
+                  <span className="hero-evidence-badges">
+                    <span className="hero-evidence-index">
+                      {String(index + 2).padStart(2, '0')}
                     </span>
-                    <span className="hero-evidence-arrow" aria-hidden="true">
-                      <ArrowUpRight size={14} />
+                    <span
+                      className={`status-pill ${
+                        project.demoUrl ? 'is-online' : 'is-neutral'
+                      }`}
+                    >
+                      {project.demoUrl && (
+                        <span className="status-pill-dot" aria-hidden="true" />
+                      )}
+                      {project.stage ?? t('Project')}
                     </span>
                   </span>
-                  <div className="hero-evidence-body">
-                    <strong>{featuredProject.title}</strong>
-                    <span>{featuredProject.scope}</span>
-                  </div>
-                </a>
-                {projects.map((project, index) => (
-                  <a
-                    key={project.id}
-                    href={`/projects/${project.id}/`}
-                    className="hero-evidence-card"
-                    tabIndex={isDuplicate ? -1 : undefined}
-                  >
-                    <span className="hero-evidence-meta">
-                      <span className="hero-evidence-badges">
-                        <span className="hero-evidence-index">
-                          {String(index + 2).padStart(2, '0')}
-                        </span>
-                        <span
-                          className={`status-pill ${
-                            project.demoUrl ? 'is-online' : 'is-neutral'
-                          }`}
-                        >
-                          <span className="status-pill-dot" />
-                          {project.stage ?? t('Project')}
-                        </span>
-                      </span>
-                      <span className="hero-evidence-arrow" aria-hidden="true">
-                        <ArrowUpRight size={14} />
-                      </span>
-                    </span>
-                    <div className="hero-evidence-body">
-                      <strong>{project.title}</strong>
-                      <span>{project.category}</span>
-                    </div>
-                  </a>
-                ))}
-              </div>
+                  <span className="hero-evidence-arrow" aria-hidden="true">
+                    <ArrowUpRight size={14} />
+                  </span>
+                </span>
+                <div className="hero-evidence-body">
+                  <strong>{project.title}</strong>
+                  <span>{project.category}</span>
+                </div>
+              </a>
             ))}
           </div>
         </nav>

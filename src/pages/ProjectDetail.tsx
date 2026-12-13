@@ -2,11 +2,8 @@ import { useState, type KeyboardEvent } from 'react'
 import {
   ArrowLeft,
   ArrowUpRight,
-  Layers,
   Monitor,
   Network,
-  ShieldCheck,
-  Wrench,
 } from 'lucide-react'
 import { useContent } from '../hooks/useContent'
 import { ProjectLinks } from '../components/ProjectLinks'
@@ -18,16 +15,29 @@ import { getProjectArchitecture } from '../content/project-architectures'
 import { Tag } from '../components/ui'
 import type { Project } from '../types/content'
 
-const noteIcons = [Wrench, Layers, ShieldCheck] as const
-
 export function ProjectDetail({ project }: { project: Project }) {
   const { projects, profile, locale, t } = useContent()
-  const [visualTab, setVisualTab] = useState<'preview' | 'architecture'>(
-    'preview',
-  )
   const otherProjects = projects.filter((item) => item.id !== project.id)
   const isOnline = Boolean(project.demoUrl)
   const architecture = getProjectArchitecture(project.id)
+  const [visualTab, setVisualTab] = useState<'preview' | 'architecture'>(() => {
+    if (!architecture || typeof window === 'undefined') return 'preview'
+    return new URLSearchParams(window.location.search).get('view') ===
+      'architecture'
+      ? 'architecture'
+      : 'preview'
+  })
+
+  function changeVisualTab(next: 'preview' | 'architecture') {
+    setVisualTab(next)
+    const url = new URL(window.location.href)
+    if (next === 'architecture') {
+      url.searchParams.set('view', 'architecture')
+    } else {
+      url.searchParams.delete('view')
+    }
+    window.history.replaceState(null, '', url.pathname + url.search + url.hash)
+  }
 
   function onVisualTabKey(event: KeyboardEvent<HTMLButtonElement>) {
     if (
@@ -44,7 +54,7 @@ export function ProjectDetail({ project }: { project: Project }) {
           : visualTab === 'preview'
             ? 'architecture'
             : 'preview'
-    setVisualTab(next)
+    changeVisualTab(next)
     document.getElementById(`project-tab-${next}`)?.focus()
   }
 
@@ -77,7 +87,7 @@ export function ProjectDetail({ project }: { project: Project }) {
           {t('Back to projects')}
         </a>
         <span className={`status-pill ${isOnline ? 'is-online' : 'is-live'}`}>
-          <span className="status-pill-dot" aria-hidden="true" />
+          {isOnline && <span className="status-pill-dot" aria-hidden="true" />}
           {project.stage ?? t('Project')}
         </span>
       </nav>
@@ -86,7 +96,6 @@ export function ProjectDetail({ project }: { project: Project }) {
         <div className="project-hero-grid">
           <header className="project-page-heading">
             <p className="eyebrow project-eyebrow">
-              <span className="tiny-dot" aria-hidden="true" />
               <span>{project.category}</span>
             </p>
             <h1 id="project-heading">{project.title}</h1>
@@ -145,7 +154,7 @@ export function ProjectDetail({ project }: { project: Project }) {
                     aria-controls="project-panel-preview"
                     tabIndex={visualTab === 'preview' ? 0 : -1}
                     onKeyDown={onVisualTabKey}
-                    onClick={() => setVisualTab('preview')}
+                    onClick={() => changeVisualTab('preview')}
                   >
                     <Monitor size={15} aria-hidden="true" />
                     <span>{t('Product view')}</span>
@@ -158,7 +167,7 @@ export function ProjectDetail({ project }: { project: Project }) {
                     aria-controls="project-panel-architecture"
                     tabIndex={visualTab === 'architecture' ? 0 : -1}
                     onKeyDown={onVisualTabKey}
-                    onClick={() => setVisualTab('architecture')}
+                    onClick={() => changeVisualTab('architecture')}
                   >
                     <Network size={15} aria-hidden="true" />
                     <span>{t('Architecture diagram')}</span>
@@ -220,37 +229,31 @@ export function ProjectDetail({ project }: { project: Project }) {
         </div>
 
         <div className="project-page-notes">
-          {breakdownItems.map((item, index) => {
-            const Icon = noteIcons[index] ?? Wrench
-            return (
-              <section
-                className="project-page-note"
-                key={item.title}
-                aria-labelledby={`note-${index}`}
-              >
-                <div className="project-note-top">
-                  <span className="decision-number" aria-hidden="true">
-                    0{index + 1}
-                  </span>
-                  <span className="project-note-icon" aria-hidden="true">
-                    <Icon size={18} />
-                  </span>
-                </div>
-                <h3 id={`note-${index}`}>{item.title}</h3>
-                <p className="project-note-lead">{item.lead}</p>
-                {item.bullets.length > 0 && (
-                  <details className="project-note-more">
-                    <summary>{t('More details')}</summary>
-                    <ul className="project-note-bullets">
-                      {item.bullets.map((bullet) => (
-                        <li key={bullet}>{bullet}</li>
-                      ))}
-                    </ul>
-                  </details>
-                )}
-              </section>
-            )
-          })}
+          {breakdownItems.map((item, index) => (
+            <section
+              className="project-page-note"
+              key={item.title}
+              aria-labelledby={`note-${index}`}
+            >
+              <div className="project-note-top">
+                <span className="decision-number" aria-hidden="true">
+                  0{index + 1}
+                </span>
+              </div>
+              <h3 id={`note-${index}`}>{item.title}</h3>
+              <p className="project-note-lead">{item.lead}</p>
+              {item.bullets.length > 0 && (
+                <details className="project-note-more">
+                  <summary>{t('More details')}</summary>
+                  <ul className="project-note-bullets">
+                    {item.bullets.map((bullet) => (
+                      <li key={bullet}>{bullet}</li>
+                    ))}
+                  </ul>
+                </details>
+              )}
+            </section>
+          ))}
         </div>
       </section>
 
@@ -299,7 +302,9 @@ export function ProjectDetail({ project }: { project: Project }) {
                           itemOnline ? 'is-online' : 'is-neutral'
                         }`}
                       >
-                        <span className="status-pill-dot" aria-hidden="true" />
+                        {itemOnline && (
+                          <span className="status-pill-dot" aria-hidden="true" />
+                        )}
                         {item.stage}
                       </span>
                     )}
