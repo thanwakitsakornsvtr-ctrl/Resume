@@ -34,16 +34,18 @@ export default function App({ pathname = '/' }: { pathname?: string }) {
   useEffect(() => {
     const scrollToTarget = (hash: string) => {
       requestAnimationFrame(() => {
-        if (hash) {
-          const target = document.getElementById(
-            decodeURIComponent(hash.slice(1)),
-          )
-          if (target) {
-            target.scrollIntoView()
-            return
+        requestAnimationFrame(() => {
+          if (hash) {
+            const target = document.getElementById(
+              decodeURIComponent(hash.slice(1)),
+            )
+            if (target) {
+              target.scrollIntoView()
+              return
+            }
           }
-        }
-        window.scrollTo(0, 0)
+          window.scrollTo(0, 0)
+        })
       })
     }
 

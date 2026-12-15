@@ -1,10 +1,5 @@
 import { useState, type KeyboardEvent } from 'react'
-import {
-  ArrowLeft,
-  ArrowUpRight,
-  Monitor,
-  Network,
-} from 'lucide-react'
+import { ArrowLeft, ArrowUpRight, Monitor, Network } from 'lucide-react'
 import { useContent } from '../hooks/useContent'
 import { ProjectLinks } from '../components/ProjectLinks'
 import { ProjectMedia } from '../components/ProjectMedia'
@@ -16,7 +11,7 @@ import { Tag } from '../components/ui'
 import type { Project } from '../types/content'
 
 export function ProjectDetail({ project }: { project: Project }) {
-  const { projects, profile, locale, t } = useContent()
+  const { projects, locale, t } = useContent()
   const otherProjects = projects.filter((item) => item.id !== project.id)
   const isOnline = Boolean(project.demoUrl)
   const architecture = getProjectArchitecture(project.id)
@@ -303,7 +298,10 @@ export function ProjectDetail({ project }: { project: Project }) {
                         }`}
                       >
                         {itemOnline && (
-                          <span className="status-pill-dot" aria-hidden="true" />
+                          <span
+                            className="status-pill-dot"
+                            aria-hidden="true"
+                          />
                         )}
                         {item.stage}
                       </span>
@@ -340,7 +338,7 @@ export function ProjectDetail({ project }: { project: Project }) {
           <ArrowLeft size={15} strokeWidth={1.75} aria-hidden="true" />
           {t('Back to projects')}
         </a>
-        <a className="text-link" href={`mailto:${profile.email}`}>
+        <a className="text-link" href="/#contact">
           {t('Discuss this project')}
           <ArrowUpRight size={16} aria-hidden="true" />
         </a>

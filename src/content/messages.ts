@@ -72,6 +72,7 @@ export const thaiMessages = {
   'Good work starts': 'งานที่ดีเริ่มต้น',
   'with a conversation.': 'จากการพูดคุย',
   'Say hello': 'ส่งอีเมลหาผม',
+  'Open in Gmail': 'เปิดผ่าน Gmail',
   'Copied!': 'คัดลอกแล้ว',
   'Copy email': 'คัดลอกอีเมล',
   'Copy unavailable. Select the email above or choose Say hello.':

@@ -14,7 +14,7 @@ export function SiteHeader({
   homeHref?: string
   pagePath?: string
 }) {
-  const { navigation, profile, t } = useContent()
+  const { navigation, t } = useContent()
   const menuOpen = usePortfolioStore((state) => state.menuOpen)
   const setMenuOpen = usePortfolioStore((state) => state.setMenuOpen)
   const activeSection = usePortfolioStore((state) => state.activeSection)
@@ -76,7 +76,7 @@ export function SiteHeader({
             <span className="header-divider" aria-hidden="true" />
             <a
               className="header-contact"
-              href={`mailto:${profile.email}`}
+              href={`${homeHref}#contact`}
               aria-label={t('Let’s talk')}
             >
               <span className="header-contact-label">{t('Let’s talk')}</span>
@@ -133,7 +133,7 @@ export function SiteHeader({
           ))}
           <a
             className="mobile-menu-contact"
-            href={`mailto:${profile.email}`}
+            href={`${homeHref}#contact`}
             onClick={() => setMenuOpen(false)}
           >
             {t('Let’s talk')}

@@ -129,8 +129,7 @@ export function AboutContact() {
                 {t('LET’S BUILD SOMETHING WORTH BUILDING.')}
               </p>
               <h3>
-                {t('Good work starts')}{' '}
-                <span>{t('with a conversation.')}</span>
+                {t('Good work starts')} <span>{t('with a conversation.')}</span>
               </h3>
 
               <div className="contact-actions">
@@ -162,6 +161,19 @@ export function AboutContact() {
                   >
                     <Mail size={15} strokeWidth={1.75} aria-hidden="true" />
                     {t('Say hello')}
+                  </a>
+                  <a
+                    className="button button-secondary"
+                    href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(profile.email)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {t('Open in Gmail')}
+                    <ArrowUpRight
+                      size={15}
+                      strokeWidth={1.75}
+                      aria-hidden="true"
+                    />
                   </a>
                 </div>
                 <p className="copy-status" role="status" aria-live="polite">
