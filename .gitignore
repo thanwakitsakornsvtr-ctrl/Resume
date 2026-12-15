@@ -42,3 +42,6 @@ docs/
 /architecture.md
 /project-map.md
 /scripts.md
+
+# Local skills library (separate git repository)
+/skills/

@@ -110,27 +110,6 @@
   flex-shrink: 0;
 }
 
-.header-ext-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  min-height: 36px;
-  padding: 6px 10px;
-  border-radius: var(--radius-nav);
-  font-size: var(--text-sm);
-  font-weight: 500;
-  color: var(--text-secondary);
-  white-space: nowrap;
-  transition:
-    color var(--duration-fast) var(--ease-standard),
-    background-color var(--duration-fast) var(--ease-standard);
-}
-
-.header-ext-link:hover {
-  color: var(--text-primary);
-  background: var(--bg-canvas);
-}
-
 .header-contact {
   display: inline-flex;
   align-items: center;
@@ -399,7 +378,6 @@
 
 @media (max-width: 1023px) {
   .desktop-nav,
-  .header-ext-link,
   .header-divider {
     display: none;
   }

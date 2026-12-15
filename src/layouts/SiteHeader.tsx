@@ -3,7 +3,6 @@ import { ArrowRight, ArrowUpRight, Mail, Menu, X } from 'lucide-react'
 import { useContent } from '../hooks/useContent'
 import { usePortfolioStore } from '../store/usePortfolioStore'
 import { useActiveSection } from '../hooks/usePortfolioEffects'
-import { projectAssets } from '../content/project-assets'
 import { Brand } from '../components/Brand'
 import { MusicToggle } from '../components/MusicToggle'
 import { LanguageDropdown } from '../components/LanguageDropdown'
@@ -22,7 +21,6 @@ export function SiteHeader({
   const menuButton = useRef<HTMLButtonElement>(null)
   useActiveSection(homeHref)
   const currentSection = homeHref ? '' : activeSection
-  const sdlcUrl = projectAssets.thanwaSdlc.demoUrl
 
   useEffect(() => {
     setMenuOpen(false)
@@ -73,18 +71,6 @@ export function SiteHeader({
             ))}
           </nav>
           <div className="header-actions">
-            {sdlcUrl && (
-              <a
-                className="header-ext-link"
-                href={sdlcUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                lang="en"
-              >
-                SDLC
-                <ArrowUpRight size={14} strokeWidth={1.75} aria-hidden="true" />
-              </a>
-            )}
             <MusicToggle />
             <LanguageDropdown />
             <span className="header-divider" aria-hidden="true" />
@@ -145,17 +131,6 @@ export function SiteHeader({
               <ArrowUpRight size={15} strokeWidth={1.75} aria-hidden="true" />
             </a>
           ))}
-          {sdlcUrl && (
-            <a
-              href={sdlcUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => setMenuOpen(false)}
-            >
-              <span lang="en">software SDLC</span>
-              <ArrowUpRight size={15} strokeWidth={1.75} aria-hidden="true" />
-            </a>
-          )}
           <a
             className="mobile-menu-contact"
             href={`mailto:${profile.email}`}
