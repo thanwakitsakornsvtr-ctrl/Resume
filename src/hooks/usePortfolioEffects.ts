@@ -14,43 +14,21 @@ export function usePortfolioMotion(routeKey = '/') {
       const media = gsap.matchMedia()
       media.add('(prefers-reduced-motion: no-preference)', () => {
         gsap.from('[data-hero-reveal]', {
-          y: 24,
+          y: 10,
           opacity: 0,
           duration: motion.duration.entrance,
-          stagger: 0.08,
+          stagger: 0.04,
           ease: motion.ease.entrance,
         })
         gsap.utils.toArray<HTMLElement>('[data-reveal]').forEach((element) => {
           gsap.from(element, {
-            y: 24,
+            y: 12,
             opacity: 0,
             duration: motion.duration.entrance,
             ease: motion.ease.entrance,
             scrollTrigger: { trigger: element, start: 'top 94%', once: true },
           })
         })
-        const cards = gsap.utils.toArray<HTMLElement>('[data-hover-card]')
-        const cleanups = cards.map((card) => {
-          const enter = () =>
-            gsap.to(card, {
-              y: -4,
-              duration: motion.duration.fast,
-              ease: motion.ease.interaction,
-            })
-          const leave = () =>
-            gsap.to(card, {
-              y: 0,
-              duration: motion.duration.fast,
-              ease: motion.ease.interaction,
-            })
-          card.addEventListener('pointerenter', enter)
-          card.addEventListener('pointerleave', leave)
-          return () => {
-            card.removeEventListener('pointerenter', enter)
-            card.removeEventListener('pointerleave', leave)
-          }
-        })
-        return () => cleanups.forEach((cleanup) => cleanup())
       })
       return () => media.revert()
     },

@@ -83,7 +83,7 @@ export function ProjectDetail({ project }: { project: Project }) {
     >
       <nav className="project-breadcrumb" aria-label={t('Breadcrumb')}>
         <a className="project-back-pill" href="/#selected-projects">
-          <ArrowLeft size={16} aria-hidden="true" />
+          <ArrowLeft size={15} strokeWidth={1.75} aria-hidden="true" />
           {t('Back to projects')}
         </a>
         <span className={`status-pill ${isOnline ? 'is-online' : 'is-live'}`}>
@@ -156,7 +156,7 @@ export function ProjectDetail({ project }: { project: Project }) {
                     onKeyDown={onVisualTabKey}
                     onClick={() => changeVisualTab('preview')}
                   >
-                    <Monitor size={15} aria-hidden="true" />
+                    <Monitor size={14} strokeWidth={1.75} aria-hidden="true" />
                     <span>{t('Product view')}</span>
                   </button>
                   <button
@@ -169,7 +169,7 @@ export function ProjectDetail({ project }: { project: Project }) {
                     onKeyDown={onVisualTabKey}
                     onClick={() => changeVisualTab('architecture')}
                   >
-                    <Network size={15} aria-hidden="true" />
+                    <Network size={14} strokeWidth={1.75} aria-hidden="true" />
                     <span>{t('Architecture diagram')}</span>
                   </button>
                 </div>
@@ -268,7 +268,7 @@ export function ProjectDetail({ project }: { project: Project }) {
           </span>
           <span className="project-more-trigger-action">
             {t('Show other projects')}
-            <ArrowUpRight size={16} aria-hidden="true" />
+            <ArrowUpRight size={15} strokeWidth={1.75} aria-hidden="true" />
           </span>
         </summary>
         <p className="project-more-subtitle">
@@ -327,7 +327,7 @@ export function ProjectDetail({ project }: { project: Project }) {
                 </div>
 
                 <span className="related-row-arrow" aria-hidden="true">
-                  <ArrowUpRight size={18} />
+                  <ArrowUpRight size={16} strokeWidth={1.75} />
                 </span>
               </a>
             )
@@ -337,7 +337,7 @@ export function ProjectDetail({ project }: { project: Project }) {
 
       <div className="project-page-bottom">
         <a className="text-link" href="/#selected-projects">
-          <ArrowLeft size={16} aria-hidden="true" />
+          <ArrowLeft size={15} strokeWidth={1.75} aria-hidden="true" />
           {t('Back to projects')}
         </a>
         <a className="text-link" href={`mailto:${profile.email}`}>

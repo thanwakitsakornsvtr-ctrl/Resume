@@ -1,7 +1,7 @@
 import { useContent } from '../hooks/useContent'
 import { ProjectLinks } from '../components/ProjectLinks'
 import { ProjectMedia } from '../components/ProjectMedia'
-import { ArrowUpRight, ArrowRight, Layers3, ShieldCheck } from 'lucide-react'
+import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import { SectionHeading, Tag } from '../components/ui'
 import {
   ArchitecturePreview,
@@ -54,9 +54,6 @@ export function FeaturedProject() {
           <div className="featured-intro">
             <div className="featured-intro-main">
               <div className="featured-brand">
-                <span className="project-logo">
-                  <Layers3 size={24} aria-hidden="true" />
-                </span>
                 <h3 id="featured-title">{featuredProject.title}</h3>
                 <span className="status-pill is-live">
                   {featuredProject.demoUrl && (
@@ -82,21 +79,17 @@ export function FeaturedProject() {
               className="round-link"
               aria-label={`${t('Explore project decisions')}: ${featuredProject.title}`}
             >
-              <ArrowUpRight size={24} aria-hidden="true" />
+              <ArrowUpRight size={18} strokeWidth={1.75} aria-hidden="true" />
             </a>
           </div>
 
-          {/* 4.3.2 Law of Common Region & 4.3.4 Unhidden Decision-Critical Context */}
           <div className="featured-ownership-grid">
             <div className="ownership-box">
               <span className="ownership-label">{t('The problem.')}</span>
               <p>{featuredProject.problem}</p>
             </div>
-            <div className="ownership-box is-accent">
-              <span className="ownership-label">
-                <ShieldCheck size={16} aria-hidden="true" />
-                {t('Contribution.')}
-              </span>
+            <div className="ownership-box">
+              <span className="ownership-label">{t('Contribution.')}</span>
               <p>{featuredProject.responsibility}</p>
             </div>
           </div>
@@ -176,16 +169,14 @@ export function FeaturedProject() {
             </div>
             <a href="#case-studies" className="text-link">
               {t('Explore the thinking')}
-              <ArrowRight size={16} aria-hidden="true" />
+              <ArrowRight size={15} strokeWidth={1.75} aria-hidden="true" />
             </a>
           </div>
 
           <details className="scope-details">
             <summary>
-              {t('Project context & scope')}
-              <span className="plus-mark" aria-hidden="true">
-                +
-              </span>
+              <span>{t('Project context & scope')}</span>
+              <span aria-hidden="true">+</span>
             </summary>
             <div>
               <p>

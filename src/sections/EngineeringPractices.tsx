@@ -1,12 +1,12 @@
-import { ArrowUpRight, Layers } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
 import { useContent } from '../hooks/useContent'
-import { Icon, SectionHeading } from '../components/ui'
+import { SectionHeading } from '../components/ui'
 
 const workflowTags = [
   'Go (stdlib)',
-  'TypeScript & Angular',
-  'PostgreSQL · SQLite · MongoDB',
-  'Docker & Nginx',
+  'TypeScript · Angular · React',
+  'PostgreSQL · SQLite',
+  'Docker · Nginx',
   'AWS SigV4 · Local AI',
 ] as const
 
@@ -34,18 +34,13 @@ export function EngineeringPractices() {
           )}
         />
 
-        <div className="practices-bento-grid">
+        <div className="practices-bento-grid" data-reveal>
           {practices.map((practice) => (
-            <article
-              className="practice-card"
-              key={practice.number}
-              data-reveal
-              data-hover-card
-            >
+            <article className="practice-card" key={practice.number}>
               <div className="practice-card-top">
-                <div className="practice-icon">
-                  <Icon name={practice.icon} size={20} />
-                </div>
+                <span className="practice-kicker">
+                  {t('WORKING PRINCIPLES')}
+                </span>
                 <span className="practice-number" aria-hidden="true">
                   {practice.number}
                 </span>
@@ -63,15 +58,13 @@ export function EngineeringPractices() {
 
           <aside
             className="practice-summary-card"
-            data-reveal
             aria-label={t('SYSTEM WORKFLOW')}
           >
             <div className="practice-summary-top">
               <span className="practice-summary-badge">
-                <Layers size={14} aria-hidden="true" />
                 {t('SYSTEM WORKFLOW')}
               </span>
-              <span className="practice-summary-number" aria-hidden="true">
+              <span className="practice-number" aria-hidden="true">
                 06
               </span>
             </div>
@@ -92,7 +85,7 @@ export function EngineeringPractices() {
             </div>
             <a className="practice-summary-link" href="#featured-project">
               <span>{t('Explore my work')}</span>
-              <ArrowUpRight size={16} aria-hidden="true" />
+              <ArrowUpRight size={15} strokeWidth={1.75} aria-hidden="true" />
             </a>
           </aside>
         </div>

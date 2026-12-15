@@ -9,11 +9,13 @@ export function SiteFooter({ homeHref = '' }: { homeHref?: string }) {
     <footer className="site-footer">
       <div className="container">
         <div className="footer-main">
-          <Brand showMark={false} href={`${homeHref}#home`} />
-          <p>{t('Thoughtfully designed. Carefully engineered.')}</p>
+          <Brand href={`${homeHref}#home`} />
+          <p className="footer-tagline">
+            {t('Thoughtfully designed. Carefully engineered.')}
+          </p>
           <a href={homeHref ? '#page-top' : '#home'} className="back-top">
             {t('Back to top')}
-            <ArrowUp size={16} aria-hidden="true" />
+            <ArrowUp size={14} strokeWidth={1.75} aria-hidden="true" />
           </a>
         </div>
         <p className="music-credit">

@@ -1,8 +1,7 @@
 export const motion = {
-  duration: { fast: 0.2, normal: 0.35, entrance: 0.5 },
+  duration: { fast: 0.15, normal: 0.2, entrance: 0.24 },
   ease: {
-    spring: 'back.out(1.4)',
-    entrance: 'power3.out',
+    entrance: 'power2.out',
     exit: 'power2.in',
     interaction: 'power2.out',
   },

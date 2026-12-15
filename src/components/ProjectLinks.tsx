@@ -38,7 +38,7 @@ export function ProjectLinks({
           aria-label={`${t('Visit website')}: ${title} (${t('Opens in a new tab')})`}
         >
           {t('Visit website')}
-          <ArrowUpRight size={16} aria-hidden="true" />
+          <ArrowUpRight size={14} strokeWidth={1.75} aria-hidden="true" />
         </a>
       )}
       {source && (
@@ -49,7 +49,7 @@ export function ProjectLinks({
           className="project-source-link"
           aria-label={`${t('View source')}: ${title} (${t('Opens in a new tab')})`}
         >
-          <Code2 size={16} aria-hidden="true" />
+          <Code2 size={14} strokeWidth={1.75} aria-hidden="true" />
           {t('View source')}
         </a>
       )}

@@ -224,39 +224,39 @@ const phoenixScreenshots: ProjectScreenshot[] = [
 
 const thanwaSdlcScreenshots: ProjectScreenshot[] = [
   {
-    id: 'sdlc-workspace',
-    src: '/projects/thanwa-sdlc/sdlc-workspace.jpg',
+    id: 'sdlc-landing',
+    src: '/projects/thanwa-sdlc/sdlc-landing.jpg',
     width: 1024,
-    height: 536,
+    height: 535,
     title: {
-      en: 'SDLC sequential pipeline workspace',
-      th: 'พื้นที่ทำงาน SDLC แบบลำดับขั้น (Sequential Pipeline)',
+      en: 'Public landing page',
+      th: 'หน้า Landing สาธารณะ',
     },
     alt: {
-      en: 'Thanwa SDLC Enterprise Platform sequential pipeline workspace showing project summary metrics (12 requirements, 6 tables / 10 APIs, 2 completed phases), PDF export, and ordered stages 01 through 06 with status pills.',
-      th: 'หน้าพื้นที่ทำงาน Thanwa SDLC Enterprise Platform แบบ Sequential Pipeline (01..07) แสดงตัวชี้วัด (ความต้องการ 12 ข้อ, ตาราง 6 / API 10, เฟสเสร็จสมบูรณ์ 2 เฟส) ปุ่ม Export PDF และรายการขั้นตอน 01–06',
+      en: 'Software SDLC landing page with an animated 7-stage pipeline diagram, a four-column overview strip, and a seven-stage SDLC lifecycle capability grid from Project Charter to Maintenance.',
+      th: 'หน้า Landing ของ Software SDLC แสดงแผนภาพไปป์ไลน์ 7 ระยะแบบเคลื่อนไหว แถบภาพรวม 4 คอลัมน์ และตารางความสามารถ 7 ระยะของวงจร SDLC ตั้งแต่ Project Charter ถึง Maintenance',
     },
     caption: {
-      en: 'Unified 7-stage sequential SDLC ledger covering Requirements, Design System, Implementation, Testing & QA, Completed delivery, and Deploy & VPS with PDF export and strategic brief actions.',
-      th: 'มุมมองลำดับขั้น SDLC (01..07) แบบสะอาดตา ไล่ตั้งแต่ Requirements, Design System, Implementation, Testing & QA, Completed ไปจนถึง Deploy & VPS พร้อมปุ่มออกรายงาน PDF',
+      en: 'Public landing page at software.kitsakorn.com introducing the 7-stage SDLC lifecycle: charter, requirements, system design, implementation, QA, delivery, and maintenance.',
+      th: 'หน้า Landing สาธารณะที่ software.kitsakorn.com แนะนำวงจร SDLC 7 ระยะ ตั้งแต่ Project Charter, Requirements, System Design, Implementation, Testing & QA, Delivered Work ไปจนถึง Maintenance',
     },
   },
   {
-    id: 'sdlc-portal',
-    src: '/projects/thanwa-sdlc/sdlc-portal.jpg',
-    width: 1265,
-    height: 712,
+    id: 'sdlc-login',
+    src: '/projects/thanwa-sdlc/sdlc-login.png',
+    width: 1024,
+    height: 535,
     title: {
-      en: 'Role-isolated executive portal',
-      th: 'พอร์ทัลเข้าสู่ระบบแบบแยกบทบาท (Role-Isolated)',
+      en: 'Workspace sign-in',
+      th: 'หน้าเข้าสู่ระบบ Workspace',
     },
     alt: {
-      en: 'Thanwa SDLC Enterprise Platform sign-in screen featuring corporate email login, quick demo access for User and Admin accounts, and Cupertino Obsidian & Gold styling.',
-      th: 'หน้าเข้าสู่ระบบ Thanwa SDLC Enterprise Platform พร้อมการยืนยันตัวตนบัญชีองค์กร ปุ่มทดสอบ User และ Admin Account ในดีไซน์ Cupertino Obsidian & Gold',
+      en: 'Software SDLC sign-in page with an interactive Waterfall methodology diagram on the left and an organization email and password form on the right.',
+      th: 'หน้าเข้าสู่ระบบ Software SDLC แบ่งสองฝั่ง ซ้ายเป็นแผนภาพวิธีพัฒนา Waterfall แบบโต้ตอบได้ ขวาเป็นฟอร์มอีเมลองค์กรและรหัสผ่าน',
     },
     caption: {
-      en: 'Role-isolated Angular 19 build targets (:4200 user / :4201 admin) backed by Dual-Token JWT (PBKDF2-HMAC-SHA256) and served behind Nginx reverse proxy.',
-      th: 'แยกพอร์ทัล Angular 19 ตามบทบาท (:4200 User / :4201 Admin) ยืนยันตัวตนด้วย Dual-Token JWT (PBKDF2-HMAC-SHA256) ผ่าน Nginx Reverse Proxy',
+      en: 'Corporate-account authentication behind an Nginx reverse proxy. The sign-in screen pairs the form with Waterfall, V-Shape, Agile, and Spiral methodology diagrams.',
+      th: 'เข้าสู่ระบบด้วยบัญชีองค์กรผ่าน Nginx Reverse Proxy หน้าเข้าสู่ระบบแสดงแผนภาพวิธีพัฒนา Waterfall, V-Shape, Agile และ Spiral ควบคู่กับฟอร์ม',
     },
   },
 ]
@@ -347,8 +347,8 @@ export const projectAssets: Record<
     image: thanwaSdlcScreenshots[0],
     screenshots: thanwaSdlcScreenshots,
     screenshotNote: {
-      en: 'Captured from the live deployment behind Nginx reverse proxy and Docker Compose on 1 December 2026.',
-      th: 'บันทึกจากระบบจริงที่ติดตั้งด้วย Docker Compose และ Nginx Reverse Proxy เมื่อ 1 ธ.ค. 2569',
+      en: 'Captured from software.kitsakorn.com on 15 December 2026. Only the public landing and sign-in pages are shown.',
+      th: 'บันทึกจาก software.kitsakorn.com เมื่อ 15 ธ.ค. 2569 แสดงเฉพาะหน้า Landing และหน้าเข้าสู่ระบบที่เปิดสาธารณะ',
     },
   },
   seai: {

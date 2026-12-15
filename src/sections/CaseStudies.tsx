@@ -1,6 +1,6 @@
 import { useContent } from '../hooks/useContent'
 import { ArrowUpRight, ChevronDown } from 'lucide-react'
-import { Icon, SectionHeading, Tag } from '../components/ui'
+import { SectionHeading, Tag } from '../components/ui'
 import { usePortfolioStore } from '../store/usePortfolioStore'
 
 export function CaseStudies() {
@@ -28,18 +28,10 @@ export function CaseStudies() {
             'Technical notes from BCG Platform: debugging, deployment, and a province-model design exploration.',
           )}
         />
-        <div className="case-studies-list">
+        <div className="case-studies-list" data-reveal>
           {caseStudies.map((study, index) => (
-            <details
-              key={study.id}
-              id={study.id}
-              className="case-study"
-              data-reveal
-            >
+            <details key={study.id} id={study.id} className="case-study">
               <summary>
-                <span className="case-icon">
-                  <Icon name={study.icon} />
-                </span>
                 <span className="case-main">
                   <span className="case-category">
                     <span className="case-number">{study.number}</span> ·{' '}
@@ -54,15 +46,13 @@ export function CaseStudies() {
                       <Tag key={tag}>{tag}</Tag>
                     ))}
                     {study.tags.length > 3 && (
-                      <span className="tag tag-overflow">
-                        +{study.tags.length - 3}
-                      </span>
+                      <span className="tag">+{study.tags.length - 3}</span>
                     )}
                   </span>
                 </span>
                 <span className="case-action">
                   <span>{t('Read case study')}</span>
-                  <ChevronDown size={20} aria-hidden="true" />
+                  <ChevronDown size={16} strokeWidth={1.75} aria-hidden="true" />
                 </span>
               </summary>
               <div className="case-detail">
@@ -80,7 +70,11 @@ export function CaseStudies() {
                     {index === 0
                       ? t('Inspect related screen')
                       : t('View Architecture')}
-                    <ArrowUpRight size={16} aria-hidden="true" />
+                    <ArrowUpRight
+                      size={14}
+                      strokeWidth={1.75}
+                      aria-hidden="true"
+                    />
                   </a>
                 </div>
                 <div className="case-detail-grid">

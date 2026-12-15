@@ -1,86 +1,112 @@
-import { ArrowUpRight, Layers, Server, Database } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
 import { useContent } from '../hooks/useContent'
-import { bcgScreenshots } from '../content/project-assets'
 import { usePortfolioStore } from '../store/usePortfolioStore'
 
-const layerIcons = [Layers, Server, Database]
-
 export function SystemIllustration() {
-  const { architectureLayers, featuredProject, locale, t } = useContent()
+  const { locale, t } = useContent()
   const setProjectView = usePortfolioStore((state) => state.setProjectView)
-  const heroScreen = bcgScreenshots[0]
+  const isThai = locale === 'th'
 
   return (
-    <div className="hero-showcase">
-      <div className="hero-showcase-header">
-        <div className="hero-window-dots" aria-hidden="true">
-          <span />
-          <span />
-          <span />
-        </div>
-        <span className="hero-showcase-kicker">
-          <span className="tiny-dot" />
-          {t('REAL-WORLD SYSTEMS & ARCHITECTURE')}
-        </span>
-        <span className="hero-showcase-badge">{featuredProject.stage}</span>
+    <div className="hero-diagram-card" data-hero-reveal>
+      <div className="hero-diagram-bar">
+        <span>{isThai ? 'สถาปัตยกรรมระบบ' : 'SYSTEM PIPELINE'}</span>
+        <span className="hero-diagram-badge">01 → 04</span>
       </div>
+      <svg
+        viewBox="0 0 460 256"
+        className="hero-pipeline-svg"
+        role="img"
+        aria-label={
+          isThai
+            ? 'แผนภาพกระบวนการพัฒนาระบบตั้งแต่หน้าบ้าน API ฐานข้อมูล จนถึงการติดตั้ง'
+            : 'Engineering pipeline from client interfaces and domain APIs to data models and container delivery'
+        }
+      >
+        <path
+          d="M 196 52 H 264 M 354 88 V 146 M 264 182 H 196"
+          className="pipeline-flow-line"
+        />
+        <path
+          d="M 106 146 V 88"
+          className="pipeline-return-line"
+        />
 
-      {heroScreen && (
-        <a
-          href="#featured-project"
-          className="hero-showcase-screen"
-          onClick={() => setProjectView('workspace')}
-          aria-label={`${t('Featured System')}: ${featuredProject.title}`}
-        >
-          <img
-            src={heroScreen.src}
-            alt={heroScreen.alt[locale]}
-            width={heroScreen.width}
-            height={heroScreen.height}
-            decoding="async"
+        {/* Node 01: Interfaces */}
+        <g transform="translate(16 16)">
+          <rect width="180" height="72" rx="8" className="pipeline-node-box" />
+          <text x="14" y="22" className="pipeline-node-index">
+            01 · CLIENT
+          </text>
+          <text x="14" y="42" className="pipeline-node-title">
+            {isThai ? 'หน้าจอตามบทบาท' : 'Role-Aware UI'}
+          </text>
+          <text x="14" y="59" className="pipeline-node-sub">
+            React · Angular · PWA
+          </text>
+        </g>
+
+        {/* Node 02: Core Domain & API */}
+        <g transform="translate(264 16)">
+          <rect
+            width="180"
+            height="72"
+            rx="8"
+            className="pipeline-node-box is-core"
           />
-          <span className="hero-screen-overlay">
-            <span>
-              <strong>{featuredProject.title}</strong>
-              <small>{featuredProject.scope}</small>
-            </span>
-            <span className="hero-screen-cta">
-              {t('Product view')}
-              <ArrowUpRight size={16} aria-hidden="true" />
-            </span>
-          </span>
-        </a>
-      )}
+          <text x="14" y="22" className="pipeline-node-index">
+            02 · DOMAIN API
+          </text>
+          <text x="14" y="42" className="pipeline-node-title">
+            {isThai ? 'โมดูลาร์ โมโนลิธ' : 'Modular Monolith'}
+          </text>
+          <text x="14" y="59" className="pipeline-node-sub">
+            Go · TypeScript · RBAC
+          </text>
+        </g>
 
-      <div className="hero-architecture-stack">
-        {architectureLayers.map((layer, index) => {
-          const LayerIcon = layerIcons[index] ?? Layers
-          return (
-            <div key={layer.number} className="hero-arch-row">
-              <span className="hero-arch-icon" aria-hidden="true">
-                <LayerIcon size={16} />
-              </span>
-              <div className="hero-arch-copy">
-                <div className="hero-arch-title">
-                  <span className="hero-arch-num">{layer.number}</span>
-                  <strong>{layer.name}</strong>
-                </div>
-                <p>{layer.detail}</p>
-              </div>
-            </div>
-          )
-        })}
-      </div>
+        {/* Node 03: Persistence */}
+        <g transform="translate(264 146)">
+          <rect width="180" height="72" rx="8" className="pipeline-node-box" />
+          <text x="14" y="22" className="pipeline-node-index">
+            03 · DATA LAYER
+          </text>
+          <text x="14" y="42" className="pipeline-node-title">
+            {isThai ? 'แบบจำลองข้อมูล' : 'ACID & Schema'}
+          </text>
+          <text x="14" y="59" className="pipeline-node-sub">
+            PostgreSQL · SQLite · S3
+          </text>
+        </g>
 
-      <div className="hero-showcase-footer">
+        {/* Node 04: Delivery */}
+        <g transform="translate(16 146)">
+          <rect
+            width="180"
+            height="72"
+            rx="8"
+            className="pipeline-node-box is-terminal"
+          />
+          <text x="14" y="22" className="pipeline-node-index is-light">
+            04 · DELIVERY
+          </text>
+          <text x="14" y="42" className="pipeline-node-title is-light">
+            {isThai ? 'ติดตั้งขึ้นใช้งานจริง' : 'Container Deploy'}
+          </text>
+          <text x="14" y="59" className="pipeline-node-sub is-light">
+            Docker · Nginx · Tunnel
+          </text>
+        </g>
+      </svg>
+      <div className="hero-diagram-footer">
         <span>{t('Clarity at every layer.')}</span>
         <a
           href="#featured-project"
-          className="hero-arch-link"
+          className="text-link"
           onClick={() => setProjectView('architecture')}
         >
           {t('View Architecture')}
-          <ArrowUpRight size={16} aria-hidden="true" />
+          <ArrowUpRight size={14} strokeWidth={1.75} aria-hidden="true" />
         </a>
       </div>
     </div>

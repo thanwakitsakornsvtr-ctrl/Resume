@@ -28,11 +28,11 @@ export function MusicToggle() {
         title={feedback || label}
       >
         {loading ? (
-          <LoaderCircle size={17} aria-hidden="true" />
+          <LoaderCircle size={15} strokeWidth={1.75} aria-hidden="true" />
         ) : playing ? (
-          <Volume2 size={17} aria-hidden="true" />
+          <Volume2 size={15} strokeWidth={1.75} aria-hidden="true" />
         ) : (
-          <VolumeX size={17} aria-hidden="true" />
+          <VolumeX size={15} strokeWidth={1.75} aria-hidden="true" />
         )}
         <span className="music-toggle-label">{label}</span>
       </button>

@@ -1,42 +1,47 @@
 .project-gallery {
-  --gallery-muted: var(--text-muted);
   min-width: 0;
 }
+
 .project-page-gallery {
-  padding: var(--space-3);
+  padding: var(--space-4);
   background: var(--bg-surface);
 }
+
 .project-gallery-heading {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: var(--space-2);
-  margin-bottom: 12px;
-  color: var(--gallery-muted);
-  font-size: var(--text-xs);
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
   font-weight: 600;
-  letter-spacing: 0.05em;
+  letter-spacing: var(--tracking-mono);
   text-transform: uppercase;
 }
+
 .project-gallery-count {
   flex-shrink: 0;
   font-variant-numeric: tabular-nums;
-  padding: 4px 12px;
-  border-radius: var(--radius-badge);
-  background: var(--obsidian-900);
-  color: var(--gold-400);
-  border: 1px solid var(--border-gold-subtle);
+  padding: 3px 9px;
+  border-radius: var(--radius-sm);
+  background: var(--accent-subtle);
+  color: var(--accent-primary);
+  border: 1px solid var(--accent-border);
 }
+
 .project-gallery figure {
   margin: 0;
 }
+
 .project-gallery-stage {
   overflow: hidden;
-  border: 1px solid var(--border-default);
+  border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
-  background: var(--bg-surface-subtle);
-  box-shadow: var(--shadow-soft);
+  background: var(--bg-canvas);
 }
+
 .project-gallery-stage > .project-gallery-open {
   position: relative;
   display: block;
@@ -45,6 +50,7 @@
   padding: 0;
   cursor: zoom-in;
 }
+
 .project-gallery-stage img {
   display: block;
   width: 100%;
@@ -52,6 +58,7 @@
   object-fit: cover;
   object-position: top center;
 }
+
 .project-gallery-expand {
   position: absolute;
   right: 12px;
@@ -59,76 +66,83 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  min-height: 36px;
-  padding: 6px 14px;
-  border: 1px solid var(--border-default);
-  border-radius: var(--radius-sm);
-  background: var(--bg-surface-glass-strong);
-  backdrop-filter: blur(10px);
+  min-height: 34px;
+  padding: 6px 12px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-control);
+  background: var(--bg-surface-glass);
   color: var(--text-primary);
   font-size: var(--text-xs);
   font-weight: 600;
-  box-shadow: var(--shadow-soft);
+  box-shadow: var(--shadow-xs);
   transition:
-    border-color var(--duration-fast) ease,
-    background-color var(--duration-fast) ease,
-    color var(--duration-fast) ease;
+    border-color var(--duration-fast) var(--ease-standard),
+    background-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard);
 }
+
 .project-gallery-open:hover .project-gallery-expand {
-  background: var(--obsidian-900);
-  color: var(--gold-300);
-  border-color: var(--gold-500);
+  background: var(--accent-primary);
+  color: var(--accent-foreground);
+  border-color: var(--accent-primary);
 }
+
 .project-gallery-caption {
-  padding: 14px 4px 12px;
+  padding: 12px 2px 10px;
 }
+
 .project-gallery-caption h3 {
   color: var(--text-primary);
-  font-size: 16px;
+  font-size: var(--text-md);
   font-weight: 600;
   margin: 0 0 4px;
 }
+
 .project-gallery-caption p {
   max-width: 76ch;
-  color: var(--gallery-muted);
-  font-size: 13px;
-  line-height: 1.6;
+  color: var(--text-secondary);
+  font-size: var(--text-xs);
+  line-height: var(--leading-body);
 }
+
 .project-gallery-choices {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 10px;
 }
+
 .project-gallery-choices button {
   min-width: 0;
   padding: 8px;
   text-align: left;
-  border: 1.5px solid var(--border-subtle);
-  border-radius: var(--radius-md);
-  background: var(--bg-canvas-alt);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-control);
+  background: var(--bg-canvas);
   color: var(--text-primary);
   transition:
-    border-color var(--duration-fast) ease,
-    background-color var(--duration-fast) ease,
-    box-shadow var(--duration-fast) ease;
+    border-color var(--duration-fast) var(--ease-standard),
+    background-color var(--duration-fast) var(--ease-standard);
 }
+
 .project-gallery-choices button[aria-pressed='true'] {
-  border-color: var(--obsidian-900);
-  background: var(--gold-100);
-  box-shadow: 0 4px 12px rgb(17 18 22 / 8%);
+  border-color: var(--accent-primary);
+  background: var(--accent-subtle);
 }
+
 .project-gallery-choices button:hover {
-  border-color: var(--gold-500);
+  border-color: var(--border-strong);
   background: var(--bg-surface);
 }
+
 .project-gallery-thumbnail {
   display: block;
   aspect-ratio: 16 / 9;
   overflow: hidden;
   border-radius: var(--radius-xs);
   border: 1px solid var(--border-subtle);
-  background: var(--bg-canvas);
+  background: var(--bg-surface);
 }
+
 .project-gallery-thumbnail img {
   display: block;
   width: 100%;
@@ -136,6 +150,7 @@
   object-fit: cover;
   object-position: top center;
 }
+
 .project-gallery-choice-label {
   display: flex;
   align-items: baseline;
@@ -145,29 +160,32 @@
   font-weight: 500;
   line-height: 1.4;
 }
+
 .project-gallery-number {
-  color: var(--text-gold-on-light);
-  font-weight: 650;
+  font-family: var(--font-mono);
+  color: var(--accent-primary);
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
+
 .project-gallery-note {
   margin-top: 12px;
   padding-top: 10px;
   border-top: 1px solid var(--border-subtle);
-  color: var(--gallery-muted);
+  color: var(--text-muted);
   font-size: var(--text-xs);
-  line-height: 1.6;
 }
+
 @media (max-width: 767px) {
   .project-page-gallery {
-    padding: var(--space-2);
+    padding: var(--space-3);
   }
   .project-gallery-choices {
-    gap: var(--space-1);
+    gap: var(--space-2);
   }
   .project-gallery-choice-label {
     display: block;
-    font-size: 12.8px;
+    font-size: var(--text-xs);
   }
   .project-gallery-number {
     display: block;
@@ -177,9 +195,9 @@
     display: flex;
     justify-content: center;
     border: 0;
-    border-top: 1px solid var(--border);
+    border-top: 1px solid var(--border-subtle);
     border-radius: 0;
-    min-height: 48px;
+    min-height: 44px;
     box-shadow: none;
   }
   .project-gallery-stage > .project-gallery-open {

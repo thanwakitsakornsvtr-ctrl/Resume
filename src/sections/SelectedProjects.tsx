@@ -35,12 +35,7 @@ export function SelectedProjects() {
             const isOnline = Boolean(project.demoUrl)
 
             return (
-              <article
-                className="project-card"
-                key={project.id}
-                data-reveal
-                data-hover-card
-              >
+              <article className="project-card" key={project.id} data-reveal>
                 <div className="project-card-media">
                   <ProjectMedia image={project.image} variant="selected">
                     <ProjectPreview type={project.preview} />
@@ -53,7 +48,7 @@ export function SelectedProjects() {
                       {String(index + 1).padStart(2, '0')}
                     </span>
                     <span
-                      className={`status-pill project-card-stage ${
+                      className={`status-pill ${
                         isOnline ? 'is-online' : 'is-neutral'
                       }`}
                     >
@@ -72,23 +67,23 @@ export function SelectedProjects() {
                       <Tag key={tag}>{tag}</Tag>
                     ))}
                     {hiddenTagCount > 0 && (
-                      <span className="tag tag-overflow">
-                        +{hiddenTagCount}
-                      </span>
+                      <span className="tag">+{hiddenTagCount}</span>
                     )}
                   </div>
 
                   <div className="project-card-footer">
-                    <div className="project-card-external">
-                      <ProjectLinks assets={project} title={project.title} />
-                    </div>
+                    <ProjectLinks assets={project} title={project.title} />
                     <a
                       className="project-detail-link"
                       href={`/projects/${project.id}/`}
                       aria-label={`${t('Explore project')}: ${project.title}`}
                     >
                       <span>{t('Explore project')}</span>
-                      <ArrowUpRight size={16} aria-hidden="true" />
+                      <ArrowUpRight
+                        size={15}
+                        strokeWidth={1.75}
+                        aria-hidden="true"
+                      />
                     </a>
                   </div>
                 </div>

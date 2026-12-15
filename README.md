@@ -4,12 +4,11 @@ A bilingual English/Thai portfolio for Thanwa Kitsakorn, built with React, Vite,
 
 ## Features
 
-- English-first language/music chooser and Navbar language dropdown.
-- Responsive navigation that compacts when scrolling.
-- BCG Platform as the featured project, using PostgreSQL and Prisma.
-- Dedicated pages for Mushroom-O, Lifelong Learning, and Sisaket Flood Management.
+- English/Thai language selector via Navbar dropdown and self-hosted `Inter`, `Noto Sans Thai`, and `JetBrains Mono` typography.
+- **Kitsakorn Precision UI v1** design system (`docs/design-system.md`) aligned 1:1 with `software SDLC` (`software.kitsakorn.com`): `64px` sticky hairline header with segmented pill navigation, `40px` blueprint grid hero, Technical Cobalt (`#0066CC`) accent, and modular CSS architecture.
+- BCG Platform as the featured project (PostgreSQL + Prisma) alongside 8 supporting projects with interactive SVG architecture diagrams and screenshot galleries.
 - Optional quiet piano with consent, saved preference, and an icon playback control.
-- Static HTML generation for all four pages, with client hydration.
+- Static HTML prerendering for the home page and all 8 project pages, with client hydration.
 - Optional demo/source links and screenshots configured in frontend data.
 
 Project information is a working draft supplied by the owner. Sisaket Flood Management and province expansion are presented as concept/design work. Contact: **contactkitsakorn@gmail.com**.
@@ -32,11 +31,7 @@ npm run preview -- --host 127.0.0.1 --port 4173
 
 Deploy the entire `dist/` directory, including `projects/` and `audio/`. There is no production Node server, API, database, or contact-form backend.
 
-The generated project pages are:
-
-- `/projects/mushroom-o/`
-- `/projects/lifelong-learning/`
-- `/projects/sisaket-flood/`
+The generated project pages include `/projects/mushroom-o/`, `/projects/lifelong-learning/`, `/projects/sisaket-flood/`, `/projects/thanwa-pos/`, `/projects/nong-c/`, `/projects/operation-phoenix/`, `/projects/thanwa-sdlc/`, and `/projects/seai/`.
 
 ## Content
 

@@ -23,9 +23,9 @@ const icons = {
   terminal: Terminal,
 }
 
-export function Icon({ name, size = 24 }: { name: IconName; size?: number }) {
+export function Icon({ name, size = 18 }: { name: IconName; size?: number }) {
   const Component = icons[name]
-  return <Component size={size} strokeWidth={2} aria-hidden="true" />
+  return <Component size={size} strokeWidth={1.75} aria-hidden="true" />
 }
 
 export function Tag({ children }: { children: ReactNode }) {
@@ -47,7 +47,8 @@ export function SectionHeading({
     <div className="section-heading" data-reveal>
       <p className="eyebrow">
         <span className="section-number">{number}</span>
-        {label}
+        <span>·</span>
+        <span>{label}</span>
       </p>
       <div className="section-heading-row">
         <h2>{title}</h2>
@@ -69,7 +70,7 @@ export function ArrowLink({
   return (
     <a href={href} className={primary ? 'button button-primary' : 'text-link'}>
       {children}
-      <ArrowUpRight size={16} aria-hidden="true" />
+      <ArrowUpRight size={15} strokeWidth={1.75} aria-hidden="true" />
     </a>
   )
 }

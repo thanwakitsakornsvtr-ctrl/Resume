@@ -92,7 +92,8 @@ export function LanguageDropdown() {
         <span lang="en">{locale.toUpperCase()}</span>
         <ChevronDown
           className="language-chevron"
-          size={14}
+          size={13}
+          strokeWidth={1.75}
           aria-hidden="true"
         />
       </button>
