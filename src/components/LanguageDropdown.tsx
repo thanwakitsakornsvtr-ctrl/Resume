@@ -1,12 +1,12 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react'
-import { Check, ChevronDown } from 'lucide-react'
+import { Check, ChevronDown, Globe } from 'lucide-react'
 import { useContent } from '../hooks/useContent'
 import { useLocaleStore, type Locale } from '../store/useLocaleStore'
 import { usePortfolioStore } from '../store/usePortfolioStore'
 
-const options: { locale: Locale; label: string; description: string }[] = [
-  { locale: 'en', label: 'English', description: 'ภาษาอังกฤษ' },
-  { locale: 'th', label: 'ภาษาไทย', description: 'Thai' },
+const options: { locale: Locale; label: string }[] = [
+  { locale: 'en', label: 'English' },
+  { locale: 'th', label: 'ภาษาไทย' },
 ]
 
 export function LanguageDropdown() {
@@ -89,6 +89,12 @@ export function LanguageDropdown() {
           setOpen((value) => !value)
         }}
       >
+        <Globe
+          className="language-globe"
+          size={15}
+          strokeWidth={1.75}
+          aria-hidden="true"
+        />
         <span lang="en">{locale.toUpperCase()}</span>
         <ChevronDown
           className="language-chevron"
@@ -104,7 +110,6 @@ export function LanguageDropdown() {
         aria-label={t('Website language')}
         hidden={!open}
       >
-        <p className="language-dropdown-heading">{t('Website language')}</p>
         {options.map((option, index) => (
           <button
             key={option.locale}
@@ -120,18 +125,16 @@ export function LanguageDropdown() {
               trigger.current?.focus()
             }}
           >
+            <span className="language-dropdown-label" lang={option.locale}>
+              {option.label}
+            </span>
             <span className="language-dropdown-code" lang="en">
               {option.locale.toUpperCase()}
             </span>
-            <span className="language-dropdown-copy">
-              <strong lang={option.locale}>{option.label}</strong>
-              <small lang={option.locale === 'en' ? 'th' : 'en'}>
-                {option.description}
-              </small>
-            </span>
             <Check
               className="language-dropdown-check"
-              size={18}
+              size={15}
+              strokeWidth={2}
               aria-hidden="true"
             />
           </button>

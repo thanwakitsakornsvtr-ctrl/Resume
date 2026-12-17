@@ -8,12 +8,12 @@ const mushroomScreenshots: ProjectScreenshot[] = [
     height: 712,
     title: { en: 'Greenhouse conditions', th: 'ติดตามสภาพโรงเรือน' },
     alt: {
-      en: 'Redesigned Mushroom-O greenhouse dashboard showing temperature (23.9°C), relative humidity (84.3%), CO₂ (2382 ppm), and clear stale-data freshness indicators.',
-      th: 'หน้าสภาพโรงเรือนเห็ดโฉมใหม่ แสดงอุณหภูมิ (23.9°C), ความชื้นสัมพัทธ์ (84.3%), ก๊าซ CO₂ (2382 ppm) พร้อมป้ายเตือนความสดใหม่ของข้อมูล',
+      en: 'Mushroom-O greenhouse overview showing temperature (26.1°C, warm), relative humidity (85.8%, good), a CO₂ card with no reading yet, and an alert that the mister plug cannot be reached.',
+      th: 'หน้าภาพรวมโรงเรือนเห็ด แสดงอุณหภูมิ 26.1°C (อุ่น) ความชื้นสัมพัทธ์ 85.8% (ชื้นดี) การ์ด CO₂ ที่ยังไม่มีค่า และแถบแจ้งเตือนว่าติดต่อปลั๊กเครื่องพ่นน้ำไม่ได้',
     },
     caption: {
-      en: 'Displays temperature, humidity, and CO₂ with explicit freshness timestamps and stale-sensor alerts when the greenhouse controller goes offline.',
-      th: 'แสดงค่าอุณหภูมิ ความชื้นสัมพัทธ์ และ CO₂ พร้อมเวลาอัปเดตล่าสุดและป้ายเตือนข้อมูลเก่าชัดเจนเมื่อกล่องควบคุมขาดการติดต่อ',
+      en: 'Shows temperature, humidity, and CO₂ with their ideal ranges and plain-language status badges, and raises a banner when a device stops reporting.',
+      th: 'แสดงอุณหภูมิ ความชื้นสัมพัทธ์ และ CO₂ พร้อมช่วงค่าที่เหมาะสมและป้ายสถานะภาษาง่าย ๆ และขึ้นแถบเตือนทันทีเมื่ออุปกรณ์ใดหยุดรายงาน',
     },
   },
   {
@@ -26,12 +26,12 @@ const mushroomScreenshots: ProjectScreenshot[] = [
       th: 'ภาพจำลองภายในโรงเรือน',
     },
     alt: {
-      en: 'Interactive Mushroom-O greenhouse interior visualization (2.0 × 2.0 m) showing misting nozzles, mushroom shelves, 84.3% humidity overlay, and a 23.9°C thermometer gauge.',
-      th: 'ภาพจำลองภายในโรงเรือนเห็ดขนาด 2.0 × 2.0 ม. แสดงหัวพ่นหมอก ชั้นก้อนเห็ด ค่าความชื้น 84.3% และปรอทวัดอุณหภูมิ 23.9°C',
+      en: 'Mushroom-O 2 × 2 m greenhouse interior visualization with 1.2 m mushroom shelves on both sides, misting nozzles at rest, an 85.7% humidity overlay, a 26.1°C thermometer gauge, and a colour legend for humidity and temperature ranges.',
+      th: 'ภาพจำลองภายในโรงเรือนขนาด 2 × 2 ม. มีชั้นก้อนเห็ดสูง 1.2 ม. ทั้งสองฝั่ง หัวพ่นหมอกอยู่ในสถานะปิดพัก ค่าความชื้น 85.7% ปรอทวัดอุณหภูมิ 26.1°C และคำอธิบายสีช่วงความชื้นกับอุณหภูมิ',
     },
     caption: {
-      en: 'Visualizes greenhouse dimensions (2.0 × 2.0 m), rack layout, misting nozzle state, humidity, and a live thermometer gauge for quick farmer inspection.',
-      th: 'จำลองมิติโรงเรือน (2.0 × 2.0 ม.) ตำแหน่งชั้นเห็ด สถานะหัวพ่นหมอก ความชื้น และระดับปรอทอุณหภูมิให้เกษตรกรเข้าใจได้ทันที',
+      en: 'Visualizes the rack layout, misting nozzle state, live humidity, and a thermometer gauge, with a colour legend so farmers can read the condition at a glance.',
+      th: 'จำลองตำแหน่งชั้นเห็ด สถานะหัวพ่นหมอก ความชื้นปัจจุบัน และปรอทอุณหภูมิ พร้อมคำอธิบายสีให้เกษตรกรอ่านสภาพโรงเรือนได้ในพริบตา',
     },
   },
   {
@@ -40,16 +40,16 @@ const mushroomScreenshots: ProjectScreenshot[] = [
     width: 1265,
     height: 712,
     title: {
-      en: 'Technician monitoring & runbook',
-      th: 'หน้า Monitoring & คู่มือแก้ปัญหา',
+      en: 'Technician diagnostics',
+      th: 'ระบบช่างและวินิจฉัยอุปกรณ์',
     },
     alt: {
-      en: 'Mushroom-O technician monitoring view showing ESP32 controller status (esp32-scd40-01), Tapo smart plug status, SHT40/SCD40 sensor readings, hysteresis thresholds, and troubleshooting runbooks.',
-      th: 'หน้า Monitoring สำหรับช่างและทีมพัฒนา แสดงสถานะกล่อง ESP32 (esp32-scd40-01), ปลั๊กเครื่องพ่นน้ำ Tapo, ค่า SHT40/SCD40, เกณฑ์ Hysteresis และคู่มือรับมือเหตุผิดปกติ',
+      en: 'Mushroom-O technician diagnostics page showing the ESP32 controller (esp32-scd40-01) online, the Tapo mister plug unreachable, latest SHT40 readings with I2C addresses 0x44 and 0x62, and control parameters for hysteresis (on below 80%, off at 88%) and the fail-safe cutoff.',
+      th: 'หน้าระบบช่างและวินิจฉัยอุปกรณ์ แสดงกล่อง ESP32 (esp32-scd40-01) ออนไลน์ปกติ ปลั๊ก Tapo ติดต่อไม่ได้ ค่าหัววัด SHT40 ล่าสุดพร้อมที่อยู่ I2C 0x44 และ 0x62 และพารามิเตอร์ Hysteresis (เปิดพ่นต่ำกว่า 80% ปิดที่ 88%) กับระบบนิรภัย Fail-Safe',
     },
     caption: {
-      en: 'Separates technical telemetry (ESP32 offline threshold, Tapo plug state, SHT40/SCD40 hysteresis rules, and 6 troubleshooting cases) from the farmer dashboard.',
-      th: 'แยกข้อมูลเชิงเทคนิค (สถานะ ESP32, ปลั๊ก Tapo, เกณฑ์ Hysteresis ของ SHT40/SCD40 และคู่มือแก้เหตุผิดปกติ 6 กรณี) ออกจากหน้าหลักของเกษตรกร',
+      en: 'Keeps technical diagnostics (device status, sensor parameters, SHT40 vs SCD40 comparison, control log, and a 6-case runbook) separate from the farmer dashboard.',
+      th: 'แยกข้อมูลเชิงเทคนิค (สถานะอุปกรณ์ พารามิเตอร์หัววัด ตารางเทียบ SHT40 กับ SCD40 บันทึกการตัดสินใจ และคู่มือแก้ปัญหา 6 กรณี) ออกจากหน้าหลักของเกษตรกร',
     },
   },
 ]
@@ -226,37 +226,73 @@ const thanwaSdlcScreenshots: ProjectScreenshot[] = [
   {
     id: 'sdlc-landing',
     src: '/projects/thanwa-sdlc/sdlc-landing.jpg',
-    width: 1024,
-    height: 535,
+    width: 1265,
+    height: 712,
     title: {
       en: 'Public landing page',
       th: 'หน้า Landing สาธารณะ',
     },
     alt: {
-      en: 'Software SDLC landing page with an animated 7-stage pipeline diagram, a four-column overview strip, and a seven-stage SDLC lifecycle capability grid from Project Charter to Maintenance.',
-      th: 'หน้า Landing ของ Software SDLC แสดงแผนภาพไปป์ไลน์ 7 ระยะแบบเคลื่อนไหว แถบภาพรวม 4 คอลัมน์ และตารางความสามารถ 7 ระยะของวงจร SDLC ตั้งแต่ Project Charter ถึง Maintenance',
+      en: 'Software SDLC landing page with the headline about managing the full software development life cycle, sign-in and explore buttons, an animated 7-stage pipeline diagram from Charter to Ops, and a four-column overview strip.',
+      th: 'หน้า Landing ของ Software SDLC มีหัวข้อบริหารวงจรพัฒนาซอฟต์แวร์ครบทุกขั้นตอน ปุ่มเข้าสู่ระบบและสำรวจ 7 ระยะ แผนภาพไปป์ไลน์ 7 ระยะแบบเคลื่อนไหวตั้งแต่ Charter ถึง Ops และแถบภาพรวม 4 คอลัมน์',
     },
     caption: {
-      en: 'Public landing page at software.kitsakorn.com introducing the 7-stage SDLC lifecycle: charter, requirements, system design, implementation, QA, delivery, and maintenance.',
-      th: 'หน้า Landing สาธารณะที่ software.kitsakorn.com แนะนำวงจร SDLC 7 ระยะ ตั้งแต่ Project Charter, Requirements, System Design, Implementation, Testing & QA, Delivered Work ไปจนถึง Maintenance',
+      en: 'Public landing page at software.kitsakorn.com introducing the platform, with an animated pipeline that walks through all seven SDLC stages.',
+      th: 'หน้า Landing สาธารณะที่ software.kitsakorn.com แนะนำแพลตฟอร์ม พร้อมไปป์ไลน์เคลื่อนไหวที่ไล่ครบทั้ง 7 ระยะของ SDLC',
+    },
+  },
+  {
+    id: 'sdlc-features',
+    src: '/projects/thanwa-sdlc/sdlc-features.jpg',
+    width: 1265,
+    height: 712,
+    title: {
+      en: '7-stage SDLC capabilities',
+      th: 'ความสามารถตาม 7 ระยะ SDLC',
+    },
+    alt: {
+      en: 'Software SDLC capabilities section with a seven-tab stage selector (Project Charter, Requirements, System Design, Implementation, Testing & QA, Delivered Work, Maintenance), the selected stage summary, and feature cards for planning and architecture.',
+      th: 'ส่วนความสามารถของระบบ มีแท็บเลือก 7 ระยะ (Project Charter, Requirements, System Design, Implementation, Testing & QA, Delivered Work, Maintenance) สรุปรายละเอียดระยะที่เลือก และการ์ดฟีเจอร์ด้านการวางแผนและสถาปัตยกรรม',
+    },
+    caption: {
+      en: 'Visitors click through each SDLC stage to see its deliverables, followed by what users get after signing in: charter, ER and API spec, QA with PDF reports, and team tools.',
+      th: 'ผู้เข้าชมคลิกดูสิ่งส่งมอบของแต่ละระยะได้ ตามด้วยสิ่งที่ผู้ใช้ได้รับหลังเข้าสู่ระบบ ทั้งกฎบัตร ER และ API Spec งาน QA พร้อมรายงาน PDF และเครื่องมือทีม',
+    },
+  },
+  {
+    id: 'sdlc-tools',
+    src: '/projects/thanwa-sdlc/sdlc-tools.jpg',
+    width: 1265,
+    height: 712,
+    title: {
+      en: 'Free CLI tools',
+      th: 'เครื่องมือแจกฟรี',
+    },
+    alt: {
+      en: 'Software SDLC free tools section explaining the manual generator and AI Skills library, with three copyable terminal steps: install via npx, run manual:init, and run manual:all to capture screens, audit the UI, and build a PDF.',
+      th: 'ส่วนเครื่องมือแจกฟรี อธิบายชุดคำสั่งทำคู่มือและคลัง AI Skills พร้อมคำสั่ง Terminal 3 ขั้นที่คัดลอกได้ คือติดตั้งผ่าน npx รัน manual:init และรัน manual:all เพื่อถ่ายภาพหน้าจอ ตรวจ UI และสร้าง PDF',
+    },
+    caption: {
+      en: 'Publishes the in-house manual generator as a one-command install that adds no dependencies, with a PDPA note on keeping real credentials out of committed files.',
+      th: 'เปิดให้ใช้เครื่องมือสร้างคู่มือที่ทำขึ้นเองแบบติดตั้งคำสั่งเดียว ไม่เพิ่ม Dependency พร้อมหมายเหตุ PDPA ห้ามใส่รหัสผ่านหรือข้อมูลจริงในไฟล์ที่ commit',
     },
   },
   {
     id: 'sdlc-login',
     src: '/projects/thanwa-sdlc/sdlc-login.png',
-    width: 1024,
-    height: 535,
+    width: 1265,
+    height: 712,
     title: {
       en: 'Workspace sign-in',
       th: 'หน้าเข้าสู่ระบบ Workspace',
     },
     alt: {
-      en: 'Software SDLC sign-in page with an interactive Waterfall methodology diagram on the left and an organization email and password form on the right.',
-      th: 'หน้าเข้าสู่ระบบ Software SDLC แบ่งสองฝั่ง ซ้ายเป็นแผนภาพวิธีพัฒนา Waterfall แบบโต้ตอบได้ ขวาเป็นฟอร์มอีเมลองค์กรและรหัสผ่าน',
+      en: 'Software SDLC sign-in page split in two: the left panel lists the seven SDLC stages on a vertical timeline, and the right panel has email and password fields with a sign-in button.',
+      th: 'หน้าเข้าสู่ระบบ Software SDLC แบ่งสองฝั่ง ซ้ายแสดงไทม์ไลน์ 7 ระยะของ SDLC ขวาเป็นช่องอีเมล รหัสผ่าน และปุ่มเข้าสู่ระบบ',
     },
     caption: {
-      en: 'Corporate-account authentication behind an Nginx reverse proxy. The sign-in screen pairs the form with Waterfall, V-Shape, Agile, and Spiral methodology diagrams.',
-      th: 'เข้าสู่ระบบด้วยบัญชีองค์กรผ่าน Nginx Reverse Proxy หน้าเข้าสู่ระบบแสดงแผนภาพวิธีพัฒนา Waterfall, V-Shape, Agile และ Spiral ควบคู่กับฟอร์ม',
+      en: 'Accounts are created by an organization administrator; the sign-in screen reminds users of the seven-stage workflow they are entering.',
+      th: 'บัญชีผู้ใช้สร้างโดยผู้ดูแลระบบขององค์กร หน้าเข้าสู่ระบบแสดงลำดับงาน 7 ระยะที่ผู้ใช้กำลังจะเข้าไปทำงาน',
     },
   },
 ]
@@ -296,8 +332,8 @@ export const projectAssets: Record<
     image: mushroomScreenshots[0],
     screenshots: mushroomScreenshots,
     screenshotNote: {
-      en: 'Captured from mushroom.kitsakorn.com on 4 December 2026.',
-      th: 'บันทึกจากเว็บไซต์จริง (mushroom.kitsakorn.com) เมื่อ 4 ธ.ค. 2569',
+      en: 'Captured from mushroom.kitsakorn.com on 17 December 2026.',
+      th: 'บันทึกจากเว็บไซต์จริง (mushroom.kitsakorn.com) เมื่อ 17 ธ.ค. 2569',
     },
   },
   lifelong: {
@@ -347,8 +383,8 @@ export const projectAssets: Record<
     image: thanwaSdlcScreenshots[0],
     screenshots: thanwaSdlcScreenshots,
     screenshotNote: {
-      en: 'Captured from software.kitsakorn.com on 15 December 2026. Only the public landing and sign-in pages are shown.',
-      th: 'บันทึกจาก software.kitsakorn.com เมื่อ 15 ธ.ค. 2569 แสดงเฉพาะหน้า Landing และหน้าเข้าสู่ระบบที่เปิดสาธารณะ',
+      en: 'Captured from software.kitsakorn.com on 17 December 2026. Only public pages are shown: the landing page sections and sign-in.',
+      th: 'บันทึกจาก software.kitsakorn.com เมื่อ 17 ธ.ค. 2569 แสดงเฉพาะหน้าที่เปิดสาธารณะ ได้แก่ส่วนต่าง ๆ ของหน้า Landing และหน้าเข้าสู่ระบบ',
     },
   },
   seai: {

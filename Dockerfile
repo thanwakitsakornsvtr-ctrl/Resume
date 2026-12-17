@@ -5,7 +5,9 @@ ENV SITE_URL=$SITE_URL
 COPY package.json package-lock.json ./
 RUN npm ci
 COPY . .
-RUN npm run build
+# Public assets copied from the host may be owner-only (e.g. mode 600);
+# make everything world-readable so the non-root nginx user can serve it.
+RUN npm run build && chmod -R a+rX dist
 
 FROM nginx:alpine AS runtime
 COPY nginx.conf /etc/nginx/nginx.conf

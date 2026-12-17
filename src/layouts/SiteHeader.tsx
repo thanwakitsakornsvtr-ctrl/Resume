@@ -1,11 +1,42 @@
 import { useEffect, useRef } from 'react'
-import { ArrowRight, ArrowUpRight, Mail, Menu, X } from 'lucide-react'
+import {
+  ArrowRight,
+  ArrowUpRight,
+  BriefcaseBusiness,
+  Lightbulb,
+  ListChecks,
+  Mail,
+  Menu,
+  UserRound,
+  X,
+  type LucideIcon,
+} from 'lucide-react'
 import { useContent } from '../hooks/useContent'
 import { usePortfolioStore } from '../store/usePortfolioStore'
 import { useActiveSection } from '../hooks/usePortfolioEffects'
 import { Brand } from '../components/Brand'
 import { MusicToggle } from '../components/MusicToggle'
 import { LanguageDropdown } from '../components/LanguageDropdown'
+
+const navIcons: Record<string, LucideIcon> = {
+  'featured-project': BriefcaseBusiness,
+  'case-studies': Lightbulb,
+  practices: ListChecks,
+  about: UserRound,
+}
+
+function NavIcon({ id, size = 16 }: { id: string; size?: number }) {
+  const Icon = navIcons[id]
+  if (!Icon) return null
+  return (
+    <Icon
+      className="nav-icon"
+      size={size}
+      strokeWidth={1.75}
+      aria-hidden="true"
+    />
+  )
+}
 
 export function SiteHeader({
   homeHref = '',
@@ -66,6 +97,7 @@ export function SiteHeader({
                   currentSection === item.id ? 'location' : undefined
                 }
               >
+                <NavIcon id={item.id} />
                 {item.label}
               </a>
             ))}
@@ -127,7 +159,10 @@ export function SiteHeader({
               aria-current={currentSection === item.id ? 'location' : undefined}
               onClick={() => setMenuOpen(false)}
             >
-              {item.label}
+              <span className="mobile-nav-label">
+                <NavIcon id={item.id} size={17} />
+                {item.label}
+              </span>
               <ArrowUpRight size={15} strokeWidth={1.75} aria-hidden="true" />
             </a>
           ))}
